@@ -1,78 +1,1234 @@
-<!-- ฟอนต์ภาษาไทย-อังกฤษคมชัด: IBM Plex Sans Thai + Inter -->
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KEPT • All-in-One Review &amp; Audio Lab (175 ข้อ)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style id="typography-upgrade">
-  /* 1. ฟอนต์หลักและระบบลดรอยหยักตัวอักษร */
-  html, body, button, input, select, textarea {
-    font-family: 'Inter', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif !important;
+<style>
+  :root {
+    --bg: #f2f7f6;
+    --surface: #ffffff;
+    --primary: #0b5a4b;
+    --primary-dark: #074035;
+    --primary-soft: #e4f4f0;
+    --accent: #1665ab;
+    --accent-soft: #e8f3fc;
+    --text: #102420;
+    --text-soft: #3a544e;
+    --border: #cfe0dc;
+    --good-bg: #e5f7ed;
+    --good-bd: #177c4e;
+    --bad-bg: #fff0ee;
+    --bad-bd: #c23b30;
+    --warn-bg: #fff8e3;
+    --warn-bd: #dfaa2c;
+    --fs-scale: 1;
+  }
+  * { box-sizing: border-box; }
+  html {
+    font-size: calc(17px * var(--fs-scale));
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
-
-  /* 2. ขนาดตัวอักษรพื้นฐานและระยะห่างบรรทัดให้อ่านง่าย ไม่แน่น */
   body {
-    font-size: 17px !important;
-    line-height: 1.75 !important;
-    letter-spacing: 0.01em;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', 'IBM Plex Sans Thai', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    line-height: 1.75;
+    letter-spacing: 0.008em;
   }
-
-  /* 3. หัวข้อใหญ่และหัวข้อย่อยชัดเจน มีมิติ */
-  h1 {
-    font-size: clamp(26px, 4vw, 36px) !important;
-    font-weight: 700 !important;
-    line-height: 1.3 !important;
+  header {
+    background: linear-gradient(135deg, #094035 0%, #0f5f50 55%, #146386 100%);
+    color: #ffffff;
+    padding: 32px max(20px, calc((100vw - 980px)/2)) 26px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    color: #e9fbf7;
+  }
+  header h1 {
+    margin: 4px 0 8px;
+    font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.25;
     letter-spacing: -0.01em;
   }
+  header p {
+    margin: 0 0 8px;
+    font-size: 1.02rem;
+    opacity: 0.96;
+  }
+  header small {
+    display: block;
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  .stat-pill strong { display: block; font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+  .stat-pill span { font-size: 0.8rem; opacity: 0.92; }
+
+  main { max-width: 980px; margin: 20px auto 52px; padding: 0 16px; }
+
+  /* Top Navigation Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    flex: 1 1 200px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s ease;
+    text-align: center;
+  }
+  .tab-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(11, 90, 75, 0.22);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .panel, article {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    margin: 16px 0;
+    box-shadow: 0 3px 12px rgba(11, 90, 75, 0.045);
+  }
   h2 {
-    font-size: clamp(20px, 2.8vw, 24px) !important;
-    font-weight: 700 !important;
-    line-height: 1.4 !important;
+    margin: 0 0 12px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    line-height: 1.35;
   }
-  h3 {
-    font-size: 19px !important;
-    font-weight: 600 !important;
-    line-height: 1.6 !important;
+  .grid-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
   }
+  .ctrl-group label.ctrl-lbl {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-soft);
+    margin-bottom: 5px;
+  }
+  select, button {
+    font-family: inherit;
+    font-size: 0.93rem;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  select { width: 100%; }
+  button:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  button.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  button.primary:hover:not(:disabled) { background: var(--primary-dark); }
+  button.accent {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  button.accent:hover:not(:disabled) { background: #104e85; }
+  button.ghost { background: transparent; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
 
-  /* 4. เพิ่มความชัดของข้อความรอง/คำอธิบาย ไม่ให้จางเกินไป */
-  header p, header small {
-    opacity: 0.95 !important;
-  }
-  small, .muted {
-    font-size: 14.5px !important;
-    opacity: 0.88 !important;
-  }
-
-  /* 5. บทอ่าน (Reading) และตัวเลือกคำตอบ (A-D) ให้อ่านชัดสบายตา */
-  blockquote, .passage {
-    font-size: 17.5px !important;
-    line-height: 1.85 !important;
-    font-weight: 400;
-  }
-  label, .choice, .option {
-    font-size: 17px !important;
-    line-height: 1.65 !important;
+  .checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    margin: 12px 0;
+    font-size: 0.9rem;
     font-weight: 500;
   }
-
-  /* 6. กล่องเฉลยและปุ่มกดอ่านชัด */
-  .explain, .explanation {
-    font-size: 16px !important;
-    line-height: 1.75 !important;
+  .checks label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
   }
-  button, select {
-    font-size: 15.5px !important;
-    font-weight: 600 !important;
+  .checks input { width: 17px; height: 17px; accent-color: var(--primary); }
+
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
   }
 
-  /* 7. ปรับขนาดให้พอดีจอมือถือ */
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(242, 247, 246, 0.96);
+    backdrop-filter: blur(8px);
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin: 14px 0;
+    box-shadow: 0 4px 14px rgba(16, 36, 32, 0.06);
+  }
+  .toolbar-left, .toolbar-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  #clock {
+    font-variant-numeric: tabular-nums;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+    padding: 5px 12px;
+    border-radius: 10px;
+  }
+  .font-btns {
+    display: inline-flex;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .font-btns button {
+    border: none;
+    border-radius: 0;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+  .font-btns button + button { border-left: 1px solid var(--border); }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-right: 6px;
+  }
+  .b-Listening { background: #e3f1ff; color: #0e4f8f; }
+  .b-Structure { background: #e2f5eb; color: #0a5a3d; }
+  .b-Vocab { background: #f1e9ff; color: #542894; }
+  .b-Reading { background: #fff0db; color: #8c4c00; }
+  .muted { color: var(--text-soft); font-size: 0.88rem; }
+
+  /* Listening Audio Player */
+  .audio-box {
+    background: linear-gradient(180deg, #ebf6fd 0%, #f5fbf9 100%);
+    border: 1.5px solid #b5d6ec;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 12px 0 16px;
+  }
+  .audio-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.96rem;
+  }
+  .audio-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .audio-controls button { padding: 8px 14px; font-size: 0.88rem; }
+  .audio-status {
+    font-size: 0.86rem;
+    color: var(--accent);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pulse {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+    animation: pulseAnim 1s infinite;
+  }
+  @keyframes pulseAnim {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.45); opacity: .4; }
+  }
+  .transcript {
+    margin-top: 12px;
+    padding: 13px 16px;
+    background: #ffffff;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-size: 0.94rem;
+    line-height: 1.75;
+    display: none;
+  }
+  .transcript.show { display: block; }
+  .transcript p { margin: 5px 0; }
+
+  /* Reading Passage */
+  blockquote.passage {
+    background: #f0f8f4;
+    border-left: 5px solid var(--primary);
+    margin: 12px 0 18px;
+    padding: 18px 20px;
+    border-radius: 0 14px 14px 0;
+    color: #0f2924;
+    font-size: 1.03rem;
+    line-height: 1.88;
+  }
+  .passage-title {
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    font-size: 0.92rem;
+  }
+
+  /* Question & Choices */
+  h3.q-text {
+    margin: 10px 0 14px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  h3.q-text u {
+    text-decoration-thickness: 2.5px;
+    text-underline-offset: 4px;
+    color: #0a4d3f;
+  }
+  label.choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin: 9px 0;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.65;
+    transition: background .12s, border-color .12s;
+  }
+  label.choice:hover { background: #f4faf7; border-color: #9ec5ba; }
+  label.choice:has(input:checked) {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    font-weight: 600;
+  }
+  label.choice input {
+    margin-top: 5px;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+  }
+  label.choice.good { border: 2px solid var(--good-bd); background: var(--good-bg); color: #0b3f27; }
+  label.choice.bad { border: 2px solid var(--bad-bd); background: var(--bad-bg); color: #6e1c15; }
+
+  .explain {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn-bd);
+    padding: 13px 16px;
+    border-radius: 10px;
+    margin-top: 14px;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: #362806;
+  }
+
+  /* Result Panel */
+  #result-box { display: none; }
+  #result-box.show { display: block; }
+  .score-hero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .score-big { font-size: 2rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+  .part-bars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+  }
+  .pbar-card {
+    background: #f6faf9;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 0.9rem;
+  }
+  .bar-track {
+    height: 9px;
+    background: #dce9e5;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .bar-fill { height: 100%; background: var(--primary); border-radius: 99px; }
+
+  /* Cheat Sheet Tab */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+  }
+  .cheat-card {
+    background: #f8fbfa;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .cheat-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.02rem;
+    color: var(--primary-dark);
+  }
+  .cheat-card ul { margin: 0; padding-left: 20px; }
+  .cheat-card li { margin: 6px 0; font-size: 0.93rem; }
+  .formula {
+    display: block;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin: 8px 0;
+  }
+  table.time-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.92rem;
+  }
+  table.time-tbl th, table.time-tbl td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  table.time-tbl th { background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; }
+
+  footer {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 0.84rem;
+    margin-top: 30px;
+    padding: 0 10px;
+  }
   @media (max-width: 640px) {
-    body { font-size: 16px !important; }
-    h3 { font-size: 17.5px !important; }
-    blockquote, .passage { font-size: 16.5px !important; line-height: 1.8 !important; }
-    label, .choice, .option { font-size: 16px !important; }
+    html { font-size: calc(16px * var(--fs-scale)); }
+    .panel, article { padding: 16px; }
+    .toolbar { padding: 8px 10px; }
   }
 </style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">KEPT KKU • ALL-IN-ONE REVIEW, RANDOM &amp; AUDIO LAB</div>
+  <h1>KEPT Complete Lab — คลังข้อสอบ 175 ข้อ</h1>
+  <p>รวมครบในไฟล์เดียว: ชุดใหม่พร้อมเสียงฟังจริง 75 ข้อ + ชุดทบทวนเดิม 1–15 (100 ข้อ) + คู่มือสูตรไวยากรณ์ &amp; เทคนิค Reading</p>
+  <small>ปรับฟอนต์ IBM Plex Sans Thai + Inter คมชัดอ่านสบายตา ปรับขนาดตัวอักษรได้ทันที • ใช้งานออฟไลน์ได้ 100%</small>
+  <div class="stats-strip">
+    <div class="stat-pill"><strong>175 ข้อ</strong><span>คลังข้อสอบรวมทั้งหมด</span></div>
+    <div class="stat-pill"><strong>20 ข้อ</strong><span>Listening ฟังเสียงจริง</span></div>
+    <div class="stat-pill"><strong>67 / 27 / 61</strong><span>Structure • Vocab • Reading</span></div>
+    <div class="stat-pill"><strong id="hdrProgress">0 / 175</strong><span>ทำไปแล้วในเครื่องนี้</span></div>
+  </div>
+</header>
+
+<main>
+  <nav class="tabs" aria-label="โหมดหลัก">
+    <button class="tab-btn active" data-tab="random">🎲 โหมดสุ่ม &amp; ฟังเสียง (175 ข้อ)</button>
+    <button class="tab-btn" data-tab="classic">📚 เลือกทำตามชุดเดิม (ชุด 1–15)</button>
+    <button class="tab-btn" data-tab="guide">📖 สูตรไวยากรณ์ &amp; เทคนิคสอบ</button>
+  </nav>
+
+  <!-- TAB 1: RANDOM & AUDIO LAB -->
+  <section id="tab-random" class="tab-panel active">
+    <div class="panel">
+      <h2>ตั้งค่าการสุ่มแบบทดสอบและระบบเสียง</h2>
+      <div class="grid-controls">
+        <div class="ctrl-group">
+          <label class="ctrl-lbl" for="bankSource">คลังข้อสอบที่ดึงมาสุ่ม</label>
+          <select id="bankSource">
+            <option value="all">รวมทั้งหมด 175 ข้อ (ชุดใหม่ + ชุดเดิม 1–15)</option>
+            <option value="enhanced">เฉพาะชุดใหม่ + เสียงฟัง (75 ข้อ)</option>
+            <option value="classic">เฉพาะชุดทบทวนเดิม 1–15 (100 ข้อ)</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label class="ctrl-lbl" for="mode">พาร์ทที่ต้องการฝึก</label>
+          <select id="mode">
+            <option value="mixed">สุ่มรวมทุกพาร์ท (คละสมดุล L / S / V / R)</option>
+            <option value="Listening">Part 1: Listening การฟัง (20 ข้อ • มีเสียงพูด)</option>
+            <option value="Structure">Part 2: Structure &amp; Error ID (67 ข้อ)</option>
+            <option value="Vocab & Conv">Part 3: Vocab &amp; Conversation (27 ข้อ)</option>
+            <option value="Reading">Part 4: Reading Comprehension (61 ข้อ)</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label class="ctrl-lbl" for="count">จำนวนข้อต่อรอบ</label>
+          <select id="count">
+            <option value="15">15 ข้อ (ฝึกเร็ว ~15 นาที)</option>
+            <option value="30" selected>30 ข้อ (มินิจำลองสอบ ~30 นาที)</option>
+            <option value="50">50 ข้อ (ชุดเข้มข้น ~55 นาที)</option>
+            <option value="100">100 ข้อ (จำลองสอบเต็มรูปแบบ)</option>
+            <option value="all">ทั้งหมดในเงื่อนไขที่เลือก</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label class="ctrl-lbl" for="accent">สำเนียง &amp; ความเร็วเสียง Listening</label>
+          <div style="display:flex;gap:6px;">
+            <select id="accent" aria-label="สำเนียงเสียง">
+              <option value="en-US">US (en-US)</option>
+              <option value="en-GB">UK (en-GB)</option>
+              <option value="auto">อัตโนมัติ</option>
+            </select>
+            <select id="rate" aria-label="ความเร็วเสียง" style="max-width:110px;">
+              <option value="0.80">0.80x</option>
+              <option value="0.95" selected>0.95x</option>
+              <option value="1.10">1.10x</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="checks">
+        <label><input type="checkbox" id="preferUnseen" checked> ดึงข้อที่ยังไม่เคยทำก่อน (ลดข้อซ้ำ)</label>
+        <label><input type="checkbox" id="shuffleQ" checked> สุ่มลำดับข้อ</label>
+        <label><input type="checkbox" id="shuffleO" checked> สุ่มตัวเลือก A–D</label>
+        <label><input type="checkbox" id="keepOrderPart" checked> เรียงตามพาร์ท (L → S → V → R)</label>
+      </div>
+
+      <div class="action-row">
+        <button class="primary" id="generate">สุ่มชุดข้อสอบใหม่</button>
+        <button class="accent" id="testAudio">🔊 ทดสอบเสียงลำโพง</button>
+        <button id="wrongOnly">ทวนเฉพาะข้อที่เคยผิด (<span id="wrongCountBadge">0</span>)</button>
+        <button class="ghost" id="resetHist">ล้างประวัติคะแนน</button>
+      </div>
+      <div id="history" class="muted" style="margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: CLASSIC SETS 1-15 -->
+  <section id="tab-classic" class="tab-panel">
+    <div class="panel">
+      <h2>เลือกทำตามชุดทบทวนเดิม (ชุดที่ 1–15 • 100 ข้อ)</h2>
+      <p class="muted" style="margin-top:0;">คงเนื้อหาชุด 1–15 ครบทุกข้อจากไฟล์ Review Lab เดิม พร้อมปรับฟอนต์ให้คมชัดขึ้น</p>
+      <div class="grid-controls">
+        <div class="ctrl-group">
+          <label class="ctrl-lbl" for="classicSet">เลือกชุดข้อสอบ</label>
+          <select id="classicSet"></select>
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="primary" id="loadClassicBtn">โหลดชุดที่เลือก</button>
+        <button id="classicWrongBtn">ทวนข้อผิดเฉพาะชุดเดิม</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CHEAT SHEET & EXAM GUIDE -->
+  <section id="tab-guide" class="tab-panel">
+    <div class="panel">
+      <h2>📖 สูตรไวยากรณ์ออกบ่อย (Grammar Cheat Sheet)</h2>
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <h3>1. Subject–Verb Agreement</h3>
+          <ul>
+            <li><b>Each / Every / Either / Neither of + N.พหูพจน์</b> → ใช้ <b>V.เอกพจน์</b> (เช่น <i>Each of the students <b>has</b>...</i>)</li>
+            <li><b>The number of</b> → <b>V.เอกพจน์</b> / <b>A number of</b> → <b>V.พหูพจน์</b></li>
+            <li><b>Either A or B / Neither A nor B</b> → กริยาผันตาม <b>ประธาน B (ตัวหลัง)</b></li>
+            <li>นามนับไม่ได้ (<i>evidence, equipment, information, research</i>) → ใช้ <b>V.เอกพจน์ + little/much</b></li>
+          </ul>
+        </div>
+        <div class="cheat-card">
+          <h3>2. Subjunctive Mood (ข้อบังคับ/เสนอแนะ)</h3>
+          <span class="formula">suggest / recommend / require / insist + that + S + V.bare</span>
+          <ul>
+            <li><b>Active:</b> ...suggested that every participant <b>submit</b>... (ไม่เติม -s)</li>
+            <li><b>Passive:</b> ...requires that every application <b>be submitted</b>...</li>
+          </ul>
+        </div>
+        <div class="cheat-card">
+          <h3>3. Inversion (สลับกริยาช่วยหน้าประธาน)</h3>
+          <span class="formula">Not until / Not only / Rarely / Under no circumstances + V.ช่วย + S + V.แท้</span>
+          <ul>
+            <li><i>Not until the review was complete <b>did they release</b> the results.</i></li>
+            <li><i>Under no circumstances <b>should the nurse adjust</b>...</i></li>
+          </ul>
+        </div>
+        <div class="cheat-card">
+          <h3>4. If-Clause &amp; การลดรูปละ If</h3>
+          <ul>
+            <li><b>Type 1:</b> If + V.1, will + V.1 (ละ If → <b>Should you need...</b>)</li>
+            <li><b>Type 2:</b> If + V.2/were, would/could + V.1 (ละ If → <b>Were I you...</b>)</li>
+            <li><b>Type 3:</b> If + had V.3, would have V.3 (ละ If → <b>Had it been made...</b>)</li>
+          </ul>
+        </div>
+        <div class="cheat-card">
+          <h3>5. Participle &amp; Causative</h3>
+          <ul>
+            <li><b>ทำเอง (Active):</b> V-ing (<i>A video <b>demonstrating</b>...</i>)</li>
+            <li><b>ถูกกระทำ (Passive):</b> V.3 / Having been + V.3</li>
+            <li><b>Causative:</b> Have + สิ่งของ + <b>V.3</b> / Have + คน + <b>V.bare</b></li>
+          </ul>
+        </div>
+        <div class="cheat-card">
+          <h3>6. Connectors ที่ออกซ้ำบ่อย</h3>
+          <ul>
+            <li><b>ตามด้วยประโยค (S + V):</b> Although, Because, Since, Provided that, Unless</li>
+            <li><b>ตามด้วยกลุ่มคำนาม / V-ing:</b> Despite, In spite of, Because of, Due to</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>⏱️ เทคนิค Reading แบบจับเวลา &amp; การบริหารเวลา 120 นาที</h2>
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <h3>ลำดับทำ Reading เพื่อประหยัดเวลา</h3>
+          <ul>
+            <li><b>1. อ่านโจทย์หา Keyword ก่อน:</b> อย่ารีบอ่านบทความตั้งแต่คำแรก</li>
+            <li><b>2. ทำข้อ Reference / Vocabulary ก่อน:</b> อ่านแค่ 1–2 ประโยครอบคำนั้น</li>
+            <li><b>3. สแกนหาข้อ Detail:</b> จับตัวเลข วันที่ เงื่อนไข (<i>only, unless, at least</i>)</li>
+            <li><b>4. ปิดท้ายด้วย Main Idea / Limitation:</b> มองหาคำว่า <i>However, preliminary, self-selected, cannot determine</i></li>
+          </ul>
+        </div>
+        <div class="cheat-card">
+          <h3>กับดักตัวเลือก (Distractors) ที่ต้องตัดทิ้ง</h3>
+          <ul>
+            <li><b>คำสุดโต่ง:</b> <i>always, every, guaranteed, permanently, completely</i> มักผิดถ้าบทความไม่ได้ยืนยัน 100%</li>
+            <li><b>สรุปเหตุ–ผลเกินจริง:</b> ถ้ากลุ่มตัวอย่างเลือกเองหรือไม่มีการวัดก่อน–หลัง ห้ามสรุปว่าเป็นสาเหตุโดยตรง</li>
+            <li><b>มองหา Paraphrase:</b> คำตอบที่ถูกมักเปลี่ยนคำแต่ความหมายเดิม (เช่น <i>omitted = left out</i>, <i>concise = briefly</i>)</li>
+          </ul>
+        </div>
+      </div>
+      <table class="time-tbl">
+        <thead>
+          <tr><th>พาร์ทการสอบ</th><th>เวลาแนะนำ</th><th>กลยุทธ์หลัก</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Listening</b></td><td>30–35 นาที</td><td>กวาดสายตาอ่านชอยส์ล่วงหน้าก่อนเสียงมา ฟังจบฝนทันทีไม่ย้อนลังเล</td></tr>
+          <tr><td><b>Structure &amp; Vocab</b></td><td>25–30 นาที</td><td>เฉลี่ย 45–50 วินาที/ข้อ หาประธาน+กริยาแท้ก่อนเสมอ</td></tr>
+          <tr><td><b>Reading</b></td><td>50–55 นาที</td><td>เฉลี่ย 10–12 นาที/บทความ ตัดชอยส์สุดโต่งและยึดหลักฐานในบทอ่าน</td></tr>
+          <tr><td><b>ตรวจทาน</b></td><td>5 นาทีสุดท้าย</td><td>เช็กกระดาษคำตอบให้ครบทุกข้อ ไม่เว้นว่าง</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SHARED QUIZ AREA (visible in Random & Classic tabs) -->
+  <div id="quiz-workspace">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <span id="clock">00:00</span>
+        <button id="startTimer">เริ่มจับเวลา</button>
+        <span id="progress" class="muted"></span>
+      </div>
+      <div class="toolbar-right">
+        <div class="font-btns" title="ปรับขนาดตัวอักษร">
+          <button type="button" id="fsDown" aria-label="ลดขนาดตัวอักษร">ก-</button>
+          <button type="button" id="fsReset" aria-label="ขนาดปกติ">ก</button>
+          <button type="button" id="fsUp" aria-label="เพิ่มขนาดตัวอักษร">ก+</button>
+        </div>
+        <button class="primary" id="checkBtn">ตรวจคำตอบ &amp; เปิดเฉลย</button>
+        <button id="copyBtn">คัดลอกผล</button>
+      </div>
+    </div>
+
+    <section id="result-box" class="panel" aria-live="polite">
+      <div class="score-hero">
+        <div>
+          <div class="muted">ผลการทดสอบรอบนี้</div>
+          <div id="scoreMain" class="score-big">0 / 0</div>
+          <div id="scoreNote" class="muted"></div>
+        </div>
+        <button class="primary" id="newRoundBtn">สุ่มทำรอบใหม่ทันที</button>
+      </div>
+      <div id="partBars" class="part-bars"></div>
+    </section>
+
+    <section id="questions"></section>
+  </div>
+
+  <footer>
+    KEPT Complete All-in-One Lab (175 ข้อ) • ใช้งานออฟไลน์ได้เต็มรูปแบบ • ระบบเสียง Listening ใช้ Web Speech API รองรับ Chrome, Safari และ Edge • แบบฝึกหัดเพื่อทบทวน ไม่ใช่ข้อสอบจริงของมหาวิทยาลัยขอนแก่น
+  </footer>
+</main>
+
+<script>
+const BANK = [{"id": "L01", "part": "Listening", "sub": "Short Conversation", "groupId": "L_SC_01", "audioTitle": "Conversation 1: Submitting a Research Proposal", "script": [{"speaker": "Woman", "voice": "female", "text": "Have you submitted your ethics application to the committee yet?"}, {"speaker": "Man", "voice": "male", "text": "Almost. I still need my advisor's signature on the consent form before I can upload it by five o'clock."}], "q": "What does the man still need to do before uploading his application?", "o": ["Write a new research proposal", "Get his advisor to sign the consent form", "Meet the ethics committee in person", "Wait until after five o'clock"], "a": 1, "e": "ผู้ชายบอกว่ายังต้องให้ที่ปรึกษาเซ็นชื่อในแบบฟอร์มยินยอม (advisor's signature on the consent form) ก่อนอัปโหลดภายใน 17:00 น.", "source": "enhanced"}, {"id": "L02", "part": "Listening", "sub": "Short Conversation", "groupId": "L_SC_02", "audioTitle": "Conversation 2: Library Study Room", "script": [{"speaker": "Man", "voice": "male", "text": "Excuse me, is study room four available for the next two hours?"}, {"speaker": "Woman", "voice": "female", "text": "It's booked until two thirty, but room seven on the third floor just opened up if you don't mind taking the stairs. The elevator is under maintenance."}], "q": "Why does the woman mention the stairs?", "o": ["Room four is on the ground floor.", "The elevator is currently out of service.", "Students are not allowed to use the elevator.", "Room seven has no chairs."], "a": 1, "e": "ผู้หญิงแจ้งว่าลิฟต์กำลังซ่อมบำรุง (The elevator is under maintenance) จึงต้องขึ้นบันไดไปชั้น 3", "source": "enhanced"}, {"id": "L03", "part": "Listening", "sub": "Short Conversation", "groupId": "L_SC_03", "audioTitle": "Conversation 3: Seminar Schedule", "script": [{"speaker": "Woman", "voice": "female", "text": "Are we still holding the statistics workshop in the main auditorium tomorrow?"}, {"speaker": "Man", "voice": "male", "text": "Actually, we moved it to Computer Lab B because participants need access to the analysis software."}], "q": "Why was the workshop relocated?", "o": ["The main auditorium is being painted.", "Too few participants registered.", "Attendees need computers with analysis software.", "The speaker requested a larger room."], "a": 2, "e": "ย้ายไป Computer Lab B เพราะผู้เข้าร่วมต้องใช้โปรแกรมวิเคราะห์ข้อมูล (need access to the analysis software)", "source": "enhanced"}, {"id": "L04", "part": "Listening", "sub": "Short Conversation", "groupId": "L_SC_04", "audioTitle": "Conversation 4: Shift Handover", "script": [{"speaker": "Man", "voice": "male", "text": "Did the lab send over the updated blood test results for bed six?"}, {"speaker": "Woman", "voice": "female", "text": "Not yet. I called ten minutes ago, and they said the results should appear in the electronic system within half an hour."}], "q": "How will they receive the test results?", "o": ["Through the electronic system", "By a printed courier delivery", "During tomorrow's morning round", "By calling the patient directly"], "a": 0, "e": "ห้องแล็บแจ้งว่าผลจะขึ้นในระบบอิเล็กทรอนิกส์ (appear in the electronic system) ภายในครึ่งชั่วโมง", "source": "enhanced"}, {"id": "L05", "part": "Listening", "sub": "Short Conversation", "groupId": "L_SC_05", "audioTitle": "Conversation 5: Conference Travel", "script": [{"speaker": "Woman", "voice": "female", "text": "Should we take the early morning flight to Bangkok, or would the overnight train be better?"}, {"speaker": "Man", "voice": "male", "text": "The flight costs a bit more, but we'll arrive rested in time for the nine o'clock keynote."}], "q": "What does the man prefer?", "o": ["Taking the overnight train to save money", "Flying in the morning to arrive rested on time", "Skipping the nine o'clock keynote", "Driving to Bangkok the night before"], "a": 1, "e": "ผู้ชายชี้ข้อดีของเครื่องบินว่าแม้แพงกว่าเล็กน้อย แต่จะไปถึงแบบสดชื่นและทันฟังปาฐกถาเวลา 9 โมง", "source": "enhanced"}, {"id": "L06", "part": "Listening", "sub": "Short Conversation", "groupId": "L_SC_06", "audioTitle": "Conversation 6: Presentation Feedback", "script": [{"speaker": "Man", "voice": "male", "text": "What did you think of my practice slides for the thesis defense?"}, {"speaker": "Woman", "voice": "female", "text": "Your methodology is crystal clear, though you might want to trim the text on the results slides so the committee can read the charts easily."}], "q": "What does the woman suggest improving?", "o": ["Rewriting the methodology section", "Removing all charts from the presentation", "Reducing the amount of text on the results slides", "Speaking more slowly during the introduction"], "a": 2, "e": "คำว่า trim the text = ลด/ตัดทอนข้อความให้กระชับขึ้น เพื่อให้กรรมการอ่านกราฟได้ง่าย", "source": "enhanced"}, {"id": "L07", "part": "Listening", "sub": "Short Conversation", "groupId": "L_SC_07", "audioTitle": "Conversation 7: Equipment Calibration", "script": [{"speaker": "Woman", "voice": "female", "text": "Why is there a yellow tag on infusion pump number three?"}, {"speaker": "Man", "voice": "male", "text": "Biomedical engineering hasn't finished calibrating it yet, so we need to keep it out of service until they clear it."}], "q": "What should staff do with infusion pump number three?", "o": ["Use it immediately for urgent cases", "Avoid using it until engineering approves it", "Remove the yellow tag and restart it", "Send it to another hospital"], "a": 1, "e": "keep it out of service until they clear it = งดใช้งานไว้ก่อนจนกว่าวิศวกรรมชีวการแพทย์จะตรวจสอบและอนุมัติ", "source": "enhanced"}, {"id": "L08", "part": "Listening", "sub": "Short Conversation", "groupId": "L_SC_08", "audioTitle": "Conversation 8: Course Registration", "script": [{"speaker": "Man", "voice": "male", "text": "I tried to enroll in the academic writing seminar, but the portal says it's full."}, {"speaker": "Woman", "voice": "female", "text": "Don't worry. Put your name on the waitlist today—a few seats almost always open up during the first week."}], "q": "What does the woman advise the man to do?", "o": ["Choose a completely different university", "Add his name to the waitlist", "Wait until next semester to register", "Email the dean to cancel the seminar"], "a": 1, "e": "ผู้หญิงแนะนำให้ลงชื่อใน waitlist วันนี้ เพราะมักจะมีที่นั่งว่างเพิ่มในช่วงสัปดาห์แรก", "source": "enhanced"}, {"id": "L09", "part": "Listening", "sub": "Short Conversation", "groupId": "L_SC_09", "audioTitle": "Conversation 9: Idiomatic Expression", "script": [{"speaker": "Woman", "voice": "female", "text": "Do you think we can finish entering all two hundred patient records before noon?"}, {"speaker": "Man", "voice": "male", "text": "That's a tall order, especially since the database keeps freezing."}], "q": "What does the man mean by 'That's a tall order'?", "o": ["The task is very difficult to accomplish.", "The records are stored on a high shelf.", "The database is working faster than usual.", "They have already finished half the records."], "a": 0, "e": "สำนวน a tall order แปลว่า งานที่ยากมาก/ท้าทายมากจนแทบจะทำไม่ทัน", "source": "enhanced"}, {"id": "L10", "part": "Listening", "sub": "Short Conversation", "groupId": "L_SC_10", "audioTitle": "Conversation 10: Budget Approval", "script": [{"speaker": "Man", "voice": "male", "text": "Has the finance office approved our request for new training mannequins?"}, {"speaker": "Woman", "voice": "female", "text": "They approved half the amount we asked for, so we'll have to prioritize the essential models first."}], "q": "What is the outcome of the budget request?", "o": ["The entire request was rejected.", "They received partial funding and must prioritize.", "They received more money than requested.", "The finance office lost the paperwork."], "a": 1, "e": "ได้รับอนุมัติเพียงครึ่งหนึ่ง (partial funding) จึงต้องจัดลำดับความสำคัญเลือกซื้อรุ่นที่จำเป็นก่อน", "source": "enhanced"}, {"id": "L11", "part": "Listening", "sub": "Campus Announcement", "groupId": "L_ANN_01", "audioTitle": "Announcement 1: Examination Center Guidelines", "script": [{"speaker": "Narrator", "voice": "female", "text": "Attention all candidates taking the English Proficiency Test. Registration opens at eight thirty a.m. in the lobby of Building Four. Please have your national ID card or student ID ready, along with your printed confirmation slip. Electronic devices, including smartwatches, must be turned off completely and stored in the lockers outside the testing room. Once the listening audio begins at nine fifteen, latecomers will not be admitted until the reading section starts."}], "q": "Where must candidates store their smartwatches?", "o": ["Underneath their desks inside the room", "In the lockers outside the testing room", "At the Building Four lobby desk", "Inside their pockets on silent mode"], "a": 1, "e": "ประกาศระบุชัดเจนว่าต้องปิดเครื่องและเก็บไว้ในล็อกเกอร์ด้านนอกห้องสอบ (lockers outside the testing room)", "source": "enhanced"}, {"id": "L12", "part": "Listening", "sub": "Campus Announcement", "groupId": "L_ANN_01", "audioTitle": "Announcement 1: Examination Center Guidelines", "script": [{"speaker": "Narrator", "voice": "female", "text": "Attention all candidates taking the English Proficiency Test. Registration opens at eight thirty a.m. in the lobby of Building Four. Please have your national ID card or student ID ready, along with your printed confirmation slip. Electronic devices, including smartwatches, must be turned off completely and stored in the lockers outside the testing room. Once the listening audio begins at nine fifteen, latecomers will not be admitted until the reading section starts."}], "q": "What happens to candidates who arrive at 9:20 a.m.?", "o": ["They are given extra time for listening.", "They must wait until the reading section begins.", "They are rescheduled automatically to next month.", "They can enter quietly during the listening audio."], "a": 1, "e": "เสียงเริ่ม 9:15 น. ผู้ที่มาสาย (9:20 น.) จะไม่ได้รับอนุญาตให้เข้าห้องจนกว่าพาร์ต Reading จะเริ่ม", "source": "enhanced"}, {"id": "L13", "part": "Listening", "sub": "Workplace Notice", "groupId": "L_ANN_02", "audioTitle": "Announcement 2: Hospital Network Upgrade", "script": [{"speaker": "Narrator", "voice": "male", "text": "Good afternoon, staff. This is a reminder from the IT department. Tonight between midnight and two a.m., we will perform a scheduled upgrade to the electronic health record server. During this two-hour window, the online charting system will be temporarily unavailable. All wards should switch to the downtime paper forms located in the red binder at each nursing station. Once the server is back online, please transcribe critical vital signs into the system before seven a.m."}], "q": "What should ward staff use between midnight and 2:00 a.m.?", "o": ["Personal smartphones", "The backup online portal", "Downtime paper forms from the red binder", "Whiteboards at the entrance"], "a": 2, "e": "ประกาศให้เปลี่ยนไปใช้แบบฟอร์มกระดาษสำรองในแฟ้มสีแดง (downtime paper forms located in the red binder)", "source": "enhanced"}, {"id": "L14", "part": "Listening", "sub": "Workplace Notice", "groupId": "L_ANN_02", "audioTitle": "Announcement 2: Hospital Network Upgrade", "script": [{"speaker": "Narrator", "voice": "male", "text": "Good afternoon, staff. This is a reminder from the IT department. Tonight between midnight and two a.m., we will perform a scheduled upgrade to the electronic health record server. During this two-hour window, the online charting system will be temporarily unavailable. All wards should switch to the downtime paper forms located in the red binder at each nursing station. Once the server is back online, please transcribe critical vital signs into the system before seven a.m."}], "q": "By what time must critical vital signs be entered into the electronic system?", "o": ["By midnight", "By 2:00 a.m.", "By 7:00 a.m.", "By noon the next day"], "a": 2, "e": "ต้องบันทึกสัญญาณชีพที่สำคัญกลับเข้าระบบก่อนเวลา 7:00 น. (before seven a.m.)", "source": "enhanced"}, {"id": "L15", "part": "Listening", "sub": "Mini-Lecture", "groupId": "L_LEC_01", "audioTitle": "Mini-Lecture 1: Sleep and Memory Consolidation", "script": [{"speaker": "Lecturer", "voice": "female", "text": "Today we're looking at how sleep affects academic performance. Many students stay up all night cramming before an exam, assuming extra study hours will boost their scores. However, neuroscience research consistently shows that sleep is essential for memory consolidation—the process by which short-term memories are stabilized into long-term storage. Specifically, deep slow-wave sleep helps strengthen factual knowledge, while REM sleep appears to support creative problem-solving. In one university experiment, students who slept seven hours after learning new vocabulary recalled nearly thirty percent more words the next day than those who stayed awake."}], "q": "What is the main topic of the mini-lecture?", "o": ["How to drink less caffeine during exams", "The role of sleep in strengthening memory", "Techniques for speed-reading textbooks", "Why university exams are too difficult"], "a": 1, "e": "ใจความหลักคือบทบาทของการนอนหลับต่อการทำให้ความจำมั่นคง (memory consolidation) และผลการเรียน", "source": "enhanced"}, {"id": "L16", "part": "Listening", "sub": "Mini-Lecture", "groupId": "L_LEC_01", "audioTitle": "Mini-Lecture 1: Sleep and Memory Consolidation", "script": [{"speaker": "Lecturer", "voice": "female", "text": "Today we're looking at how sleep affects academic performance. Many students stay up all night cramming before an exam, assuming extra study hours will boost their scores. However, neuroscience research consistently shows that sleep is essential for memory consolidation—the process by which short-term memories are stabilized into long-term storage. Specifically, deep slow-wave sleep helps strengthen factual knowledge, while REM sleep appears to support creative problem-solving. In one university experiment, students who slept seven hours after learning new vocabulary recalled nearly thirty percent more words the next day than those who stayed awake."}], "q": "According to the lecturer, what does REM sleep support?", "o": ["Short-term cramming", "Physical muscle recovery only", "Creative problem-solving", "Forgetting unnecessary facts"], "a": 2, "e": "ผู้บรรยายระบุว่า REM sleep ช่วยสนับสนุนการแก้ปัญหาเชิงสร้างสรรค์ (creative problem-solving)", "source": "enhanced"}, {"id": "L17", "part": "Listening", "sub": "Mini-Lecture", "groupId": "L_LEC_01", "audioTitle": "Mini-Lecture 1: Sleep and Memory Consolidation", "script": [{"speaker": "Lecturer", "voice": "female", "text": "Today we're looking at how sleep affects academic performance. Many students stay up all night cramming before an exam, assuming extra study hours will boost their scores. However, neuroscience research consistently shows that sleep is essential for memory consolidation—the process by which short-term memories are stabilized into long-term storage. Specifically, deep slow-wave sleep helps strengthen factual knowledge, while REM sleep appears to support creative problem-solving. In one university experiment, students who slept seven hours after learning new vocabulary recalled nearly thirty percent more words the next day than those who stayed awake."}], "q": "What did the university vocabulary experiment find?", "o": ["Staying awake improved recall by thirty percent.", "Students who slept seven hours remembered significantly more words.", "Both groups recalled the exact same number of words.", "Vocabulary can only be learned in the morning."], "a": 1, "e": "นักศึกษาที่นอนหลับ 7 ชั่วโมงจำคำศัพท์ได้มากกว่ากลุ่มที่อดนอนเกือบ 30%", "source": "enhanced"}, {"id": "L18", "part": "Listening", "sub": "Mini-Lecture", "groupId": "L_LEC_02", "audioTitle": "Mini-Lecture 2: Telemedicine in Rural Communities", "script": [{"speaker": "Lecturer", "voice": "male", "text": "Telemedicine—delivering healthcare remotely through video and digital monitoring—has expanded rapidly in rural provinces. For patients with chronic conditions such as hypertension or diabetes, virtual follow-ups eliminate hours of travel and reduce missed appointments. Nevertheless, health policy experts point out two persistent barriers. First, unreliable broadband internet in remote villages can interrupt video consultations. Second, older patients who are unfamiliar with smartphones may still require assistance from local community health volunteers. Therefore, telemedicine works best as a complement to, rather than a complete replacement for, in-person clinics."}], "q": "What is one major benefit of telemedicine mentioned for chronic disease patients?", "o": ["It eliminates the need for medication.", "It reduces travel time and missed appointments.", "It guarantees faster internet speeds.", "It replaces all rural hospitals permanently."], "a": 1, "e": "ช่วยลดเวลาเดินทางหลายชั่วโมงและลดอัตราการผิดนัดตรวจ (eliminate hours of travel and reduce missed appointments)", "source": "enhanced"}, {"id": "L19", "part": "Listening", "sub": "Mini-Lecture", "groupId": "L_LEC_02", "audioTitle": "Mini-Lecture 2: Telemedicine in Rural Communities", "script": [{"speaker": "Lecturer", "voice": "male", "text": "Telemedicine—delivering healthcare remotely through video and digital monitoring—has expanded rapidly in rural provinces. For patients with chronic conditions such as hypertension or diabetes, virtual follow-ups eliminate hours of travel and reduce missed appointments. Nevertheless, health policy experts point out two persistent barriers. First, unreliable broadband internet in remote villages can interrupt video consultations. Second, older patients who are unfamiliar with smartphones may still require assistance from local community health volunteers. Therefore, telemedicine works best as a complement to, rather than a complete replacement for, in-person clinics."}], "q": "Who might help older patients who struggle with smartphones?", "o": ["Internet service technicians", "Local community health volunteers", "Hospital security guards", "Insurance sales agents"], "a": 1, "e": "ผู้สูงอายุที่ไม่คุ้นเคยสมาร์ตโฟนอาจยังต้องอาศัยความช่วยเหลือจากอาสาสมัครสาธารณสุขในชุมชน (community health volunteers)", "source": "enhanced"}, {"id": "L20", "part": "Listening", "sub": "Mini-Lecture", "groupId": "L_LEC_02", "audioTitle": "Mini-Lecture 2: Telemedicine in Rural Communities", "script": [{"speaker": "Lecturer", "voice": "male", "text": "Telemedicine—delivering healthcare remotely through video and digital monitoring—has expanded rapidly in rural provinces. For patients with chronic conditions such as hypertension or diabetes, virtual follow-ups eliminate hours of travel and reduce missed appointments. Nevertheless, health policy experts point out two persistent barriers. First, unreliable broadband internet in remote villages can interrupt video consultations. Second, older patients who are unfamiliar with smartphones may still require assistance from local community health volunteers. Therefore, telemedicine works best as a complement to, rather than a complete replacement for, in-person clinics."}], "q": "What does the lecturer conclude about telemedicine?", "o": ["It should completely replace physical clinics.", "It is ineffective for hypertension patients.", "It works best alongside traditional in-person clinics.", "It should only be used in large cities."], "a": 2, "e": "ผู้บรรยายสรุปว่า Telemedicine เหมาะจะใช้เสริมควบคู่ (a complement to) กับคลินิกปกติ ไม่ใช่ทดแทนทั้งหมด", "source": "enhanced"}, {"id": "S01", "part": "Structure", "sub": "Sentence Completion", "q": "Each of the newly admitted patients _____ assessed for fall risk within two hours of arrival.", "o": ["are", "is", "were", "have been"], "a": 1, "e": "ประธานหลักคือ Each (เอกพจน์) แม้ตามด้วย of the newly admitted patients จึงต้องใช้กริยาเอกพจน์ is", "source": "enhanced"}, {"id": "S02", "part": "Structure", "sub": "Sentence Completion", "q": "The ethics board insisted that all personal identifiers _____ from the dataset prior to analysis.", "o": ["are removed", "were removing", "be removed", "removed"], "a": 2, "e": "โครงสร้าง Subjunctive: insist that + S + V.bare; เนื่องจากข้อมูลถูกนำออก (Passive) จึงใช้ be removed", "source": "enhanced"}, {"id": "S03", "part": "Structure", "sub": "Sentence Completion", "q": "Not only _____ the protocol reduce infection rates, but it also shortened hospital stays.", "o": ["did", "was", "has", "does"], "a": 0, "e": "Not only ขึ้นต้นประโยคต้องทำ Inversion (V.ช่วย + S + V.1) และประโยคหลังใช้ shortened (อดีต) จึงใช้ did", "source": "enhanced"}, {"id": "S04", "part": "Structure", "sub": "Sentence Completion", "q": "Had the laboratory equipment arrived on schedule, the researchers _____ the pilot study last month.", "o": ["would complete", "will have completed", "would have completed", "completed"], "a": 2, "e": "Inversion ของ If-Clause Type 3 (Had + S + V.3 = If + S + had + V.3) ประโยคหลักจึงใช้ would have + V.3", "source": "enhanced"}, {"id": "S05", "part": "Structure", "sub": "Sentence Completion", "q": "_____ the heavy rainfall, the outdoor health fair attracted over three hundred visitors.", "o": ["Although", "Despite", "Because", "Whereas"], "a": 1, "e": "the heavy rainfall เป็นกลุ่มคำนาม (Noun Phrase) และความหมายขัดแย้งกัน จึงใช้ Despite (Although ต้องตามด้วยประโยค S+V)", "source": "enhanced"}, {"id": "S06", "part": "Structure", "sub": "Sentence Completion", "q": "The number of postgraduate applicants from neighboring countries _____ risen steadily since 2023.", "o": ["have", "are", "has", "were"], "a": 2, "e": "The number of + N.พหูพจน์ ถือเป็นประธานเอกพจน์ (เน้นตัวเลข/จำนวน) จึงใช้ has", "source": "enhanced"}, {"id": "S07", "part": "Structure", "sub": "Sentence Completion", "q": "Having _____ for three hours without a break, the team decided to pause the simulation.", "o": ["worked", "working", "been work", "to work"], "a": 0, "e": "Perfect Participle (Active): Having + V.3 แสดงว่าทำงานต่อเนื่องมาก่อนแล้วจึงตัดสินใจพัก", "source": "enhanced"}, {"id": "S08", "part": "Structure", "sub": "Sentence Completion", "q": "The head nurse had the newly hired staff _____ the safety checklist before their first shift.", "o": ["to review", "reviewing", "reviewed", "review"], "a": 3, "e": "Causative Verb: have + คน (staff) + V.bare (review) หมายถึงมอบหมายให้ใครทำอะไร", "source": "enhanced"}, {"id": "S09", "part": "Structure", "sub": "Sentence Completion", "q": "Could you please tell me how long _____ to process a scholarship renewal?", "o": ["does it take", "it takes", "takes it", "is it taking"], "a": 1, "e": "คำถามซ้อน (Embedded Question) หลัง how long ต้องเรียงแบบประโยคบอกเล่า: ประธาน + กริยา (it takes)", "source": "enhanced"}, {"id": "S10", "part": "Structure", "sub": "Sentence Completion", "q": "Neither the coordinator nor the committee members _____ informed about the room change.", "o": ["was", "is", "were", "has been"], "a": 2, "e": "Neither A nor B กริยาผันตามประธานตัวหลัง (committee members = พหูพจน์) จึงใช้ were", "source": "enhanced"}, {"id": "S11", "part": "Structure", "sub": "Sentence Completion", "q": "There is very _____ empirical evidence to support that claim at this stage.", "o": ["few", "many", "little", "several"], "a": 2, "e": "evidence เป็นคำนามนับไม่ได้ (Uncountable Noun) จึงใช้ little (ส่วน few/many/several ใช้กับนามนับได้พหูพจน์)", "source": "enhanced"}, {"id": "S12", "part": "Structure", "sub": "Sentence Completion", "q": "The revised guideline aims to improve accuracy, reduce delays, and _____ patient satisfaction.", "o": ["enhancing", "enhance", "enhancement", "enhanced"], "a": 1, "e": "Parallel Structure หลัง to: improve..., reduce..., and enhance... ต้องเป็น V.1 รูปฐานเหมือนกันทั้งหมด", "source": "enhanced"}, {"id": "S13", "part": "Structure", "sub": "Sentence Completion", "q": "Dr. Somchai, _____ research focuses on vascular care, will deliver the opening lecture.", "o": ["who", "which", "whom", "whose"], "a": 3, "e": "Whose แสดงความเป็นเจ้าของ ขยายคำนาม research (งานวิจัยของ ดร.สมชาย)", "source": "enhanced"}, {"id": "S14", "part": "Structure", "sub": "Sentence Completion", "q": "Rarely _____ such a rapid improvement in compliance after a single training session.", "o": ["we have observed", "have we observed", "we observed", "did we observed"], "a": 1, "e": "Rarely (แทบจะไม่) ขึ้นต้นประโยค ต้องทำ Inversion: have + we + observed", "source": "enhanced"}, {"id": "S15", "part": "Structure", "sub": "Sentence Completion", "q": "By the time the external auditors arrive next Monday, the department _____ all quality records.", "o": ["will have updated", "updated", "has updating", "will be update"], "a": 0, "e": "By the time + Present Simple (arrive), ประโยคหลักใช้ Future Perfect (will have + V.3) เพื่อเน้นว่าจะทำเสร็จก่อนจุดเวลาในอนาคต", "source": "enhanced"}, {"id": "E01", "part": "Structure", "sub": "Error Identification", "q": "Identify the grammatical error:  The [A] <u>equipments</u> used in the [B] <u>simulation</u> lab must be [C] <u>inspected</u> [D] <u>regularly</u>.", "o": ["[A] equipments", "[B] simulation", "[C] inspected", "[D] regularly"], "a": 0, "e": "equipment เป็นคำนามนับไม่ได้ ห้ามเติม -s ต้องแก้เป็น equipment", "source": "enhanced"}, {"id": "E02", "part": "Structure", "sub": "Error Identification", "q": "Identify the grammatical error:  [A] <u>Because of</u> the seminar [B] <u>was postponed</u>, several speakers had to [C] <u>reschedule</u> their [D] <u>flights</u>.", "o": ["[A] Because of", "[B] was postponed", "[C] reschedule", "[D] flights"], "a": 0, "e": "the seminar was postponed เป็นประโยคเต็ม (S+V) ต้องใช้ Because ไม่ใช่ Because of (ซึ่งตามด้วยคำนาม)", "source": "enhanced"}, {"id": "E03", "part": "Structure", "sub": "Error Identification", "q": "Identify the grammatical error:  The director suggested that every [A] <u>participant</u> [B] <u>submits</u> the evaluation [C] <u>before</u> leaving [D] <u>the venue</u>.", "o": ["[A] participant", "[B] submits", "[C] before", "[D] the venue"], "a": 1, "e": "หลัง suggested that (Subjunctive) กริยาต้องเป็นรูปฐานไม่เติม -s ต้องแก้ submits เป็น submit", "source": "enhanced"}, {"id": "E04", "part": "Structure", "sub": "Error Identification", "q": "Identify the grammatical error:  [A] <u>Despite</u> [B] <u>she studied</u> diligently for months, she was still [C] <u>nervous</u> about the [D] <u>oral exam</u>.", "o": ["[A] Despite", "[B] she studied", "[C] nervous", "[D] oral exam"], "a": 0, "e": "she studied เป็นประโยค (S+V) จึงใช้ Despite ไม่ได้ ต้องแก้เป็น Although / Even though (หรือแก้ด้านหลังเป็น Despite studying)", "source": "enhanced"}, {"id": "E05", "part": "Structure", "sub": "Error Identification", "q": "Identify the grammatical error:  One of the most [A] <u>effective</u> [B] <u>strategy</u> for reducing errors [C] <u>is</u> standardized [D] <u>communication</u>.", "o": ["[A] effective", "[B] strategy", "[C] is", "[D] communication"], "a": 1, "e": "โครงสร้าง One of the + N.พหูพจน์ ต้องแก้ strategy เป็น strategies (ส่วนกริยา is ถูกแล้วเพราะผันตาม One)", "source": "enhanced"}, {"id": "E06", "part": "Structure", "sub": "Error Identification", "q": "Identify the grammatical error:  The data [A] <u>collecting</u> during the [B] <u>three-month</u> trial revealed a [C] <u>significant</u> drop in [D] <u>readmissions</u>.", "o": ["[A] collecting", "[B] three-month", "[C] significant", "[D] readmissions"], "a": 0, "e": "ข้อมูลถูกเก็บรวบรวม (Passive) ต้องใช้ Past Participle คือ collected ไม่ใช่ collecting", "source": "enhanced"}, {"id": "E07", "part": "Structure", "sub": "Error Identification", "q": "Identify the grammatical error:  She has been [A] <u>working</u> at the [B] <u>regional</u> medical center [C] <u>since</u> more than [D] <u>ten years</u>.", "o": ["[A] working", "[B] regional", "[C] since", "[D] ten years"], "a": 2, "e": "more than ten years เป็นช่วงระยะเวลา (Duration) ต้องใช้ for ไม่ใช่ since (since ใช้กับจุดเริ่มต้น)", "source": "enhanced"}, {"id": "E08", "part": "Structure", "sub": "Error Identification", "q": "Identify the grammatical error:  The new software is [A] <u>much more</u> [B] <u>efficiently</u> than the [C] <u>previous</u> version [D] <u>installed</u> last year.", "o": ["[A] much more", "[B] efficiently", "[C] previous", "[D] installed"], "a": 1, "e": "หลัง verb to be (is) ต้องใช้ Adjective เพื่อขยายประธาน (software) ต้องแก้ efficiently เป็น efficient", "source": "enhanced"}, {"id": "E09", "part": "Structure", "sub": "Error Identification", "q": "Identify the grammatical error:  Students are [A] <u>strongly</u> advised [B] <u>checking</u> their [C] <u>assigned</u> seating [D] <u>in advance</u>.", "o": ["[A] strongly", "[B] checking", "[C] assigned", "[D] in advance"], "a": 1, "e": "โครงสร้าง be advised + to V.1 ต้องแก้ checking เป็น to check", "source": "enhanced"}, {"id": "E10", "part": "Structure", "sub": "Error Identification", "q": "Identify the grammatical error:  [A] <u>Not until</u> the final report [B] <u>was</u> verified [C] <u>the committee</u> announced [D] <u>the winners</u>.", "o": ["[A] Not until", "[B] was", "[C] the committee", "[D] the winners"], "a": 2, "e": "Not until ขึ้นต้นประโยค ประโยคหลักต้องทำ Inversion เป็น did the committee announce", "source": "enhanced"}, {"id": "V01", "part": "Vocab & Conv", "sub": "Academic Vocabulary", "q": "The researchers decided to _____ the pilot results before recommending nationwide adoption.", "o": ["corroborate", "obstruct", "deteriorate", "alleviate"], "a": 0, "e": "corroborate = ยืนยัน/พิสูจน์ซ้ำด้วยหลักฐานเพิ่มเติม (obstruct=ขัดขวาง, deteriorate=เสื่อมลง, alleviate=บรรเทา)", "source": "enhanced"}, {"id": "V02", "part": "Vocab & Conv", "sub": "Phrasal Verb", "q": "Due to a scheduling conflict, the committee had to 'call off' Thursday's briefing. 'Call off' means:", "o": ["postpone", "cancel", "extend", "announce"], "a": 1, "e": "call off = ยกเลิก (cancel) ส่วน put off = เลื่อนออกไป (postpone)", "source": "enhanced"}, {"id": "V03", "part": "Vocab & Conv", "sub": "Academic Vocabulary", "q": "Although the initial findings were _____, the small sample size prevented any definitive conclusions.", "o": ["negligible", "promising", "redundant", "arbitrary"], "a": 1, "e": "ประโยคขัดแย้งด้วย Although... (แม้ผลเบื้องต้นจะดูมีแนวโน้มดี = promising แต่กลุ่มตัวอย่างเล็กจึงยังสรุปฟันธงไม่ได้)", "source": "enhanced"}, {"id": "V04", "part": "Vocab & Conv", "sub": "Phrasal Verb", "q": "The audit team will 'look into' the discrepancy between the two inventory logs. 'Look into' means:", "o": ["investigate", "ignore", "duplicate", "approve"], "a": 0, "e": "look into = ตรวจสอบ/สืบสวนหาข้อเท็จจริง (investigate)", "source": "enhanced"}, {"id": "V05", "part": "Vocab & Conv", "sub": "Academic Vocabulary", "q": "Regular hand hygiene remains the most _____ measure for preventing hospital-acquired infections.", "o": ["ambiguous", "feasible", "erratic", "hostile"], "a": 1, "e": "feasible = เป็นไปได้จริง/ทำได้จริงในทางปฏิบัติ (ambiguous=คลุมเครือ, erratic=ไม่แน่นอน, hostile=เป็นศัตรู)", "source": "enhanced"}, {"id": "V06", "part": "Vocab & Conv", "sub": "Conversation", "q": "A: Would you mind reviewing my abstract before I submit it?  B: _____", "o": ["Yes, I mind very much, send it over.", "Not at all. Email it to me this afternoon.", "No, I have no abstracts to review.", "You shouldn't mind submitting it."], "a": 1, "e": "ตอบรับคำขอ Would you mind...? อย่างสุภาพใช้ Not at all (ไม่รังเกียจเลย ยินดีช่วย)", "source": "enhanced"}, {"id": "V07", "part": "Vocab & Conv", "sub": "Conversation", "q": "A: Are you ready to finalize the budget today?  B: Let's 'sleep on it' and decide tomorrow morning. What does B suggest?", "o": ["Taking a nap in the conference room", "Postponing the decision to think it over overnight", "Canceling the budget permanently", "Approving the budget immediately"], "a": 1, "e": "สำนวน sleep on it = เก็บไปคิดทบทวนข้ามคืนก่อนค่อยตัดสินใจ", "source": "enhanced"}, {"id": "V08", "part": "Vocab & Conv", "sub": "Conversation", "q": "A: I heard Dr. Nida is stepping down as department chair.  B: Really? That comes completely 'out of the blue'. What does B mean?", "o": ["It was expected for a long time.", "It is completely unexpected.", "It happened during a sunny afternoon.", "Dr. Nida is feeling sad."], "a": 1, "e": "out of the blue = เกิดขึ้นอย่างกะทันหันโดยไม่คาดคิดมาก่อน", "source": "enhanced"}, {"id": "V09", "part": "Vocab & Conv", "sub": "Conversation", "q": "A: Should we invite the external consultants to the preliminary meeting?  B: I'd rather we ironed out the internal issues first. What does B prefer?", "o": ["Inviting the consultants immediately", "Resolving internal problems before involving outsiders", "Canceling all future meetings", "Asking consultants to solve internal issues"], "a": 1, "e": "iron out = แก้ไข/คลี่คลายปัญหา; B อยากแก้ปัญหาภายในให้เรียบร้อยก่อนค่อยเชิญคนนอก", "source": "enhanced"}, {"id": "V10", "part": "Vocab & Conv", "sub": "Conversation", "q": "A: How did the accreditation survey go?  B: Much smoother than expected—we passed with 'flying colors'. What does B mean?", "o": ["They barely met the minimum criteria.", "They failed and must re-apply.", "They succeeded with outstanding results.", "They decorated the ward with colorful banners."], "a": 2, "e": "pass with flying colors = ผ่านอย่างยอดเยี่ยม/ได้คะแนนหรือผลประเมินดีเยี่ยม", "source": "enhanced"}, {"id": "R01", "part": "Reading", "sub": "Notice & Policy", "groupId": "R_P1", "passageTitle": "Passage 1: Graduate Research Grant Guidelines", "p": "Graduate students enrolled full-time in a master's or doctoral program may apply for the Annual Research Mobility Grant, which provides up to 25,000 baht for international conference presentations. Applicants must submit an official letter of acceptance from the conference organizer, an itemized budget, and a supervisor's endorsement form at least 30 days before departure. Funding covers economy airfare and registration fees only; accommodation and daily meal allowances are excluded. Successful recipients are required to submit original receipts and a two-page summary report within 14 days of returning. Failure to do so may result in the recovery of the grant funds.", "q": "Which expense is eligible for coverage under this grant?", "o": ["Hotel accommodation near the venue", "Daily meal allowances during the trip", "Conference registration fees", "Business-class airfare upgrades"], "a": 2, "e": "ข้อความระบุชัดเจนว่า Funding covers economy airfare and registration fees only (ค่าที่พักและอาหารไม่ครอบคลุม)", "source": "enhanced"}, {"id": "R02", "part": "Reading", "sub": "Notice & Policy", "groupId": "R_P1", "passageTitle": "Passage 1: Graduate Research Grant Guidelines", "p": "Graduate students enrolled full-time in a master's or doctoral program may apply for the Annual Research Mobility Grant, which provides up to 25,000 baht for international conference presentations. Applicants must submit an official letter of acceptance from the conference organizer, an itemized budget, and a supervisor's endorsement form at least 30 days before departure. Funding covers economy airfare and registration fees only; accommodation and daily meal allowances are excluded. Successful recipients are required to submit original receipts and a two-page summary report within 14 days of returning. Failure to do so may result in the recovery of the grant funds.", "q": "When must an application be submitted?", "o": ["Within 14 days of returning from the conference", "At least 30 days prior to the departure date", "Immediately after paying for the hotel", "At the end of the academic semester"], "a": 1, "e": "ต้องยื่นเอกสารล่วงหน้าอย่างน้อย 30 วันก่อนวันเดินทาง (at least 30 days before departure)", "source": "enhanced"}, {"id": "R03", "part": "Reading", "sub": "Notice & Policy", "groupId": "R_P1", "passageTitle": "Passage 1: Graduate Research Grant Guidelines", "p": "Graduate students enrolled full-time in a master's or doctoral program may apply for the Annual Research Mobility Grant, which provides up to 25,000 baht for international conference presentations. Applicants must submit an official letter of acceptance from the conference organizer, an itemized budget, and a supervisor's endorsement form at least 30 days before departure. Funding covers economy airfare and registration fees only; accommodation and daily meal allowances are excluded. Successful recipients are required to submit original receipts and a two-page summary report within 14 days of returning. Failure to do so may result in the recovery of the grant funds.", "q": "What might happen if a recipient does not submit receipts and a report on time?", "o": ["The university may ask for the grant money back.", "The recipient will automatically receive another grant.", "The supervisor must attend the next conference.", "The conference organizer will cancel the presentation."], "a": 0, "e": "recovery of the grant funds หมายถึงการเรียกคืนเงินทุนที่ได้รับไป", "source": "enhanced"}, {"id": "R04", "part": "Reading", "sub": "Notice & Policy", "groupId": "R_P2", "passageTitle": "Passage 2: Campus Shuttle Service Revision", "p": "Effective 1 November, the university electric shuttle (Green Line) will adjust its weekday schedule to reduce congestion near the medical center. Buses will depart every 10 minutes during peak hours (7:30–9:30 a.m. and 4:00–6:00 p.m.) and every 20 minutes during off-peak periods. Stop B outside the Dental Building will be temporarily relocated 100 meters north while walkway repairs are underway. Passengers may track real-time bus locations through the KKU Transit app, though GPS signals may occasionally lag during severe thunderstorms. Weekend schedules remain unchanged.", "q": "How often does the Green Line shuttle run at 11:00 a.m. on a Tuesday?", "o": ["Every 10 minutes", "Every 20 minutes", "Every 30 minutes", "It does not operate at 11:00 a.m."], "a": 1, "e": "เวลา 11:00 น. อยู่ในช่วง off-peak periods (นอกชั่วโมงเร่งด่วน) รถออกทุก 20 นาที", "source": "enhanced"}, {"id": "R05", "part": "Reading", "sub": "Notice & Policy", "groupId": "R_P2", "passageTitle": "Passage 2: Campus Shuttle Service Revision", "p": "Effective 1 November, the university electric shuttle (Green Line) will adjust its weekday schedule to reduce congestion near the medical center. Buses will depart every 10 minutes during peak hours (7:30–9:30 a.m. and 4:00–6:00 p.m.) and every 20 minutes during off-peak periods. Stop B outside the Dental Building will be temporarily relocated 100 meters north while walkway repairs are underway. Passengers may track real-time bus locations through the KKU Transit app, though GPS signals may occasionally lag during severe thunderstorms. Weekend schedules remain unchanged.", "q": "Why has Stop B been moved?", "o": ["To make room for a new parking lot", "Because walkway repairs are taking place", "Because the Dental Building is closed", "To improve GPS signals"], "a": 1, "e": "ย้ายป้ายชั่วคราว 100 เมตรไปทางทิศเหนือระหว่างที่มีการซ่อมแซมทางเดิน (while walkway repairs are underway)", "source": "enhanced"}, {"id": "R06", "part": "Reading", "sub": "Notice & Policy", "groupId": "R_P2", "passageTitle": "Passage 2: Campus Shuttle Service Revision", "p": "Effective 1 November, the university electric shuttle (Green Line) will adjust its weekday schedule to reduce congestion near the medical center. Buses will depart every 10 minutes during peak hours (7:30–9:30 a.m. and 4:00–6:00 p.m.) and every 20 minutes during off-peak periods. Stop B outside the Dental Building will be temporarily relocated 100 meters north while walkway repairs are underway. Passengers may track real-time bus locations through the KKU Transit app, though GPS signals may occasionally lag during severe thunderstorms. Weekend schedules remain unchanged.", "q": "Which statement is TRUE according to the notice?", "o": ["Weekend bus times have been shortened.", "The tracking app is guaranteed to be accurate in all weather.", "The new schedule aims to ease traffic near the medical center.", "All stops on the Green Line have been permanently relocated."], "a": 2, "e": "ประโยคแรกระบุจุดประสงค์เพื่อลดความแออัดใกล้ศูนย์การแพทย์ (reduce congestion near the medical center)", "source": "enhanced"}, {"id": "R07", "part": "Reading", "sub": "Academic Passage", "groupId": "R_P3", "passageTitle": "Passage 3: Standardized Handover Protocols in Critical Care", "p": "Communication breakdowns during shift handovers are a leading contributor to preventable adverse events in intensive care units. To address this, a tertiary teaching hospital implemented a structured handover tool known as ISBAR (Identify, Situation, Background, Assessment, Recommendation) across three surgical wards. Over a six-month evaluation, observers recorded a 42% decrease in omitted critical information—such as pending lab results and anticoagulation status—compared with pre-intervention audits. Furthermore, nurses reported higher confidence when assuming care for complex post-operative patients. Nevertheless, the study authors noted that handover duration initially increased by an average of four minutes per patient during the first month as staff adjusted to the new format. Because the hospital simultaneously introduced an electronic alert banner for high-risk medications, the researchers acknowledged that the observed reduction in medication discrepancies could not be attributed solely to the ISBAR tool.", "q": "What is the primary purpose of the passage?", "o": ["To criticize nurses for taking too long during shift changes", "To report the outcomes and limitations of implementing a structured handover tool", "To argue that electronic alerts should replace verbal handovers", "To explain how to diagnose post-operative complications"], "a": 1, "e": "บทความนำเสนอผลลัพธ์ (ลดการตกหล่นข้อมูล 42%, พยาบาลมั่นใจขึ้น) ควบคู่กับข้อจำกัด (ใช้เวลาเพิ่มช่วงแรก, มีตัวแปรแทรกซ้อนคือ electronic alert)", "source": "enhanced"}, {"id": "R08", "part": "Reading", "sub": "Academic Passage", "groupId": "R_P3", "passageTitle": "Passage 3: Standardized Handover Protocols in Critical Care", "p": "Communication breakdowns during shift handovers are a leading contributor to preventable adverse events in intensive care units. To address this, a tertiary teaching hospital implemented a structured handover tool known as ISBAR (Identify, Situation, Background, Assessment, Recommendation) across three surgical wards. Over a six-month evaluation, observers recorded a 42% decrease in omitted critical information—such as pending lab results and anticoagulation status—compared with pre-intervention audits. Furthermore, nurses reported higher confidence when assuming care for complex post-operative patients. Nevertheless, the study authors noted that handover duration initially increased by an average of four minutes per patient during the first month as staff adjusted to the new format. Because the hospital simultaneously introduced an electronic alert banner for high-risk medications, the researchers acknowledged that the observed reduction in medication discrepancies could not be attributed solely to the ISBAR tool.", "q": "What does 'this' in the second sentence ('To address this...') refer to?", "o": ["The length of surgical training", "Communication breakdowns causing preventable adverse events", "The cost of electronic alert banners", "Nurses' high confidence levels"], "a": 1, "e": "คำว่า this อ้างอิงกลับไปประโยคก่อนหน้า คือปัญหาการสื่อสารบกพร่องระหว่างรับส่งเวรที่นำไปสู่เหตุการณ์ไม่พึงประสงค์", "source": "enhanced"}, {"id": "R09", "part": "Reading", "sub": "Academic Passage", "groupId": "R_P3", "passageTitle": "Passage 3: Standardized Handover Protocols in Critical Care", "p": "Communication breakdowns during shift handovers are a leading contributor to preventable adverse events in intensive care units. To address this, a tertiary teaching hospital implemented a structured handover tool known as ISBAR (Identify, Situation, Background, Assessment, Recommendation) across three surgical wards. Over a six-month evaluation, observers recorded a 42% decrease in omitted critical information—such as pending lab results and anticoagulation status—compared with pre-intervention audits. Furthermore, nurses reported higher confidence when assuming care for complex post-operative patients. Nevertheless, the study authors noted that handover duration initially increased by an average of four minutes per patient during the first month as staff adjusted to the new format. Because the hospital simultaneously introduced an electronic alert banner for high-risk medications, the researchers acknowledged that the observed reduction in medication discrepancies could not be attributed solely to the ISBAR tool.", "q": "What happened to the length of handovers during the first month?", "o": ["It decreased immediately by 42%.", "It remained exactly the same.", "It increased by an average of four minutes per patient.", "It was eliminated by the electronic system."], "a": 2, "e": "ในเดือนแรก ระยะเวลารับส่งเวรเพิ่มขึ้นเฉลี่ย 4 นาทีต่อผู้ป่วย 1 ราย ระหว่างที่บุคลากรปรับตัว", "source": "enhanced"}, {"id": "R10", "part": "Reading", "sub": "Academic Passage", "groupId": "R_P3", "passageTitle": "Passage 3: Standardized Handover Protocols in Critical Care", "p": "Communication breakdowns during shift handovers are a leading contributor to preventable adverse events in intensive care units. To address this, a tertiary teaching hospital implemented a structured handover tool known as ISBAR (Identify, Situation, Background, Assessment, Recommendation) across three surgical wards. Over a six-month evaluation, observers recorded a 42% decrease in omitted critical information—such as pending lab results and anticoagulation status—compared with pre-intervention audits. Furthermore, nurses reported higher confidence when assuming care for complex post-operative patients. Nevertheless, the study authors noted that handover duration initially increased by an average of four minutes per patient during the first month as staff adjusted to the new format. Because the hospital simultaneously introduced an electronic alert banner for high-risk medications, the researchers acknowledged that the observed reduction in medication discrepancies could not be attributed solely to the ISBAR tool.", "q": "Why could the researchers not credit ISBAR alone for fewer medication discrepancies?", "o": ["Nurses refused to use the ISBAR form.", "An electronic alert for high-risk medications was introduced at the same time.", "The study lasted less than one week.", "Medication discrepancies actually increased."], "a": 1, "e": "โรงพยาบาลนำแบนเนอร์แจ้งเตือนยาความเสี่ยงสูงมาใช้พร้อมกัน (simultaneously) จึงแยกไม่ได้ว่าผลมาจาก ISBAR เพียงอย่างเดียวหรือไม่", "source": "enhanced"}, {"id": "R11", "part": "Reading", "sub": "Academic Passage", "groupId": "R_P3", "passageTitle": "Passage 3: Standardized Handover Protocols in Critical Care", "p": "Communication breakdowns during shift handovers are a leading contributor to preventable adverse events in intensive care units. To address this, a tertiary teaching hospital implemented a structured handover tool known as ISBAR (Identify, Situation, Background, Assessment, Recommendation) across three surgical wards. Over a six-month evaluation, observers recorded a 42% decrease in omitted critical information—such as pending lab results and anticoagulation status—compared with pre-intervention audits. Furthermore, nurses reported higher confidence when assuming care for complex post-operative patients. Nevertheless, the study authors noted that handover duration initially increased by an average of four minutes per patient during the first month as staff adjusted to the new format. Because the hospital simultaneously introduced an electronic alert banner for high-risk medications, the researchers acknowledged that the observed reduction in medication discrepancies could not be attributed solely to the ISBAR tool.", "q": "The word 'omitted' in the passage is closest in meaning to:", "o": ["left out", "highlighted", "repeated", "verified"], "a": 0, "e": "omitted = ที่ถูกละเว้น/ตกหล่นไป ความหมายใกล้เคียงที่สุดคือ left out", "source": "enhanced"}, {"id": "R12", "part": "Reading", "sub": "Academic Passage", "groupId": "R_P4", "passageTitle": "Passage 4: Urban Micro-Parks and Stress Recovery", "p": "As metropolitan areas grow denser, city planners increasingly rely on 'micro-parks'—small vegetated plots tucked between commercial buildings—to provide accessible nature for residents. A multi-city observational study tracked salivary cortisol levels, a biological marker of stress, among 420 office workers who spent 20 minutes during lunch either in a micro-park or on a busy concrete plaza. Participants in the micro-park group showed a steeper decline in cortisol and reported greater mental restoration. Interestingly, the benefits did not depend on vigorous exercise; simply sitting quietly among trees yielded comparable reductions in stress. However, the researchers observed that micro-parks located beside heavy traffic corridors showed smaller restorative effects, likely due to persistent engine noise and air pollution. Urban designers therefore recommend combining greenery with acoustic barriers whenever possible.", "q": "What biological indicator did the researchers use to measure stress?", "o": ["Heart rate during vigorous running", "Salivary cortisol levels", "Blood sugar after lunch", "Daily sleep duration"], "a": 1, "e": "งานวิจัยวัดระดับคอร์ติซอลในน้ำลาย (salivary cortisol levels) ซึ่งเป็นตัวชี้วัดความเครียดทางชีวภาพ", "source": "enhanced"}, {"id": "R13", "part": "Reading", "sub": "Academic Passage", "groupId": "R_P4", "passageTitle": "Passage 4: Urban Micro-Parks and Stress Recovery", "p": "As metropolitan areas grow denser, city planners increasingly rely on 'micro-parks'—small vegetated plots tucked between commercial buildings—to provide accessible nature for residents. A multi-city observational study tracked salivary cortisol levels, a biological marker of stress, among 420 office workers who spent 20 minutes during lunch either in a micro-park or on a busy concrete plaza. Participants in the micro-park group showed a steeper decline in cortisol and reported greater mental restoration. Interestingly, the benefits did not depend on vigorous exercise; simply sitting quietly among trees yielded comparable reductions in stress. However, the researchers observed that micro-parks located beside heavy traffic corridors showed smaller restorative effects, likely due to persistent engine noise and air pollution. Urban designers therefore recommend combining greenery with acoustic barriers whenever possible.", "q": "What did the study reveal about physical activity in micro-parks?", "o": ["Vigorous exercise is required to lower cortisol.", "Sitting quietly among trees produced similar stress reductions.", "Office workers preferred jogging on concrete plazas.", "Exercise canceled out the benefits of greenery."], "a": 1, "e": "ประโยชน์ไม่ได้ขึ้นอยู่กับการออกกำลังกายหนัก แค่นั่งเงียบ ๆ ท่ามกลางต้นไม้ก็ได้ผลลดความเครียดใกล้เคียงกัน (comparable reductions)", "source": "enhanced"}, {"id": "R14", "part": "Reading", "sub": "Academic Passage", "groupId": "R_P4", "passageTitle": "Passage 4: Urban Micro-Parks and Stress Recovery", "p": "As metropolitan areas grow denser, city planners increasingly rely on 'micro-parks'—small vegetated plots tucked between commercial buildings—to provide accessible nature for residents. A multi-city observational study tracked salivary cortisol levels, a biological marker of stress, among 420 office workers who spent 20 minutes during lunch either in a micro-park or on a busy concrete plaza. Participants in the micro-park group showed a steeper decline in cortisol and reported greater mental restoration. Interestingly, the benefits did not depend on vigorous exercise; simply sitting quietly among trees yielded comparable reductions in stress. However, the researchers observed that micro-parks located beside heavy traffic corridors showed smaller restorative effects, likely due to persistent engine noise and air pollution. Urban designers therefore recommend combining greenery with acoustic barriers whenever possible.", "q": "Why were micro-parks next to busy roads less effective?", "o": ["They had no benches for sitting.", "Workers spent less than five minutes there.", "Ongoing traffic noise and air pollution likely reduced the benefit.", "Commercial buildings blocked all sunlight."], "a": 2, "e": "เสียงเครื่องยนต์และมลพิษทางอากาศที่ต่อเนื่อง (persistent engine noise and air pollution) ทำให้ผลในการฟื้นฟูจิตใจลดลง", "source": "enhanced"}, {"id": "R15", "part": "Reading", "sub": "Academic Passage", "groupId": "R_P4", "passageTitle": "Passage 4: Urban Micro-Parks and Stress Recovery", "p": "As metropolitan areas grow denser, city planners increasingly rely on 'micro-parks'—small vegetated plots tucked between commercial buildings—to provide accessible nature for residents. A multi-city observational study tracked salivary cortisol levels, a biological marker of stress, among 420 office workers who spent 20 minutes during lunch either in a micro-park or on a busy concrete plaza. Participants in the micro-park group showed a steeper decline in cortisol and reported greater mental restoration. Interestingly, the benefits did not depend on vigorous exercise; simply sitting quietly among trees yielded comparable reductions in stress. However, the researchers observed that micro-parks located beside heavy traffic corridors showed smaller restorative effects, likely due to persistent engine noise and air pollution. Urban designers therefore recommend combining greenery with acoustic barriers whenever possible.", "q": "What do urban designers recommend based on these findings?", "o": ["Replacing all concrete plazas with highways", "Pairing green spaces with sound-blocking structures", "Banning office workers from eating lunch outdoors", "Building micro-parks only in rural areas"], "a": 1, "e": "acoustic barriers = แผงกั้นเสียง/โครงสร้างลดเสียงรบกวน ซึ่งแนะนำให้ใช้ร่วมกับพื้นที่สีเขียว", "source": "enhanced"}, {"id": "R16", "part": "Reading", "sub": "Academic Passage", "groupId": "R_P4", "passageTitle": "Passage 4: Urban Micro-Parks and Stress Recovery", "p": "As metropolitan areas grow denser, city planners increasingly rely on 'micro-parks'—small vegetated plots tucked between commercial buildings—to provide accessible nature for residents. A multi-city observational study tracked salivary cortisol levels, a biological marker of stress, among 420 office workers who spent 20 minutes during lunch either in a micro-park or on a busy concrete plaza. Participants in the micro-park group showed a steeper decline in cortisol and reported greater mental restoration. Interestingly, the benefits did not depend on vigorous exercise; simply sitting quietly among trees yielded comparable reductions in stress. However, the researchers observed that micro-parks located beside heavy traffic corridors showed smaller restorative effects, likely due to persistent engine noise and air pollution. Urban designers therefore recommend combining greenery with acoustic barriers whenever possible.", "q": "The word 'yielded' in the passage is closest in meaning to:", "o": ["produced", "prevented", "delayed", "measured"], "a": 0, "e": "yielded ในบริบทนี้แปลว่า ก่อให้เกิด/ให้ผลลัพธ์ (produced)", "source": "enhanced"}, {"id": "R17", "part": "Reading", "sub": "Academic Passage", "groupId": "R_P5", "passageTitle": "Passage 5: Generative AI and Active Recall in Higher Education", "p": "Universities are actively debating how generative artificial intelligence tools influence student learning. A controlled experiment in an undergraduate biology course compared two groups preparing for a midterm exam. Group A used an AI assistant to generate instant summaries of textbook chapters, while Group B used the same tool to create practice quizzes and received explanations only after attempting each question. On the midterm exam, Group B outperformed Group A by an average of 14 percentage points, particularly on application questions that required transferring concepts to unfamiliar scenarios. Interestingly, during pre-exam surveys, Group A students rated their own confidence significantly higher than Group B students did. Educators refer to this gap as the 'illusion of competence': reading fluent, well-organized summaries feels effortless, leading learners to overestimate how much they truly understand.", "q": "How did Group B use the AI assistant differently from Group A?", "o": ["Group B avoided using AI entirely.", "Group B generated practice quizzes and answered before viewing explanations.", "Group B asked the AI to write their midterm exam.", "Group B only read textbook summaries aloud."], "a": 1, "e": "กลุ่ม B ใช้ AI สร้างแบบทดสอบฝึกหัดและลองตอบก่อนจึงดูคำอธิบาย (active recall)", "source": "enhanced"}, {"id": "R18", "part": "Reading", "sub": "Academic Passage", "groupId": "R_P5", "passageTitle": "Passage 5: Generative AI and Active Recall in Higher Education", "p": "Universities are actively debating how generative artificial intelligence tools influence student learning. A controlled experiment in an undergraduate biology course compared two groups preparing for a midterm exam. Group A used an AI assistant to generate instant summaries of textbook chapters, while Group B used the same tool to create practice quizzes and received explanations only after attempting each question. On the midterm exam, Group B outperformed Group A by an average of 14 percentage points, particularly on application questions that required transferring concepts to unfamiliar scenarios. Interestingly, during pre-exam surveys, Group A students rated their own confidence significantly higher than Group B students did. Educators refer to this gap as the 'illusion of competence': reading fluent, well-organized summaries feels effortless, leading learners to overestimate how much they truly understand.", "q": "What is meant by the 'illusion of competence'?", "o": ["Believing you understand material better than you actually do because reading summaries feels easy", "Scoring higher on an exam than you predicted beforehand", "Feeling anxious even after studying thoroughly", "Using AI tools without permission from an instructor"], "a": 0, "e": "ภาพลวงตาของความเข้าใจ เกิดจากการอ่านสรุปที่ลื่นไหลจนรู้สึกง่าย ทำให้ประเมินความเข้าใจของตัวเองสูงเกินจริง (overestimate)", "source": "enhanced"}, {"id": "R19", "part": "Reading", "sub": "Academic Passage", "groupId": "R_P5", "passageTitle": "Passage 5: Generative AI and Active Recall in Higher Education", "p": "Universities are actively debating how generative artificial intelligence tools influence student learning. A controlled experiment in an undergraduate biology course compared two groups preparing for a midterm exam. Group A used an AI assistant to generate instant summaries of textbook chapters, while Group B used the same tool to create practice quizzes and received explanations only after attempting each question. On the midterm exam, Group B outperformed Group A by an average of 14 percentage points, particularly on application questions that required transferring concepts to unfamiliar scenarios. Interestingly, during pre-exam surveys, Group A students rated their own confidence significantly higher than Group B students did. Educators refer to this gap as the 'illusion of competence': reading fluent, well-organized summaries feels effortless, leading learners to overestimate how much they truly understand.", "q": "On which type of exam question was Group B's advantage especially noticeable?", "o": ["True-or-false vocabulary definitions", "Questions requiring application to new situations", "Memorizing chapter titles", "Self-confidence survey ratings"], "a": 1, "e": "กลุ่ม B ทำได้โดดเด่นเป็นพิเศษในข้อสอบเชิงประยุกต์กับสถานการณ์ที่ไม่คุ้นเคย (application questions... unfamiliar scenarios)", "source": "enhanced"}, {"id": "R20", "part": "Reading", "sub": "Academic Passage", "groupId": "R_P5", "passageTitle": "Passage 5: Generative AI and Active Recall in Higher Education", "p": "Universities are actively debating how generative artificial intelligence tools influence student learning. A controlled experiment in an undergraduate biology course compared two groups preparing for a midterm exam. Group A used an AI assistant to generate instant summaries of textbook chapters, while Group B used the same tool to create practice quizzes and received explanations only after attempting each question. On the midterm exam, Group B outperformed Group A by an average of 14 percentage points, particularly on application questions that required transferring concepts to unfamiliar scenarios. Interestingly, during pre-exam surveys, Group A students rated their own confidence significantly higher than Group B students did. Educators refer to this gap as the 'illusion of competence': reading fluent, well-organized summaries feels effortless, leading learners to overestimate how much they truly understand.", "q": "Which conclusion is best supported by the passage?", "o": ["Generative AI always lowers undergraduate exam scores.", "High pre-exam confidence guarantees superior exam performance.", "How students interact with AI matters more than merely having access to it.", "Textbook summaries should be banned in biology courses."], "a": 2, "e": "ทั้งสองกลุ่มใช้ AI เหมือนกัน แต่วิธีใช้งาน (สร้างควิซฝึกคิด vs อ่านสรุปเฉย ๆ) ให้ผลลัพธ์ต่างกันอย่างชัดเจน", "source": "enhanced"}, {"id": "C01-01", "source": "classic", "setNum": 1, "part": "Structure", "sub": "ชุด 1 • Structure", "q": "Each of the students _____ a registration number.", "o": ["have", "has", "having", "are"], "a": 1, "e": "Each เป็นประธานเอกพจน์ จึงใช้ has แม้ students เป็นพหูพจน์"}, {"id": "C01-02", "source": "classic", "setNum": 1, "part": "Structure", "sub": "ชุด 1 • Structure", "q": "The office requires that every application _____ by Friday.", "o": ["is submitting", "submitted", "be submitted", "submits"], "a": 2, "e": "Require that ใช้กริยารูปฐาน และ application ถูกส่ง จึงเป็น be submitted"}, {"id": "C01-03", "source": "classic", "setNum": 1, "part": "Vocab & Conv", "sub": "ชุด 1 • Conversation", "q": "“Would you mind explaining this step?” Which response agrees to help?", "o": ["Not at all. Let me show you.", "Yes, I would rather not.", "You must not explain it.", "I have no steps."], "a": 0, "e": "Not at all ตอบรับคำขอ Would you mind อย่างสุภาพ หมายถึงไม่รังเกียจที่จะช่วย"}, {"id": "C01-04", "source": "classic", "setNum": 1, "part": "Reading", "sub": "ชุด 1 • Reading", "q": "When does the library close during examination week?", "o": ["At 8 p.m.", "At noon", "At 10 p.m.", "At midnight"], "a": 3, "e": "ข้อความระบุ stays open until midnight = เปิดถึงเที่ยงคืน", "p": "During examination week, the library stays open until midnight. After 8 p.m., only the ground floor is available. Students must show their university ID at the entrance.", "groupId": "CLASSIC_P_p1", "passageTitle": "บทอ่านชุดที่ 1 (P1)"}, {"id": "C01-05", "source": "classic", "setNum": 1, "part": "Reading", "sub": "ชุด 1 • Reading", "q": "Where can students study at 9 p.m.?", "o": ["On any floor", "On the ground floor", "Only outside", "On the top floor"], "a": 1, "e": "หลัง 20:00 น. ใช้ได้เฉพาะชั้นล่าง", "p": "During examination week, the library stays open until midnight. After 8 p.m., only the ground floor is available. Students must show their university ID at the entrance.", "groupId": "CLASSIC_P_p1", "passageTitle": "บทอ่านชุดที่ 1 (P1)"}, {"id": "C01-06", "source": "classic", "setNum": 1, "part": "Reading", "sub": "ชุด 1 • Reading", "q": "What is required at the entrance?", "o": ["A university ID", "A library fine", "A reservation email", "A printed timetable"], "a": 0, "e": "ต้องแสดง university ID ไม่ได้ระบุเอกสารอื่น", "p": "During examination week, the library stays open until midnight. After 8 p.m., only the ground floor is available. Students must show their university ID at the entrance.", "groupId": "CLASSIC_P_p1", "passageTitle": "บทอ่านชุดที่ 1 (P1)"}, {"id": "C02-01", "source": "classic", "setNum": 2, "part": "Vocab & Conv", "sub": "ชุด 2 • Conversation", "q": "A: Is your report ready? B: Could I have one more day to finish it? What does B want?", "o": ["A new topic", "Permission to cancel", "Additional time", "A shorter report"], "a": 2, "e": "One more day คือขอเวลาเพิ่มหนึ่งวัน"}, {"id": "C02-02", "source": "classic", "setNum": 2, "part": "Vocab & Conv", "sub": "ชุด 2 • Conversation", "q": "A: Shall we take a taxi? B: The train costs much less. What is B suggesting?", "o": ["Taking the cheaper train", "Buying a taxi", "Avoiding all transport", "Paying more for a taxi"], "a": 0, "e": "เสนอรถไฟโดยชี้ข้อดีว่าราคาถูกกว่า"}, {"id": "C02-03", "source": "classic", "setNum": 2, "part": "Structure", "sub": "ชุด 2 • Structure", "q": "_____ the course was demanding, she completed it successfully.", "o": ["Despite", "Although", "Because of", "However"], "a": 1, "e": "Although ตามด้วยประโยคเต็มและแสดงความขัดแย้ง"}, {"id": "C02-04", "source": "classic", "setNum": 2, "part": "Structure", "sub": "ชุด 2 • Structure", "q": "The workshop was cancelled _____ too few people registered.", "o": ["because of", "despite", "unless", "because"], "a": 3, "e": "Because ตามด้วยประธานและกริยา: too few people registered"}, {"id": "C02-05", "source": "classic", "setNum": 2, "part": "Reading", "sub": "ชุด 2 • Reading", "q": "What increased?", "o": ["Job performance scores", "The number of staff enrolled", "The length of training", "The cost per person"], "a": 1, "e": "Enrolment หมายถึงจำนวนผู้ลงทะเบียน เพิ่มจาก 30 เป็น 75", "p": "After optional training was advertised more widely, enrolment rose from 30 to 75 staff members. The organisation did not measure changes in job performance.", "groupId": "CLASSIC_P_p2", "passageTitle": "บทอ่านชุดที่ 2 (P2)"}, {"id": "C02-06", "source": "classic", "setNum": 2, "part": "Reading", "sub": "ชุด 2 • Reading", "q": "Which conclusion is justified?", "o": ["Training improved every employee’s work.", "Advertising reduced enrolment.", "More people enrolled, but performance improvement was not established.", "All employees were required to attend."], "a": 2, "e": "จำนวนลงทะเบียนเพิ่มไม่เท่ากับมีหลักฐานว่าผลงานดีขึ้น และหลักสูตรเป็น optional", "p": "After optional training was advertised more widely, enrolment rose from 30 to 75 staff members. The organisation did not measure changes in job performance.", "groupId": "CLASSIC_P_p2", "passageTitle": "บทอ่านชุดที่ 2 (P2)"}, {"id": "C03-01", "source": "classic", "setNum": 3, "part": "Structure", "sub": "ชุด 3 • Structure", "q": "The new system processes requests more _____.", "o": ["efficient", "efficiency", "efficiently", "efficiencies"], "a": 2, "e": "ใช้ adverb efficiently ขยาย processes"}, {"id": "C03-02", "source": "classic", "setNum": 3, "part": "Structure", "sub": "ชุด 3 • Structure", "q": "She has worked in this department _____ March.", "o": ["since", "for", "during", "by"], "a": 0, "e": "Since ใช้กับจุดเริ่มต้น ส่วน for ใช้กับระยะเวลา"}, {"id": "C03-03", "source": "classic", "setNum": 3, "part": "Structure", "sub": "ชุด 3 • Structure", "q": "By the time the seminar began, the technician _____ all the microphones.", "o": ["checks", "has checked", "will check", "had checked"], "a": 3, "e": "เหตุการณ์ตรวจเสร็จก่อนอีกเหตุการณ์ในอดีต ใช้ past perfect"}, {"id": "C03-04", "source": "classic", "setNum": 3, "part": "Vocab & Conv", "sub": "ชุด 3 • Conversation", "q": "“Could you give me a hand with these boxes?” means:", "o": ["Count my fingers.", "Help me move the boxes.", "Buy some new boxes.", "Leave the boxes alone."], "a": 1, "e": "Give someone a hand = ช่วยเหลือ ไม่ใช่ให้มือจริง ๆ"}, {"id": "C03-05", "source": "classic", "setNum": 3, "part": "Reading", "sub": "ชุด 3 • Reading", "q": "When does the 48-hour payment period begin?", "o": ["When the workshop starts", "When an advertisement appears", "When payment instructions arrive", "When a refund is issued"], "a": 2, "e": "นับจาก receiving the payment instructions ไม่ใช่วันเริ่มอบรม", "p": "To confirm a workshop place, pay within 48 hours of receiving the payment instructions. Cancellations made at least seven days before the workshop qualify for a refund.", "groupId": "CLASSIC_P_p3", "passageTitle": "บทอ่านชุดที่ 3 (P3)"}, {"id": "C03-06", "source": "classic", "setNum": 3, "part": "Reading", "sub": "ชุด 3 • Reading", "q": "Who qualifies for a refund?", "o": ["Someone cancelling eight days before the workshop", "Someone cancelling one day before it", "Everyone who misses the workshop", "Only someone who attends"], "a": 0, "e": "At least seven days = อย่างน้อยเจ็ดวัน ดังนั้นแปดวันเข้าเงื่อนไข", "p": "To confirm a workshop place, pay within 48 hours of receiving the payment instructions. Cancellations made at least seven days before the workshop qualify for a refund.", "groupId": "CLASSIC_P_p3", "passageTitle": "บทอ่านชุดที่ 3 (P3)"}, {"id": "C04-01", "source": "classic", "setNum": 4, "part": "Structure", "sub": "ชุด 4 • Structure", "q": "The researcher _____ article won the award will speak today.", "o": ["who", "whose", "which", "whom"], "a": 1, "e": "Whose แสดงความเป็นเจ้าของ ขยาย article ของ researcher"}, {"id": "C04-02", "source": "classic", "setNum": 4, "part": "Structure", "sub": "ชุด 4 • Structure", "q": "If the weather improves, we _____ the event outdoors.", "o": ["held", "would have held", "will hold", "had held"], "a": 2, "e": "เงื่อนไขที่เป็นไปได้: If + present simple, will + V1"}, {"id": "C04-03", "source": "classic", "setNum": 4, "part": "Structure", "sub": "ชุด 4 • Structure", "q": "Confidential records should _____ in a secure cabinet.", "o": ["keep", "keeping", "have keeping", "be kept"], "a": 3, "e": "Modal + be + V3 เป็น passive: เอกสารควรถูกเก็บ"}, {"id": "C04-04", "source": "classic", "setNum": 4, "part": "Vocab & Conv", "sub": "ชุด 4 • Vocabulary", "q": "Before deciding, we should weigh the pros and cons. This means we should:", "o": ["Consider advantages and disadvantages", "Measure the equipment", "Accept immediately", "Reject every option"], "a": 0, "e": "Pros and cons = ข้อดีข้อเสีย; weigh = พิจารณาอย่างรอบคอบ"}, {"id": "C04-05", "source": "classic", "setNum": 4, "part": "Reading", "sub": "ชุด 4 • Reading", "q": "What did users request?", "o": ["More car parks", "Safer routes for cycling", "Higher rental charges", "Fewer bicycles"], "a": 1, "e": "ผู้ใช้ขอ safer cycling routes", "p": "Users of a bicycle-sharing scheme asked for safer cycling routes. Although the scheme recorded many journeys, the evaluation did not identify how many of those journeys replaced car trips.", "groupId": "CLASSIC_P_p4", "passageTitle": "บทอ่านชุดที่ 4 (P4)"}, {"id": "C04-06", "source": "classic", "setNum": 4, "part": "Reading", "sub": "ชุด 4 • Reading", "q": "What remains unknown?", "o": ["Whether any journeys occurred", "Whether users requested safer routes", "How many bicycle journeys replaced car trips", "Whether bicycles were available"], "a": 2, "e": "ไม่มีข้อมูลว่าการใช้จักรยานแทนการใช้รถกี่เที่ยว จึงยังสรุปผลต่อรถไม่ได้", "p": "Users of a bicycle-sharing scheme asked for safer cycling routes. Although the scheme recorded many journeys, the evaluation did not identify how many of those journeys replaced car trips.", "groupId": "CLASSIC_P_p4", "passageTitle": "บทอ่านชุดที่ 4 (P4)"}, {"id": "C05-01", "source": "classic", "setNum": 5, "part": "Structure", "sub": "ชุด 5 • Structure", "q": "She is interested in _____ more about data analysis.", "o": ["learn", "learned", "to learn", "learning"], "a": 3, "e": "In เป็นบุพบท ตามด้วยคำนามหรือ V-ing"}, {"id": "C05-02", "source": "classic", "setNum": 5, "part": "Structure", "sub": "ชุด 5 • Structure", "q": "_____ she works during the day, she studies in the evening.", "o": ["Because", "Despite", "Because of", "Unless"], "a": 0, "e": "Because ตามด้วยประโยค บอกเหตุผลของการเรียนตอนเย็น"}, {"id": "C05-03", "source": "classic", "setNum": 5, "part": "Structure", "sub": "ชุด 5 • Structure", "q": "All _____ must sign the attendance sheet.", "o": ["participate", "participation", "participants", "participating"], "a": 2, "e": "ตำแหน่งประธานหลัง All ต้องการคำนามบุคคลพหูพจน์ participants"}, {"id": "C05-04", "source": "classic", "setNum": 5, "part": "Vocab & Conv", "sub": "ชุด 5 • Conversation", "q": "A: Would you like to join us for dinner? B: Thanks, but I have an early shift tomorrow. What does B do?", "o": ["Accepts enthusiastically", "Politely declines", "Changes tomorrow’s shift", "Asks for a later dinner"], "a": 1, "e": "ขอบคุณแล้วให้เหตุผล เป็นการปฏิเสธอย่างสุภาพ"}, {"id": "C05-05", "source": "classic", "setNum": 5, "part": "Reading", "sub": "ชุด 5 • Reading", "q": "What does “This approach” refer to?", "o": ["Buying a new book", "Reading notes repeatedly", "Avoiding review", "Recalling key ideas with the book closed"], "a": 3, "e": "คำอ้างอิงชี้กลับไปการปิดหนังสือแล้วนึกสาระจากความจำ", "p": "Rather than repeatedly reading their notes, students can close the book and recall the key ideas from memory. This approach reveals gaps in understanding and helps students decide what to review next.", "groupId": "CLASSIC_P_p5", "passageTitle": "บทอ่านชุดที่ 5 (P5)"}, {"id": "C05-06", "source": "classic", "setNum": 5, "part": "Reading", "sub": "ชุด 5 • Reading", "q": "What is the main purpose of the passage?", "o": ["To describe a useful review method", "To compare book prices", "To discourage all note-taking", "To announce an examination"], "a": 0, "e": "บทอ่านแนะนำวิธีทบทวนด้วยการเรียกคืนจากความจำและอธิบายประโยชน์", "p": "Rather than repeatedly reading their notes, students can close the book and recall the key ideas from memory. This approach reveals gaps in understanding and helps students decide what to review next.", "groupId": "CLASSIC_P_p5", "passageTitle": "บทอ่านชุดที่ 5 (P5)"}, {"id": "C06-01", "source": "classic", "setNum": 6, "part": "Structure", "sub": "ชุด 6 • Structure", "q": "The revised instructions are _____ than the previous version.", "o": ["clear", "clearest", "clearer", "clearly"], "a": 2, "e": "มี than ใช้ comparative: clearer"}, {"id": "C06-02", "source": "classic", "setNum": 6, "part": "Structure", "sub": "ชุด 6 • Structure", "q": "The team will identify problems, analyse causes, and _____ solutions.", "o": ["develop", "developing", "development", "developed"], "a": 0, "e": "โครงสร้างขนานหลังกริยาช่วย will: identify, analyse, develop"}, {"id": "C06-03", "source": "classic", "setNum": 6, "part": "Structure", "sub": "ชุด 6 • Structure", "q": "_____ a limited budget, the team completed the project.", "o": ["Although", "Because", "Since", "Despite"], "a": 3, "e": "Despite ตามด้วยกลุ่มคำนาม a limited budget และแสดงความขัดแย้ง"}, {"id": "C06-04", "source": "classic", "setNum": 6, "part": "Vocab & Conv", "sub": "ชุด 6 • Conversation", "q": "“You can use the room provided you finish by noon.” What is the condition?", "o": ["Start at noon", "Finish no later than noon", "Pay before noon", "Use another room"], "a": 1, "e": "Provided = ถ้า/โดยมีเงื่อนไขว่า; by noon = ไม่เกินเที่ยง"}, {"id": "C06-05", "source": "classic", "setNum": 6, "part": "Reading", "sub": "ชุด 6 • Reading", "q": "What has changed?", "o": ["The starting time", "The seminar date", "The room", "The topic"], "a": 2, "e": "เปลี่ยนสถานที่เป็น C204 แต่เวลา 9:00 น. คงเดิม", "p": "The seminar venue has changed to Room C204, but the starting time remains 9 a.m. Please download the materials in advance because Wi-Fi may be unreliable. Anyone needing printed copies should request them by Wednesday.", "groupId": "CLASSIC_P_p6", "passageTitle": "บทอ่านชุดที่ 6 (P6)"}, {"id": "C06-06", "source": "classic", "setNum": 6, "part": "Reading", "sub": "ชุด 6 • Reading", "q": "What should someone needing paper materials do?", "o": ["Request printed copies by Wednesday", "Wait for Wi-Fi on the day", "Arrive after 9 a.m.", "Change the venue"], "a": 0, "e": "ขอสำเนาพิมพ์ภายในวันพุธ การดาวน์โหลดล่วงหน้าช่วยเลี่ยงปัญหา Wi-Fi", "p": "The seminar venue has changed to Room C204, but the starting time remains 9 a.m. Please download the materials in advance because Wi-Fi may be unreliable. Anyone needing printed copies should request them by Wednesday.", "groupId": "CLASSIC_P_p6", "passageTitle": "บทอ่านชุดที่ 6 (P6)"}, {"id": "C07-01", "source": "classic", "setNum": 7, "part": "Structure", "sub": "ชุด 7 • Structure", "q": "Could you tell me where the interview _____?", "o": ["does take place", "takes place", "take place does", "is take place"], "a": 1, "e": "คำถามซ้อนใช้ลำดับประโยคบอกเล่า: where + S + V"}, {"id": "C07-02", "source": "classic", "setNum": 7, "part": "Structure", "sub": "ชุด 7 • Structure", "q": "The number of applications _____ increased this year.", "o": ["have", "are", "has", "were"], "a": 2, "e": "The number of เป็นประธานเอกพจน์ ใช้ has; ต่างจาก a number of"}, {"id": "C07-03", "source": "classic", "setNum": 7, "part": "Structure", "sub": "ชุด 7 • Structure", "q": "Applicants are required _____ two references.", "o": ["providing", "provide", "provided", "to provide"], "a": 3, "e": "Be required to + V1 = ถูกกำหนดให้ทำ"}, {"id": "C07-04", "source": "classic", "setNum": 7, "part": "Vocab & Conv", "sub": "ชุด 7 • Conversation", "q": "A: Shall we publish the figures now? B: I’d rather verify them first. What does B prefer?", "o": ["Checking accuracy before publication", "Publishing without checking", "Deleting all figures", "Asking readers to calculate them"], "a": 0, "e": "Would rather + V1 บอกความต้องการตรวจสอบก่อน"}, {"id": "C07-05", "source": "classic", "setNum": 7, "part": "Reading", "sub": "ชุด 7 • Reading", "q": "Which group had the higher average?", "o": ["The group with 68 points", "Those attending extra sessions", "Neither group", "The randomly assigned group"], "a": 1, "e": "กลุ่มเข้าเสริมเฉลี่ย 82 สูงกว่า 68", "p": "Participants chose whether to attend extra practice sessions. The attending group averaged 82 points, compared with 68 in the other group. The researchers described the findings as preliminary because the groups were not randomly assigned.", "groupId": "CLASSIC_P_p7", "passageTitle": "บทอ่านชุดที่ 7 (P7)"}, {"id": "C07-06", "source": "classic", "setNum": 7, "part": "Reading", "sub": "ชุด 7 • Reading", "q": "Why should the findings be interpreted cautiously?", "o": ["Both groups had identical scores", "Nobody attended extra sessions", "Self-selection may explain some differences", "All participants were randomly assigned"], "a": 2, "e": "ผู้เข้าร่วมเลือกเอง อาจต่างด้านแรงจูงใจหรือพื้นฐาน จึงยังพิสูจน์เหตุ–ผลไม่ได้", "p": "Participants chose whether to attend extra practice sessions. The attending group averaged 82 points, compared with 68 in the other group. The researchers described the findings as preliminary because the groups were not randomly assigned.", "groupId": "CLASSIC_P_p7", "passageTitle": "บทอ่านชุดที่ 7 (P7)"}, {"id": "C08-01", "source": "classic", "setNum": 8, "part": "Structure", "sub": "ชุด 8 • Structure", "q": "All documents must _____ before approval is granted.", "o": ["review", "reviewing", "have reviewing", "be reviewed"], "a": 3, "e": "Must + be + V3 เพราะเอกสารถูกตรวจ"}, {"id": "C08-02", "source": "classic", "setNum": 8, "part": "Structure", "sub": "ชุด 8 • Structure", "q": "If we had more space, we _____ another workstation.", "o": ["could install", "installed", "had installed", "will have installed"], "a": 0, "e": "เงื่อนไขสมมติปัจจุบัน If + past simple, could/would + V1"}, {"id": "C08-03", "source": "classic", "setNum": 8, "part": "Structure", "sub": "ชุด 8 • Structure", "q": "Neither the manager nor the assistants _____ available yesterday.", "o": ["was", "is", "were", "has been"], "a": 2, "e": "กริยาสอดคล้องกับ assistants ที่อยู่ใกล้ และ yesterday ใช้อดีต"}, {"id": "C08-04", "source": "classic", "setNum": 8, "part": "Vocab & Conv", "sub": "ชุด 8 • Vocabulary", "q": "The meeting has been put off until Friday. “Put off” means:", "o": ["completed", "postponed", "announced", "shortened"], "a": 1, "e": "Put off = เลื่อนออกไป"}, {"id": "C08-05", "source": "classic", "setNum": 8, "part": "Reading", "sub": "ชุด 8 • Reading", "q": "By how many percentage points did the rate fall?", "o": ["2", "8", "12", "4"], "a": 3, "e": "12% − 8% = 4 จุดเปอร์เซ็นต์ ไม่ใช่ลดลง 4% ในเชิงสัมพัทธ์", "p": "After a hospital introduced text reminders, the missed-appointment rate fell from 12% to 8%. However, some older patients did not use mobile phones. Staff welcomed the results but recommended retaining telephone reminders for those patients.", "groupId": "CLASSIC_P_p8", "passageTitle": "บทอ่านชุดที่ 8 (P8)"}, {"id": "C08-06", "source": "classic", "setNum": 8, "part": "Reading", "sub": "ชุด 8 • Reading", "q": "Which action is recommended?", "o": ["Keep telephone reminders for patients without mobile access", "Stop contacting older patients", "Use texts exclusively for everyone", "Cancel all appointments"], "a": 0, "e": "คงการโทรสำหรับคนที่ใช้ข้อความมือถือไม่ได้ เป็นท่าทีเชิงบวกแต่ระวังข้อจำกัด", "p": "After a hospital introduced text reminders, the missed-appointment rate fell from 12% to 8%. However, some older patients did not use mobile phones. Staff welcomed the results but recommended retaining telephone reminders for those patients.", "groupId": "CLASSIC_P_p8", "passageTitle": "บทอ่านชุดที่ 8 (P8)"}, {"id": "C09-01", "source": "classic", "setNum": 9, "part": "Structure", "sub": "ชุด 9 • Structure", "q": "A video _____ the procedure is available online.", "o": ["demonstrates", "demonstrating", "demonstrated it", "is demonstrate"], "a": 1, "e": "Demonstrating เป็น participle ขยาย video = วิดีโอที่สาธิต"}, {"id": "C09-02", "source": "classic", "setNum": 9, "part": "Structure", "sub": "ชุด 9 • Structure", "q": "Visitors are advised _____ the opening hours before travelling.", "o": ["checking", "check", "to check", "checked"], "a": 2, "e": "Be advised to + V1 = ได้รับคำแนะนำให้ทำ"}, {"id": "C09-03", "source": "classic", "setNum": 9, "part": "Structure", "sub": "ชุด 9 • Structure", "q": "The study will determine _____ the intervention is effective.", "o": ["despite", "because of", "unless", "whether"], "a": 3, "e": "Whether = ว่า…หรือไม่ ใช้เปิดอนุประโยคกรรมของ determine"}, {"id": "C09-04", "source": "classic", "setNum": 9, "part": "Vocab & Conv", "sub": "ชุด 9 • Conversation", "q": "“You may send the report as long as the figures have been verified.” What is required?", "o": ["Verification of the figures", "A longer report", "A new recipient", "Deletion of all figures"], "a": 0, "e": "As long as ในบริบทนี้เป็นเงื่อนไข ไม่ได้บอกระยะเวลา"}, {"id": "C09-05", "source": "classic", "setNum": 9, "part": "Reading", "sub": "ชุด 9 • Reading", "q": "What change did employees report?", "o": ["Less frequent feedback", "Greater transparency", "Higher salaries", "Shorter working hours"], "a": 1, "e": "ข้อความระบุว่ากระบวนการโปร่งใสมากขึ้น ไม่ได้กล่าวถึงรายได้", "p": "An organisation introduced monthly anonymous surveys and published summaries of the feedback. Employees said the process was more transparent. The authors warned that the same approach might work differently in workplaces where staff were reluctant to criticise management.", "groupId": "CLASSIC_P_p9", "passageTitle": "บทอ่านชุดที่ 9 (P9)"}, {"id": "C09-06", "source": "classic", "setNum": 9, "part": "Reading", "sub": "ชุด 9 • Reading", "q": "Why might results differ elsewhere?", "o": ["All workplaces have identical cultures", "Anonymous surveys never work", "Willingness to criticise management can vary", "The surveys were held daily"], "a": 2, "e": "บริบทวัฒนธรรมและความกล้าวิจารณ์อาจทำให้ผลต่างกัน", "p": "An organisation introduced monthly anonymous surveys and published summaries of the feedback. Employees said the process was more transparent. The authors warned that the same approach might work differently in workplaces where staff were reluctant to criticise management.", "groupId": "CLASSIC_P_p9", "passageTitle": "บทอ่านชุดที่ 9 (P9)"}, {"id": "C10-01", "source": "classic", "setNum": 10, "part": "Structure", "sub": "ชุด 10 • Structure", "q": "By next Friday, the team _____ the final report.", "o": ["submits", "submitted", "has submitting", "will have submitted"], "a": 3, "e": "Future perfect: will have + V3 เน้นเสร็จภายในจุดเวลาในอนาคต"}, {"id": "C10-02", "source": "classic", "setNum": 10, "part": "Structure", "sub": "ชุด 10 • Structure", "q": "The delay may _____ by a technical fault.", "o": ["have been caused", "have caused", "causing", "be causing it"], "a": 0, "e": "May have been + V3 แสดงความเป็นไปได้ของเหตุการณ์อดีตแบบ passive"}, {"id": "C10-03", "source": "classic", "setNum": 10, "part": "Structure", "sub": "ชุด 10 • Structure", "q": "Not until the review was complete _____ the results.", "o": ["they released", "did they release", "they did released", "had release they"], "a": 1, "e": "Not until ขึ้นต้นประโยคทำให้ประโยคหลัก inversion: did + S + V1"}, {"id": "C10-04", "source": "classic", "setNum": 10, "part": "Structure", "sub": "ชุด 10 • Structure", "q": "If I had known about the urgent meeting, I _____ earlier.", "o": ["arrive", "will arrive", "would have arrived", "would arrive"], "a": 2, "e": "Third conditional สมมติสิ่งที่ไม่เกิดในอดีต: had known → would have arrived"}, {"id": "C10-05", "source": "classic", "setNum": 10, "part": "Reading", "sub": "ชุด 10 • Reading", "q": "What prevents all-night opening?", "o": ["A lack of survey questions", "Too many books", "A ban on quiet rooms", "Staffing limitations"], "a": 3, "e": "บทอ่านระบุข้อจำกัดจำนวนบุคลากร", "p": "A library plans to open additional quiet rooms, but staffing limits mean that they cannot remain open all night. A voluntary survey found strong demand for longer opening hours. The library noted that respondents might not represent all users.", "groupId": "CLASSIC_P_p10", "passageTitle": "บทอ่านชุดที่ 10 (P10)"}, {"id": "C10-06", "source": "classic", "setNum": 10, "part": "Reading", "sub": "ชุด 10 • Reading", "q": "What is a limitation of the survey?", "o": ["Volunteers may not represent the entire user population", "All library users were required to respond", "No one wanted longer hours", "It measured staffing levels exactly"], "a": 0, "e": "ผู้ตอบสมัครใจอาจเป็นกลุ่มที่มีความสนใจมากเป็นพิเศษ ไม่แทนผู้ใช้ทั้งหมด", "p": "A library plans to open additional quiet rooms, but staffing limits mean that they cannot remain open all night. A voluntary survey found strong demand for longer opening hours. The library noted that respondents might not represent all users.", "groupId": "CLASSIC_P_p10", "passageTitle": "บทอ่านชุดที่ 10 (P10)"}, {"id": "C11-01", "source": "classic", "setNum": 11, "part": "Structure", "sub": "ชุด 11 • Structure", "q": "The revised policy will take effect next month, _____ all staff members have received appropriate training.", "o": ["provided that", "despite", "whereas", "because of"], "a": 0, "e": "Provided that = โดยมีเงื่อนไขว่า ตามด้วยประโยค; despite/because of ตามด้วยคำนาม"}, {"id": "C11-02", "source": "classic", "setNum": 11, "part": "Structure", "sub": "ชุด 11 • Structure", "q": "Having _____ about the schedule change, the participants arrived at the correct venue.", "o": ["inform", "informing", "been informed", "to inform"], "a": 2, "e": "Having been + V3 คือได้รับแจ้งก่อนมาถึง เป็น perfect passive participle"}, {"id": "C11-03", "source": "classic", "setNum": 11, "part": "Structure", "sub": "ชุด 11 • Structure", "q": "The supervisor had the faulty printer _____ before the afternoon meeting.", "o": ["repair", "repaired", "repairing", "to repair"], "a": 1, "e": "Have + สิ่งของ + V3 = จัดให้มีคนทำให้ ไม่ได้ระบุว่าซ่อมเอง"}, {"id": "C11-04", "source": "classic", "setNum": 11, "part": "Vocab & Conv", "sub": "ชุด 11 • Conversation", "q": "A: Do you think the presentation needs any changes? B: The introduction is clear, but the conclusion could be more concise. What does B mean?", "o": ["The entire presentation must be rewritten.", "The conclusion should contain more detailed examples.", "The presentation is ready and cannot be improved.", "The conclusion could be expressed more briefly."], "a": 3, "e": "Concise = กระชับ ต้องการปรับบทสรุป ไม่ใช่เขียนทั้งหมดใหม่"}, {"id": "C11-05", "source": "classic", "setNum": 11, "part": "Reading", "sub": "ชุด 11 • Reading", "q": "What must visitors do during the closure?", "o": ["Register as staff permit holders.", "Obtain a temporary pass from security.", "Park in the east car park before 8 p.m.", "Wait until 28 October before entering the site."], "a": 1, "e": "ผู้มาติดต่อรับบัตรชั่วคราวจากจุดรักษาความปลอดภัย", "p": "From 26 to 28 October, the east car park will be closed for resurfacing. Staff permit holders may use the north car park without registering again. Visitors should use the south entrance and obtain a temporary pass from the security desk. Vehicles left in the east car park after 8 p.m. on 25 October may be moved. The work is expected to finish on 28 October, although heavy rain could delay reopening.", "groupId": "CLASSIC_P_park", "passageTitle": "บทอ่านชุดที่ 11 (PARK)"}, {"id": "C11-06", "source": "classic", "setNum": 11, "part": "Reading", "sub": "ชุด 11 • Reading", "q": "Which statement is most accurate?", "o": ["The east car park is guaranteed to reopen on 28 October.", "Staff must apply for a new permit to use the north car park.", "Bad weather may affect when the east car park reopens.", "Every vehicle in the east car park will definitely be removed."], "a": 2, "e": "Heavy rain could delay reopening = ฝนอาจทำให้เปิดช้า ไม่รับประกันวัน", "p": "From 26 to 28 October, the east car park will be closed for resurfacing. Staff permit holders may use the north car park without registering again. Visitors should use the south entrance and obtain a temporary pass from the security desk. Vehicles left in the east car park after 8 p.m. on 25 October may be moved. The work is expected to finish on 28 October, although heavy rain could delay reopening.", "groupId": "CLASSIC_P_park", "passageTitle": "บทอ่านชุดที่ 11 (PARK)"}, {"id": "C11-07", "source": "classic", "setNum": 11, "part": "Reading", "sub": "ชุด 11 • Reading", "q": "What did the second group do differently?", "o": ["They selected when reminders would be sent.", "They received no medication reminders.", "They participated for more than four weeks.", "They were unaware of the reminder method used."], "a": 0, "e": "กลุ่มที่สองเลือกเวลารับข้อความเอง", "p": "Researchers compared two methods of sending medication reminders. One group received a message at a fixed time each day, while another selected its preferred reminder time. The second group reported higher satisfaction and missed fewer reminders. However, participants knew which method they were receiving, and the study lasted only four weeks. The researchers therefore recommended a longer trial before concluding that personalised timing improves adherence.", "groupId": "CLASSIC_P_reminders", "passageTitle": "บทอ่านชุดที่ 11 (REMINDERS)"}, {"id": "C11-08", "source": "classic", "setNum": 11, "part": "Reading", "sub": "ชุด 11 • Reading", "q": "Why did the researchers recommend a longer trial?", "o": ["The study found no difference between the groups.", "The initial study was too brief to support a firm conclusion.", "Personalised reminders had already been proven ineffective.", "Participants refused to report their satisfaction."], "a": 1, "e": "ทดลองเพียงสี่สัปดาห์ ยังไม่รองรับข้อสรุปหนักแน่นเรื่อง adherence", "p": "Researchers compared two methods of sending medication reminders. One group received a message at a fixed time each day, while another selected its preferred reminder time. The second group reported higher satisfaction and missed fewer reminders. However, participants knew which method they were receiving, and the study lasted only four weeks. The researchers therefore recommended a longer trial before concluding that personalised timing improves adherence.", "groupId": "CLASSIC_P_reminders", "passageTitle": "บทอ่านชุดที่ 11 (REMINDERS)"}, {"id": "C12-01", "source": "classic", "setNum": 12, "part": "Structure", "sub": "ชุด 12 • Structure", "q": "The committee recommended that the revised procedure _____ before it was introduced throughout the organisation.", "o": ["be tested", "is tested", "was testing", "tested"], "a": 0, "e": "Recommend that + ประธาน + V1; passive ใช้ be tested"}, {"id": "C12-02", "source": "classic", "setNum": 12, "part": "Structure", "sub": "ชุด 12 • Structure", "q": "_____ receiving several reminders, some participants did not submit the form by the deadline.", "o": ["Although", "Because", "In spite of", "Therefore"], "a": 2, "e": "In spite of + V-ing แสดงความขัดแย้ง; although ต้องมีประธานและกริยาในโครงสร้างนี้"}, {"id": "C12-03", "source": "classic", "setNum": 12, "part": "Vocab & Conv", "sub": "ชุด 12 • Vocabulary", "q": "The researchers plan to carry out a follow-up study next year. “Carry out” means:", "o": ["cancel", "conduct", "postpone", "summarise"], "a": 1, "e": "Carry out a study = conduct a study ดำเนินการศึกษา"}, {"id": "C12-04", "source": "classic", "setNum": 12, "part": "Vocab & Conv", "sub": "ชุด 12 • Conversation", "q": "A: Can you confirm that all the figures in this table are correct? B: I’ve checked most of them, but I wouldn’t sign off on it just yet.", "o": ["B has confirmed that every figure is correct.", "B thinks the table should be deleted immediately.", "B wants the table approved before checking it.", "B is not ready to give final approval."], "a": 3, "e": "Sign off on = อนุมัติขั้นสุดท้าย; just yet บอกว่ายังไม่พร้อม"}, {"id": "C12-05", "source": "classic", "setNum": 12, "part": "Reading", "sub": "ชุด 12 • Reading", "q": "A participant cannot collect the certificate personally. What should the participant do?", "o": ["Wait for the certificate to arrive by mail.", "Ask a colleague to collect it without documentation.", "Complete the form authorising a colleague to collect it.", "Request a new training course."], "a": 2, "e": "รับแทนได้เมื่อกรอกแบบฟอร์มมอบอำนาจ ไม่ส่งไปรษณีย์อัตโนมัติ", "p": "Participants who completed the training may collect their certificates from the administration office from Monday onward. Please bring a staff identification card. Those who cannot collect their certificates in person may authorise a colleague by completing the attached form. Certificates will not be mailed automatically. Any spelling error in a participant’s name should be reported before collection, as corrections requested afterward may take up to ten working days.", "groupId": "CLASSIC_P_cert", "passageTitle": "บทอ่านชุดที่ 12 (CERT)"}, {"id": "C12-06", "source": "classic", "setNum": 12, "part": "Reading", "sub": "ชุด 12 • Reading", "q": "Why should name errors be reported before collection?", "o": ["Corrections requested later may require additional time.", "Certificates with errors are automatically mailed.", "The office closes permanently after Monday.", "Participants must repeat the training if an error is found."], "a": 0, "e": "แก้ชื่อหลังรับอาจใช้ถึงสิบวันทำการ", "p": "Participants who completed the training may collect their certificates from the administration office from Monday onward. Please bring a staff identification card. Those who cannot collect their certificates in person may authorise a colleague by completing the attached form. Certificates will not be mailed automatically. Any spelling error in a participant’s name should be reported before collection, as corrections requested afterward may take up to ten working days.", "groupId": "CLASSIC_P_cert", "passageTitle": "บทอ่านชุดที่ 12 (CERT)"}, {"id": "C12-07", "source": "classic", "setNum": 12, "part": "Reading", "sub": "ชุด 12 • Reading", "q": "Why might traffic volume have changed very little?", "o": ["Weekend bus services were completely cancelled.", "Many additional passengers had not previously travelled by car.", "Shopping areas became inaccessible by public transport.", "Officials increased the price of every bus journey."], "a": 1, "e": "หลายคนเดิมเดินหรือปั่นจักรยาน ไม่ใช่ขับรถ", "p": "A city introduced free weekend bus travel for six months. Passenger numbers increased, particularly on routes serving shopping areas. Traffic volume in the city centre, however, changed very little. Interviews suggested that many new passengers had previously walked or cycled rather than driven. Officials concluded that free fares made buses more attractive, but they cautioned that the scheme alone might not substantially reduce car use.", "groupId": "CLASSIC_P_bus", "passageTitle": "บทอ่านชุดที่ 12 (BUS)"}, {"id": "C12-08", "source": "classic", "setNum": 12, "part": "Reading", "sub": "ชุด 12 • Reading", "q": "Which conclusion is best supported?", "o": ["Free fares increased bus use but did not necessarily reduce car travel substantially.", "Every new bus passenger had previously driven into the city.", "Free weekend travel caused traffic volume to increase dramatically.", "The scheme failed to make buses more attractive."], "a": 0, "e": "ผู้โดยสารเพิ่มจริง แต่ปริมาณรถเปลี่ยนน้อย อย่าสรุปว่ารถลดมาก", "p": "A city introduced free weekend bus travel for six months. Passenger numbers increased, particularly on routes serving shopping areas. Traffic volume in the city centre, however, changed very little. Interviews suggested that many new passengers had previously walked or cycled rather than driven. Officials concluded that free fares made buses more attractive, but they cautioned that the scheme alone might not substantially reduce car use.", "groupId": "CLASSIC_P_bus", "passageTitle": "บทอ่านชุดที่ 12 (BUS)"}, {"id": "C13-01", "source": "classic", "setNum": 13, "part": "Structure", "sub": "ชุด 13 • Structure", "q": "Either the department head or the senior nurses _____ responsible for presenting the new protocol.", "o": ["is", "are", "has", "be"], "a": 1, "e": "Either…or… กริยาสอดคล้องกับ senior nurses ซึ่งอยู่ใกล้และเป็นพหูพจน์"}, {"id": "C13-02", "source": "classic", "setNum": 13, "part": "Structure", "sub": "ชุด 13 • Structure", "q": "There is _____ evidence to support the claim, so further investigation is required.", "o": ["few", "a few", "little", "many"], "a": 2, "e": "Evidence นับไม่ได้ ใช้ little = มีน้อยจนยังไม่พอ"}, {"id": "C13-03", "source": "classic", "setNum": 13, "part": "Structure", "sub": "ชุด 13 • Structure", "q": "The instructions were written clearly to prevent any _____ about how the device should be operated.", "o": ["confuse", "confused", "confusing", "confusion"], "a": 3, "e": "ต้องการคำนาม confusion เป็นกรรมของ prevent"}, {"id": "C13-04", "source": "classic", "setNum": 13, "part": "Vocab & Conv", "sub": "ชุด 13 • Conversation", "q": "A: Should we postpone the outdoor event because of the weather forecast? B: Let’s wait until the updated forecast is released before making the call.", "o": ["B has already decided to cancel the event.", "B wants more current information before deciding.", "B believes that weather cannot affect the event.", "B wants to hold the event immediately."], "a": 1, "e": "Make the call ในที่นี้ = ตัดสินใจ ไม่ใช่โทรศัพท์"}, {"id": "C13-05", "source": "classic", "setNum": 13, "part": "Reading", "sub": "ชุด 13 • Reading", "q": "A student encounters a technical problem at 6 p.m. What should the student expect?", "o": ["The problem will definitely be fixed that evening.", "The problem may not be resolved until the next working day.", "The computer room will close immediately.", "The student’s access will automatically be suspended."], "a": 1, "e": "เจ้าหน้าที่ถึง 16:30 น. ปัญหาช่วงเย็นอาจแก้วันทำการถัดไป", "p": "The computer room is available to registered students from 8 a.m. to 8 p.m. Users entering after 5 p.m. must scan their student cards at the main entrance. Technical support is available only until 4:30 p.m., so problems reported later may not be resolved until the following working day. Food is prohibited, but drinks in covered containers are permitted. Students who repeatedly leave their accounts logged in may have their access temporarily suspended.", "groupId": "CLASSIC_P_room", "passageTitle": "บทอ่านชุดที่ 13 (ROOM)"}, {"id": "C13-06", "source": "classic", "setNum": 13, "part": "Reading", "sub": "ชุด 13 • Reading", "q": "Which action is permitted?", "o": ["Bringing coffee in a container with a secure lid", "Entering after 5 p.m. without scanning a student card", "Leaving an account logged in repeatedly", "Eating a meal beside the computer"], "a": 0, "e": "อนุญาตเครื่องดื่มมีฝาปิด แต่ห้ามอาหาร", "p": "The computer room is available to registered students from 8 a.m. to 8 p.m. Users entering after 5 p.m. must scan their student cards at the main entrance. Technical support is available only until 4:30 p.m., so problems reported later may not be resolved until the following working day. Food is prohibited, but drinks in covered containers are permitted. Students who repeatedly leave their accounts logged in may have their access temporarily suspended.", "groupId": "CLASSIC_P_room", "passageTitle": "บทอ่านชุดที่ 13 (ROOM)"}, {"id": "C13-07", "source": "classic", "setNum": 13, "part": "Reading", "sub": "ชุด 13 • Reading", "q": "What benefit of recording the lectures is supported?", "o": ["Every student watched each recording from beginning to end.", "Recordings allowed more students to access the lecture content.", "Live attendance increased after recordings became available.", "Recorded lectures were proven to improve examination scores."], "a": 1, "e": "สัดส่วนผู้เข้าถึงเนื้อหาเพิ่ม ไม่ได้ยืนยันว่าดูครบหรือคะแนนดีขึ้น", "p": "A university recorded several large lectures and allowed students to watch them later. Attendance at the live sessions declined, but the overall proportion of students who accessed the lectures increased. Students reported that recordings were useful when work or illness prevented attendance. Nevertheless, some watched only short sections, and the university did not assess how attentively they viewed the material. The evaluation therefore showed improved access, but it could not establish whether students learned more.", "groupId": "CLASSIC_P_lecture", "passageTitle": "บทอ่านชุดที่ 13 (LECTURE)"}, {"id": "C13-08", "source": "classic", "setNum": 13, "part": "Reading", "sub": "ชุด 13 • Reading", "q": "Why could the university not conclude that students learned more?", "o": ["No student accessed the recorded lectures.", "The recordings were available only to lecturers.", "Accessing content does not show how attentively students watched or what they learned.", "All students attended every live session."], "a": 2, "e": "การเข้าถึงไม่เท่ากับการเรียนรู้ ยังไม่วัดความตั้งใจดูและผลการเรียน", "p": "A university recorded several large lectures and allowed students to watch them later. Attendance at the live sessions declined, but the overall proportion of students who accessed the lectures increased. Students reported that recordings were useful when work or illness prevented attendance. Nevertheless, some watched only short sections, and the university did not assess how attentively they viewed the material. The evaluation therefore showed improved access, but it could not establish whether students learned more.", "groupId": "CLASSIC_P_lecture", "passageTitle": "บทอ่านชุดที่ 13 (LECTURE)"}, {"id": "C14-01", "source": "classic", "setNum": 14, "part": "Structure", "sub": "ชุด 14 • Structure", "q": "Had the announcement been made earlier, more employees _____ the seminar.", "o": ["attended", "would attend", "would have attended", "have attended"], "a": 2, "e": "Had + S + V3 = If + S + had + V3; ผลอดีตสมมติใช้ would have + V3"}, {"id": "C14-02", "source": "classic", "setNum": 14, "part": "Structure", "sub": "ชุด 14 • Structure", "q": "The new database, _____ was introduced in September, allows staff to retrieve records more quickly.", "o": ["who", "which", "where", "whose"], "a": 1, "e": "Which ขยายสิ่งของใน non-defining relative clause"}, {"id": "C14-03", "source": "classic", "setNum": 14, "part": "Vocab & Conv", "sub": "ชุด 14 • Vocabulary", "q": "Several factors may account for the difference between the two groups. “Account for” means:", "o": ["explain", "ignore", "calculate", "eliminate"], "a": 0, "e": "Account for = อธิบายสาเหตุ ไม่ใช่คำนวณในบริบทนี้"}, {"id": "C14-04", "source": "classic", "setNum": 14, "part": "Vocab & Conv", "sub": "ชุด 14 • Conversation", "q": "A: Have you decided whether to apply for the position? B: Not yet. I’m still on the fence.", "o": ["B has submitted the application.", "B has definitely decided not to apply.", "B has not yet made a decision.", "B cannot find information about the position."], "a": 2, "e": "On the fence = ยังลังเล ไม่ตัดสินใจ"}, {"id": "C14-05", "source": "classic", "setNum": 14, "part": "Reading", "sub": "ชุด 14 • Reading", "q": "When can a borrowed item be renewed online?", "o": ["Whenever the service desk is closed", "Only after a replacement fee has been paid", "When no other user has reserved it", "After it has been placed in the collection box"], "a": 2, "e": "Unless another user has reserved it = เว้นแต่มีผู้อื่นจอง", "p": "Borrowed equipment must be returned to the service desk by 4 p.m. on the due date. Items may be renewed online unless another user has reserved them. Returning an item to the collection box after the desk closes will be recorded on the following working day. Users are responsible for checking that all accessories are included. A replacement fee may be charged for missing components, even if the main item is returned on time.", "groupId": "CLASSIC_P_loan", "passageTitle": "บทอ่านชุดที่ 14 (LOAN)"}, {"id": "C14-06", "source": "classic", "setNum": 14, "part": "Reading", "sub": "ชุด 14 • Reading", "q": "A user returns the main item on time but one accessory is missing. What may happen?", "o": ["The loan will automatically be renewed.", "The user may be charged a replacement fee.", "The missing accessory will be ignored.", "The item will be recorded as returned one week earlier."], "a": 1, "e": "อาจเก็บค่าทดแทนส่วนที่หาย แม้คืนชิ้นหลักตรงเวลา", "p": "Borrowed equipment must be returned to the service desk by 4 p.m. on the due date. Items may be renewed online unless another user has reserved them. Returning an item to the collection box after the desk closes will be recorded on the following working day. Users are responsible for checking that all accessories are included. A replacement fee may be charged for missing components, even if the main item is returned on time.", "groupId": "CLASSIC_P_loan", "passageTitle": "บทอ่านชุดที่ 14 (LOAN)"}, {"id": "C14-07", "source": "classic", "setNum": 14, "part": "Reading", "sub": "ชุด 14 • Reading", "q": "Which conclusion is directly supported?", "o": ["The arrangement was viewed positively by participating employees.", "Working from home caused productivity to double.", "Every employee chose to participate in the arrangement.", "Supervisors reported that deadlines were frequently missed."], "a": 0, "e": "ผู้เข้าร่วมรายงานความพึงพอใจเพิ่ม ไม่ใช่หลักฐานว่าผลิตภาพเพิ่มสองเท่า", "p": "An organisation offered employees the option of working from home two days per week. After three months, participating employees reported fewer interruptions and greater job satisfaction. Their supervisors also reported that deadlines were generally met. However, employees chose whether to participate, and the organisation did not compare productivity before and after the policy began. It therefore concluded that the arrangement was well received, but not that it had necessarily increased productivity.", "groupId": "CLASSIC_P_home", "passageTitle": "บทอ่านชุดที่ 14 (HOME)"}, {"id": "C14-08", "source": "classic", "setNum": 14, "part": "Reading", "sub": "ชุด 14 • Reading", "q": "Why could the organisation not conclude that productivity increased?", "o": ["Employees were randomly assigned to work locations.", "The organisation measured productivity continuously for several years.", "No employee reported greater job satisfaction.", "It lacked a before-and-after productivity comparison, and participation was self-selected."], "a": 3, "e": "ไม่มีข้อมูล productivity ก่อน–หลัง และผู้เข้าร่วมเลือกเอง จึงยืนยันเหตุ–ผลไม่ได้", "p": "An organisation offered employees the option of working from home two days per week. After three months, participating employees reported fewer interruptions and greater job satisfaction. Their supervisors also reported that deadlines were generally met. However, employees chose whether to participate, and the organisation did not compare productivity before and after the policy began. It therefore concluded that the arrangement was well received, but not that it had necessarily increased productivity.", "groupId": "CLASSIC_P_home", "passageTitle": "บทอ่านชุดที่ 14 (HOME)"}, {"id": "C15-01", "source": "classic", "setNum": 15, "part": "Structure", "sub": "ชุด 15 • Structure", "q": "Each of the proposed solutions _____ carefully evaluated before the final decision was made.", "o": ["were", "have been", "was", "evaluate"], "a": 2, "e": "Each เป็นเอกพจน์ และอดีต passive ใช้ was evaluated"}, {"id": "C15-02", "source": "classic", "setNum": 15, "part": "Structure", "sub": "ชุด 15 • Structure", "q": "Could you explain why the meeting _____ without prior notice?", "o": ["was cancelled", "did cancel", "was cancelling", "cancelled it"], "a": 0, "e": "คำถามซ้อน why + S + V และ meeting ถูกยกเลิก ใช้ passive"}, {"id": "C15-03", "source": "classic", "setNum": 15, "part": "Structure", "sub": "ชุด 15 • Structure", "q": "The updated software has produced a noticeable _____ in processing time.", "o": ["reduce", "reduced", "reduction", "reducing"], "a": 2, "e": "A noticeable + คำนาม: reduction"}, {"id": "C15-04", "source": "classic", "setNum": 15, "part": "Vocab & Conv", "sub": "ชุด 15 • Conversation", "q": "A: Do you think the new system has solved the problem? B: It’s an improvement, but I’m not entirely convinced yet.", "o": ["B considers the system completely successful.", "B sees some progress but still has doubts.", "B believes the previous system was better in every way.", "B has not seen the new system."], "a": 1, "e": "Not entirely convinced = ยังไม่มั่นใจเต็มที่ แม้เห็นว่าดีขึ้น"}, {"id": "C15-05", "source": "classic", "setNum": 15, "part": "Reading", "sub": "ชุด 15 • Reading", "q": "What must candidates present to enter the examination room?", "o": ["Only an identification document", "Only a printed confirmation email", "Identification and examination confirmation", "A phone showing that it has been switched off"], "a": 2, "e": "ประกาศสมมติระบุทั้งเอกสารประจำตัวและยืนยันสอบ พิมพ์หรือแสดงอีเมลก็ได้", "p": "Candidates should arrive at least 30 minutes before the scheduled start. Admission to the room requires both an identification document and the examination confirmation email, either printed or displayed on a phone. Bags must be placed in the designated area. Phones must be switched off before the examination begins. Candidates arriving after the instructions have been given may not receive additional time.", "groupId": "CLASSIC_P_exam", "passageTitle": "บทอ่านชุดที่ 15 (EXAM)"}, {"id": "C15-06", "source": "classic", "setNum": 15, "part": "Reading", "sub": "ชุด 15 • Reading", "q": "What is a possible consequence of arriving late?", "o": ["The candidate may have less time to complete the examination.", "The candidate will automatically receive extra time.", "The examination will be postponed for everyone.", "The candidate may keep a bag beside the desk."], "a": 0, "e": "อาจไม่ได้เวลาเพิ่ม จึงอาจเหลือเวลาทำน้อยลง", "p": "Candidates should arrive at least 30 minutes before the scheduled start. Admission to the room requires both an identification document and the examination confirmation email, either printed or displayed on a phone. Bags must be placed in the designated area. Phones must be switched off before the examination begins. Candidates arriving after the instructions have been given may not receive additional time.", "groupId": "CLASSIC_P_exam", "passageTitle": "บทอ่านชุดที่ 15 (EXAM)"}, {"id": "C15-07", "source": "classic", "setNum": 15, "part": "Reading", "sub": "ชุด 15 • Reading", "q": "What improvement was observed during the pilot?", "o": ["Staff completed more required fields than before.", "Patient transfers were eliminated entirely.", "The checklist was tested in every hospital ward.", "Additional training was cancelled."], "a": 0, "e": "กรอกช่องที่จำเป็นได้มากขึ้น ไม่ได้วัดทุกหอผู้ป่วย", "p": "A hospital tested a digital checklist intended to reduce omissions during patient transfers. During the pilot period, staff completed more required fields than before. However, the pilot involved only one ward, and staff received additional training immediately before it began. The hospital therefore regarded the results as encouraging but could not determine whether the checklist itself, the training, or both had produced the improvement.", "groupId": "CLASSIC_P_checklist", "passageTitle": "บทอ่านชุดที่ 15 (CHECKLIST)"}, {"id": "C15-08", "source": "classic", "setNum": 15, "part": "Reading", "sub": "ชุด 15 • Reading", "q": "Why was it difficult to identify the cause of the improvement?", "o": ["No changes were observed during the pilot.", "The checklist and additional training were introduced close together.", "Staff did not use the checklist at all.", "The hospital had already tested the system for several years."], "a": 1, "e": "Checklist กับอบรมมาใกล้กัน จึงแยกอิทธิพลของแต่ละอย่างไม่ได้", "p": "A hospital tested a digital checklist intended to reduce omissions during patient transfers. During the pilot period, staff completed more required fields than before. However, the pilot involved only one ward, and staff received additional training immediately before it began. The hospital therefore regarded the results as encouraging but could not determine whether the checklist itself, the training, or both had produced the improvement.", "groupId": "CLASSIC_P_checklist", "passageTitle": "บทอ่านชุดที่ 15 (CHECKLIST)"}];
+const PART_ORDER = ['Listening', 'Structure', 'Vocab & Conv', 'Reading'];
+const STORAGE_KEY = 'kept-allinone-175-v1';
+
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+
+let active = [];
+let answers = {};
+let checked = false;
+let seconds = 0;
+let timer = null;
+let voices = [];
+let speechCancelToken = 0;
+let fontScale = 1;
+
+const $ = id => document.getElementById(id);
+
+function persist() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch {}
+}
+
+// Font size adjuster
+function applyFontScale() {
+  document.documentElement.style.setProperty('--fs-scale', fontScale.toFixed(2));
+}
+$('fsDown').onclick = () => { fontScale = Math.max(0.85, fontScale - 0.08); applyFontScale(); };
+$('fsReset').onclick = () => { fontScale = 1; applyFontScale(); };
+$('fsUp').onclick = () => { fontScale = Math.min(1.35, fontScale + 0.08); applyFontScale(); };
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.dataset.tab;
+    $('tab-' + target).classList.add('active');
+    $('quiz-workspace').style.display = target === 'guide' ? 'none' : 'block';
+    if (target === 'guide') stopAudio();
+  };
+});
+
+// Populate Classic Sets 1-15 dropdown
+const classicSel = $('classicSet');
+for (let s = 1; s <= 15; s++) {
+  const cnt = BANK.filter(q => q.source === 'classic' && q.setNum === s).length;
+  classicSel.append(new Option(`ชุดที่ ${s} · ${s + 13} ต.ค. · ${cnt} ข้อ`, String(s)));
+}
+classicSel.append(new Option('รวมชุดเดิมทั้งหมด 1–15 (100 ข้อ)', 'all'));
+
+// Speech Synthesis (Cross-browser Chrome / Edge / Safari friendly)
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  voices = window.speechSynthesis.getVoices() || [];
+}
+loadVoices();
+if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function pickVoice(role) {
+  if (!voices.length) loadVoices();
+  const pref = $('accent').value;
+  let pool = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+  if (pref !== 'auto') {
+    const exact = pool.filter(v => v.lang.toLowerCase().startsWith(pref.toLowerCase()));
+    if (exact.length) pool = exact;
+  }
+  if (!pool.length) return null;
+  // Prefer local/natural voices for reliability
+  if (role === 'male') {
+    const m = pool.find(v => /male|david|daniel|alex|mark|george|guy|ryan/i.test(v.name));
+    if (m) return m;
+  }
+  if (role === 'female') {
+    const f = pool.find(v => /female|samantha|victoria|zira|karen|serena|aria|jenny|sonia/i.test(v.name));
+    if (f) return f;
+  }
+  return pool[0];
+}
+
+function stopAudio() {
+  speechCancelToken++;
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+  document.querySelectorAll('.audio-status').forEach(el => el.innerHTML = '');
+}
+
+function splitSentences(text) {
+  const parts = text.match(/[^.!?]+[.!?]*/g) || [text];
+  return parts.map(s => s.trim()).filter(Boolean);
+}
+
+function speakScript(scriptArr, statusEl) {
+  if (!('speechSynthesis' in window)) {
+    alert('เบราว์เซอร์นี้ไม่รองรับ Web Speech API กรุณาเปิดด้วย Chrome, Safari หรือ Edge');
+    return;
+  }
+  stopAudio();
+  const token = ++speechCancelToken;
+  const rate = parseFloat($('rate').value) || 0.95;
+
+  // Flatten into sentence chunks to prevent Chrome long-utterance cutoff
+  const queue = [];
+  scriptArr.forEach((line, lIdx) => {
+    splitSentences(line.text).forEach(chunk => {
+      queue.push({ speaker: line.speaker, voice: line.voice, text: chunk, lineNum: lIdx + 1, totalLines: scriptArr.length });
+    });
+  });
+
+  let idx = 0;
+  function speakNext() {
+    if (token !== speechCancelToken) return;
+    if (idx >= queue.length) {
+      if (statusEl) statusEl.textContent = 'เล่นจบแล้ว (กดฟังซ้ำได้)';
+      return;
+    }
+    const item = queue[idx];
+    const utter = new SpeechSynthesisUtterance(item.text);
+    const v = pickVoice(item.voice);
+    if (v) utter.voice = v;
+    utter.lang = v ? v.lang : ($('accent').value === 'auto' ? 'en-US' : $('accent').value);
+    utter.rate = rate;
+    utter.pitch = item.voice === 'male' ? 0.92 : (item.voice === 'female' ? 1.06 : 1.0);
+
+    if (statusEl) {
+      statusEl.innerHTML = `<span class="pulse"></span> กำลังพูด: ${item.speaker} (${item.lineNum}/${item.totalLines})`;
+    }
+    utter.onend = () => {
+      if (token !== speechCancelToken) return;
+      idx++;
+      setTimeout(speakNext, 180);
+    };
+    utter.onerror = () => {
+      if (token !== speechCancelToken) return;
+      if (statusEl) statusEl.textContent = 'หยุดเล่นเสียง';
+    };
+    window.speechSynthesis.speak(utter);
+  }
+
+  // Small cancel guard delay for Chrome/Edge stability
+  setTimeout(speakNext, 80);
+}
+
+$('testAudio').onclick = () => {
+  speakScript([
+    { speaker: 'System', voice: 'female', text: 'Audio check. Welcome to the Khon Kaen University KEPT Complete Review Lab.' }
+  ], null);
+};
+
+function shuffleArray(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function prepareItem(raw, doShuffleOptions) {
+  const item = JSON.parse(JSON.stringify(raw));
+  if (doShuffleOptions) {
+    const indexed = item.o.map((text, idx) => ({ text, isAns: idx === item.a }));
+    const shuffled = shuffleArray(indexed);
+    item.o = shuffled.map(x => x.text);
+    item.a = shuffled.findIndex(x => x.isAns);
+  }
+  return item;
+}
+
+function buildQuiz(customList = null, forceNoShuffle = false) {
+  stopAudio();
+  stopTimer();
+  seconds = 0;
+  $('clock').textContent = '00:00';
+  answers = {};
+  checked = false;
+  $('result-box').classList.remove('show');
+
+  const doShuffleQ = forceNoShuffle ? false : $('shuffleQ').checked;
+  const doShuffleO = forceNoShuffle ? false : $('shuffleO').checked;
+  const keepPartOrder = forceNoShuffle ? false : $('keepOrderPart').checked;
+  const preferUnseen = forceNoShuffle ? false : $('preferUnseen').checked;
+
+  let pool;
+  if (customList) {
+    pool = customList.slice();
+  } else {
+    const src = $('bankSource').value;
+    const mode = $('mode').value;
+    pool = BANK.filter(q => (src === 'all' || q.source === src) && (mode === 'mixed' || q.part === mode));
+  }
+
+  // Group passages & shared listening scripts together
+  const groupMap = new Map();
+  const blocks = [];
+  pool.forEach(q => {
+    if (q.groupId) {
+      if (!groupMap.has(q.groupId)) {
+        const grp = { part: q.part, items: [] };
+        groupMap.set(q.groupId, grp);
+        blocks.push(grp);
+      }
+      groupMap.get(q.groupId).items.push(q);
+    } else {
+      blocks.push({ part: q.part, items: [q] });
+    }
+  });
+
+  let orderedBlocks = doShuffleQ ? shuffleArray(blocks) : blocks;
+  if (preferUnseen && !customList) {
+    const unseen = orderedBlocks.filter(b => b.items.some(it => !saved[it.id]));
+    const seen = orderedBlocks.filter(b => b.items.every(it => !!saved[it.id]));
+    orderedBlocks = unseen.concat(seen);
+  }
+
+  const countVal = customList ? 'all' : $('count').value;
+  let chosen = [];
+
+  if (countVal === 'all') {
+    orderedBlocks.forEach(b => chosen.push(...b.items));
+  } else {
+    const target = parseInt(countVal, 10);
+    if (!customList && $('mode').value === 'mixed') {
+      const availParts = PART_ORDER.filter(p => orderedBlocks.some(b => b.part === p));
+      const baseRatios = { 'Listening': 0.22, 'Structure': 0.34, 'Vocab & Conv': 0.14, 'Reading': 0.30 };
+      const ratioSum = availParts.reduce((acc, p) => acc + baseRatios[p], 0);
+      availParts.forEach(p => {
+        const pBlocks = orderedBlocks.filter(b => b.part === p);
+        const pTarget = Math.max(1, Math.round(target * (baseRatios[p] / ratioSum)));
+        let added = 0;
+        for (const b of pBlocks) {
+          if (added >= pTarget) break;
+          chosen.push(...b.items);
+          added += b.items.length;
+        }
+      });
+      if (chosen.length > target + 2) chosen = chosen.slice(0, target);
+    } else {
+      for (const b of orderedBlocks) {
+        if (chosen.length >= target) break;
+        chosen.push(...b.items);
+      }
+      if (chosen.length > target) chosen = chosen.slice(0, target);
+    }
+  }
+
+  if (keepPartOrder) {
+    chosen.sort((a, b) => PART_ORDER.indexOf(a.part) - PART_ORDER.indexOf(b.part));
+  }
+
+  active = chosen.map(q => prepareItem(q, doShuffleO));
+  render();
+  updateHistory();
+}
+
+function badgeClass(part) {
+  if (part === 'Listening') return 'b-Listening';
+  if (part === 'Structure') return 'b-Structure';
+  if (part === 'Reading') return 'b-Reading';
+  return 'b-Vocab';
+}
+
+function render() {
+  const box = $('questions');
+  box.replaceChildren();
+
+  if (!active.length) {
+    const empty = document.createElement('div');
+    empty.className = 'panel';
+    empty.textContent = 'ยังไม่มีข้อสอบในเงื่อนไขนี้ (หากเลือกโหมด Listening แต่ตั้งค่าคลังเป็นชุดเดิม จะไม่มีข้อสอบฟังเสียง ให้เปลี่ยนคลังเป็น "รวมทั้งหมด 175 ข้อ" ครับ)';
+    box.append(empty);
+    updateProgress();
+    return;
+  }
+
+  let lastGroupRendered = null;
+
+  active.forEach((q, idx) => {
+    const card = document.createElement('article');
+
+    const meta = document.createElement('div');
+    meta.style.marginBottom = '6px';
+    meta.innerHTML = `<span class="badge ${badgeClass(q.part)}">${q.part}</span><span class="muted">${q.sub} • รหัส ${q.id}</span>`;
+    card.append(meta);
+
+    if (q.script) {
+      const isSameGroup = q.groupId && q.groupId === lastGroupRendered;
+      const abox = document.createElement('div');
+      abox.className = 'audio-box';
+
+      const ahead = document.createElement('div');
+      ahead.className = 'audio-head';
+      ahead.innerHTML = `<b>🎧 ${q.audioTitle}${isSameGroup ? ' (เสียงเดียวกับข้อก่อนหน้า)' : ''}</b>`;
+      const statusSpan = document.createElement('span');
+      statusSpan.className = 'audio-status';
+      ahead.append(statusSpan);
+      abox.append(ahead);
+
+      const ctrls = document.createElement('div');
+      ctrls.className = 'audio-controls';
+
+      const playBtn = document.createElement('button');
+      playBtn.className = 'accent';
+      playBtn.textContent = '▶ เล่นเสียงพูด';
+      playBtn.onclick = () => speakScript(q.script, statusSpan);
+
+      const stopBtn = document.createElement('button');
+      stopBtn.textContent = '⏹ หยุด';
+      stopBtn.onclick = () => stopAudio();
+
+      const transBtn = document.createElement('button');
+      transBtn.className = 'ghost';
+      transBtn.textContent = checked ? 'ซ่อน/ดูสคริปต์เสียง' : 'แอบดูสคริปต์ (โหมดฝึก)';
+
+      const transBox = document.createElement('div');
+      transBox.className = 'transcript' + (checked ? ' show' : '');
+      q.script.forEach(line => {
+        const p = document.createElement('p');
+        p.innerHTML = `<b>${line.speaker}:</b> ${line.text}`;
+        transBox.append(p);
+      });
+      transBtn.onclick = () => transBox.classList.toggle('show');
+
+      ctrls.append(playBtn, stopBtn, transBtn);
+      abox.append(ctrls, transBox);
+      card.append(abox);
+    }
+
+    if (q.p) {
+      const isSameGroup = q.groupId && q.groupId === lastGroupRendered;
+      if (!isSameGroup) {
+        const bq = document.createElement('blockquote');
+        bq.className = 'passage';
+        if (q.passageTitle) {
+          const pt = document.createElement('div');
+          pt.className = 'passage-title';
+          pt.textContent = '📄 ' + q.passageTitle;
+          bq.append(pt);
+        }
+        const pText = document.createElement('div');
+        pText.textContent = q.p;
+        bq.append(pText);
+        card.append(bq);
+      } else {
+        const refNote = document.createElement('div');
+        refNote.className = 'muted';
+        refNote.style.margin = '6px 0 8px';
+        refNote.textContent = '📄 อ้างอิงบทอ่าน: ' + (q.passageTitle || 'บทความด้านบน');
+        card.append(refNote);
+      }
+    }
+
+    lastGroupRendered = q.groupId || null;
+
+    const h3 = document.createElement('h3');
+    h3.className = 'q-text';
+    h3.innerHTML = `${idx + 1}. ${q.q}`;
+    card.append(h3);
+
+    q.o.forEach((opt, j) => {
+      const lbl = document.createElement('label');
+      lbl.className = 'choice';
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'q_' + idx + '_' + q.id;
+      radio.value = j;
+      radio.checked = answers[q.id] === j;
+      radio.disabled = checked;
+      radio.onchange = () => {
+        answers[q.id] = j;
+        updateProgress();
+      };
+      const span = document.createElement('span');
+      span.textContent = 'ABCD'[j] + '. ' + opt;
+      lbl.append(radio, span);
+
+      if (checked && j === q.a) lbl.classList.add('good');
+      if (checked && answers[q.id] === j && j !== q.a) lbl.classList.add('bad');
+      card.append(lbl);
+    });
+
+    if (checked) {
+      const exp = document.createElement('div');
+      exp.className = 'explain';
+      const status = answers[q.id] === undefined ? '⚪ ยังไม่ได้ตอบ' : (answers[q.id] === q.a ? '✅ ถูกต้อง' : '❌ ผิด');
+      exp.innerHTML = `<b>${status} • เฉลย ${'ABCD'[q.a]}</b><br>${q.e}`;
+      card.append(exp);
+    }
+
+    box.append(card);
+  });
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = active.filter(q => answers[q.id] !== undefined).length;
+  $('progress').textContent = `ตอบแล้ว ${answered} / ${active.length} ข้อ`;
+}
+
+function updateHistory() {
+  const vals = Object.values(saved);
+  const okCount = vals.filter(v => v.ok).length;
+  const wrongCount = vals.length - okCount;
+  $('hdrProgress').textContent = `${vals.length} / ${BANK.length}`;
+  $('wrongCountBadge').textContent = String(wrongCount);
+  if (!vals.length) {
+    $('history').textContent = `ยังไม่มีประวัติการทำในเบราว์เซอร์นี้ • คลังข้อสอบพร้อมใช้ทั้งหมด ${BANK.length} ข้อ`;
+    return;
+  }
+  $('history').textContent = `ประวัติในเครื่อง: ทำแล้ว ${vals.length}/${BANK.length} ข้อ • ถูก ${okCount} ข้อ • ผิด ${wrongCount} ข้อ`;
+}
+
+function stopTimer() {
+  clearInterval(timer);
+  timer = null;
+  $('startTimer').textContent = 'เริ่มจับเวลา';
+}
+
+$('startTimer').onclick = () => {
+  if (checked || !active.length) return;
+  if (timer) { stopTimer(); return; }
+  $('startTimer').textContent = 'หยุดเวลา';
+  timer = setInterval(() => {
+    seconds++;
+    const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+    const s = String(seconds % 60).padStart(2, '0');
+    $('clock').textContent = m + ':' + s;
+  }, 1000);
+};
+
+$('checkBtn').onclick = () => {
+  if (checked || !active.length) return;
+  stopAudio();
+  stopTimer();
+  checked = true;
+
+  let totalScore = 0;
+  const partStats = {};
+
+  active.forEach(q => {
+    const ok = answers[q.id] === q.a;
+    if (ok) totalScore++;
+    if (!partStats[q.part]) partStats[q.part] = { ok: 0, total: 0 };
+    partStats[q.part].total++;
+    if (ok) partStats[q.part].ok++;
+    saved[q.id] = { ok, date: new Date().toISOString() };
+  });
+
+  persist();
+  updateHistory();
+
+  const pct = Math.round((totalScore / active.length) * 100);
+  $('scoreMain').textContent = `${totalScore} / ${active.length} (${pct}%)`;
+  const timeStr = seconds > 0 ? `ใช้เวลา ${Math.floor(seconds/60)} นาที ${seconds%60} วินาที` : 'ไม่ได้เปิดจับเวลา';
+  const level = pct >= 80 ? 'ระดับดีมาก (พร้อมสอบสูง)' : (pct >= 65 ? 'ระดับดี (ทบทวนจุดผิดเพิ่มความแม่นยำ)' : 'ควรทบทวนพาร์ทที่คะแนนต่ำกว่า 65% ซ้ำอีกครั้ง');
+  $('scoreNote').textContent = `${timeStr} • ${level}`;
+
+  const bars = $('partBars');
+  bars.replaceChildren();
+  Object.entries(partStats).forEach(([p, st]) => {
+    const pp = Math.round((st.ok / st.total) * 100);
+    const d = document.createElement('div');
+    d.className = 'pbar-card';
+    d.innerHTML = `<b>${p}</b>: ${st.ok}/${st.total} (${pp}%)<div class="bar-track"><div class="bar-fill" style="width:${pp}%"></div></div>`;
+    bars.append(d);
+  });
+
+  $('result-box').classList.add('show');
+  render();
+  $('result-box').scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
+$('copyBtn').onclick = async () => {
+  if (!checked) { alert('กรุณากดตรวจคำตอบก่อนคัดลอกผลครับ'); return; }
+  const summary = `KEPT Complete Lab (175) | คะแนน ${ $('scoreMain').textContent } | ${ $('scoreNote').textContent }`;
+  try {
+    await navigator.clipboard.writeText(summary);
+    alert('คัดลอกผลคะแนนแล้ว!');
+  } catch {
+    prompt('คัดลอกข้อความด้านล่าง:', summary);
+  }
+};
+
+$('generate').onclick = () => buildQuiz();
+$('newRoundBtn').onclick = () => { buildQuiz(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+$('wrongOnly').onclick = () => {
+  const wrongList = BANK.filter(q => saved[q.id] && !saved[q.id].ok);
+  if (!wrongList.length) { alert('ยังไม่มีข้อที่ตอบผิดบันทึกไว้ในเครื่องครับ'); return; }
+  buildQuiz(wrongList);
+};
+$('resetHist').onclick = () => {
+  if (confirm('ล้างประวัติคะแนนทั้งหมดในเบราว์เซอร์นี้?')) {
+    saved = {};
+    persist();
+    updateHistory();
+  }
+};
+
+$('loadClassicBtn').onclick = () => {
+  const val = $('classicSet').value;
+  const list = val === 'all'
+    ? BANK.filter(q => q.source === 'classic')
+    : BANK.filter(q => q.source === 'classic' && q.setNum === parseInt(val, 10));
+  buildQuiz(list, true);
+};
+$('classicWrongBtn').onclick = () => {
+  const wrongList = BANK.filter(q => q.source === 'classic' && saved[q.id] && !saved[q.id].ok);
+  if (!wrongList.length) { alert('ยังไม่มีข้อที่ตอบผิดในชุดเดิมครับ'); return; }
+  buildQuiz(wrongList, true);
+};
+
+// Auto-load default 30-question balanced random set on start
+buildQuiz();
+</script>
+</body>
+</html>
