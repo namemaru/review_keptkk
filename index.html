@@ -1,142 +1,2870 @@
-<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KEPT • Review Lab</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#193c36;font:17px/1.65 system-ui,sans-serif}header{background:#123f36;color:white;padding:38px max(22px,calc((100vw - 960px)/2))}h1{margin:8px 0;font-size:36px}small,.muted{opacity:.75}main{max-width:960px;margin:24px auto;padding:0 18px}nav{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}button,select{font:inherit;padding:11px 16px;border:1px solid #b7cbc2;border-radius:12px;background:white;color:#193c36;cursor:pointer}button.primary{background:#176854;color:white}button:focus-visible,input:focus-visible{outline:3px solid #d69d32}article,.panel{background:white;padding:24px;border-radius:18px;margin:18px 0;border:1px solid #dce5dc}blockquote{background:#eef5f0;border-left:4px solid #a5bc71;margin:12px 0;padding:18px;color:#253f38}label{display:block;border:1px solid #d7e1da;border-radius:10px;padding:12px;margin:9px 0;cursor:pointer}label:has(input:checked){background:#e9f4ec;border-color:#216a51}input{margin-right:12px}label.good{border:2px solid #19774e;background:#e6f6eb}label.bad{border:2px solid #af4538;background:#fff0ec}.explain{background:#fff7e5;padding:16px;border-radius:10px}.toolbar{position:sticky;top:0;z-index:2;background:#f3f5f1ee;padding:10px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tag{font-size:13px;letter-spacing:2px;color:#e1c782}#result{font-size:20px}footer{margin:30px 0;font-size:14px} @media(max-width:600px){h1{font-size:28px}article{padding:18px}button{padding:10px}body{font-size:16px}}</style>
-<header><div class="tag">PERSONAL ENGLISH PRACTICE · COMPLETE REVIEW</div><h1>KEPT • Review Lab</h1><p>ทบทวนตั้งแต่วันแรก · ชุด 1–15 · 100 ข้อ · 14–28 ต.ค. 2026</p><small>ชุด 1–10 เรียบเรียงใหม่จากสรุปหัวข้อเดิม ไม่ใช่สำเนาต้นฉบับครบทุกข้อ • ชุด 11–15 คงจากไฟล์ก่อนหน้า<br>แบบฝึกแต่งเพื่อฝึก ไม่ใช่ข้อสอบจริง • บทอ่านและประกาศเป็นสถานการณ์สมมติ ไม่ใช่ระเบียบสอบ KKU</small></header>
-<main><div class="panel"><b>เลือกชุด แล้วเริ่มทบทวน</b><p>ทำคำตอบให้ครบก่อนกดตรวจ • ไม่จับเวลาอัตโนมัติจนกดเริ่ม • ผลบันทึกเฉพาะเบราว์เซอร์นี้ ไม่ส่งข้อมูลออก</p><nav><select id="set" aria-label="เลือกชุด"></select><button id="start">เริ่มจับเวลา</button><button id="wrong">ทวนข้อผิด / เว้นว่าง</button><button id="all">กลับชุดที่เลือก</button></nav><div id="history" class="muted"></div></div>
-<div class="toolbar"><b id="clock">00:00</b><span id="progress"></span><button class="primary" id="check">ตรวจคำตอบและเปิดเฉลย</button><button id="copy">คัดลอกผล</button></div><div id="result" role="status" aria-live="polite"></div><section id="questions"></section><div class="panel"><b>ทบทวนต่อ</b><ul><li>หาประธานหลักและเส้นเวลาก่อนเลือกกริยา</li><li>ตรวจเงื่อนไข only, unless, may และคำปฏิเสธให้ครบ</li><li>ใช้หลักฐานจากบทอ่าน ไม่เติมเหตุ–ผลที่ข้อความไม่ได้ยืนยัน</li></ul><button id="reset">ล้างประวัติทั้งหมด</button></div><footer>ใช้งานออฟไลน์ได้ • การเก็บผลอาจไม่ทำงานในโหมดส่วนตัวหรือเมื่อเบราว์เซอร์ปิดกั้นพื้นที่จัดเก็บ • ไม่มีส่วนทดสอบเสียงฟังในไฟล์นี้</footer></main>
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="แบบทดสอบภาษาอังกฤษแนว KKU-KEPT ชุดใหม่ 80 ข้อไม่ซ้ำเดิม สุ่มทำได้พร้อมเฉลยละเอียด และระบบเสียงฟังได้ทั้ง Google Chrome และ Microsoft Edge">
+<title>KEPT Audio &amp; Random Practice Lab — 80 ข้อใหม่ไม่ซ้ำ</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "IBM Plex Sans Thai", "Sarabun", "Noto Sans Thai", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    background: var(--background, #f4f6f4);
+    color: var(--foreground, #162622);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, select, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--primary, #0f6b58); outline-offset: 2px; }
+
+  .shell {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 20px 16px 72px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #0d4b3e 0%, #126252 60%, #155978 100%);
+    color: #f6fbf9;
+    border-radius: 20px;
+    padding: 28px 26px 24px;
+    box-shadow: 0 12px 28px -16px rgba(13, 75, 62, 0.55);
+    margin-bottom: 18px;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #b9ece0;
+  }
+  .browser-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: #eefaf6;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.5rem, 4vw, 2.05rem);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 15px;
+    color: #dcf2ec;
+    max-width: 68ch;
+  }
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .metric {
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .metric b {
+    display: block;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+  .metric span {
+    font-size: 12px;
+    color: #ccebe3;
+  }
+
+  .card {
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #d8e2de);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 10px rgba(15, 55, 45, 0.04);
+  }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+  }
+  .muted { color: var(--muted-foreground, #526862); font-size: 14px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted-foreground, #4d635d);
+    margin-bottom: 5px;
+  }
+  select {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border, #c8d6d1);
+    background: var(--background, #fbfcfb);
+    color: var(--foreground, #162622);
+    font-size: 14.5px;
+  }
+  .toggle-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid var(--border, #e5ece9);
+    border-bottom: 1px solid var(--border, #e5ece9);
+    margin-bottom: 14px;
+    font-size: 14px;
+  }
+  .toggle-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #0f6b58;
+  }
+
+  .seg {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid var(--border, #ccd9d4);
+    background: var(--background, #f1f5f3);
+    gap: 3px;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted-foreground, #4d635d);
+    transition: background 0.15s, color 0.15s;
+  }
+  .seg button[aria-pressed="true"] {
+    background: #0f6b58;
+    color: #ffffff;
+  }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border, #c8d6d1);
+    background: var(--card, #ffffff);
+    color: var(--foreground, #162622);
+    font-size: 14.5px;
+    font-weight: 600;
+    transition: background 0.14s, border-color 0.14s, transform 0.08s;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: #0f6b58;
+    background: rgba(15, 107, 88, 0.06);
+  }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
+  .btn.primary {
+    background: #0f6b58;
+    border-color: #0f6b58;
+    color: #ffffff;
+  }
+  .btn.primary:hover:not(:disabled) { background: #0b5344; border-color: #0b5344; }
+  .btn.audio-btn {
+    background: #145e8a;
+    border-color: #145e8a;
+    color: #ffffff;
+  }
+  .btn.audio-btn:hover:not(:disabled) { background: #0f4b6e; border-color: #0f4b6e; }
+  .btn.danger {
+    color: #b4232c;
+    border-color: rgba(180, 35, 44, 0.35);
+    background: rgba(180, 35, 44, 0.04);
+  }
+  .btn.sm { padding: 6px 12px; font-size: 13.5px; border-radius: 8px; }
+
+  .seen-bar-wrap {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .bar-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--border, #dce6e2);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0f6b58, #1980a8);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  details.audio-lab {
+    border: 1px solid var(--border, #cde0da);
+    border-radius: 12px;
+    background: var(--background, #f6faf8);
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+  details.audio-lab summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--foreground, #162622);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.audio-lab summary::-webkit-details-marker { display: none; }
+  .audio-lab-body {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border, #dce7e3);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .audio-diag-msg {
+    font-size: 13.5px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #d8e2de);
+  }
+
+  .parts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 10px;
+  }
+  .part-tile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    border: 1px solid var(--border, #d8e2de);
+    border-radius: 12px;
+    background: var(--card, #ffffff);
+  }
+  .part-code {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 14px;
+    flex: 0 0 36px;
+  }
+  .pc-L { background: #e1f1fb; color: #0e527d; }
+  .pc-V { background: #efe8fb; color: #563094; }
+  .pc-S { background: #e2f5ec; color: #0e6346; }
+  .pc-C { background: #fef0dc; color: #8c4d0c; }
+  .pc-R { background: #fce8ec; color: #96263c; }
+
+  .quiz-sticky {
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #cddbd6);
+    border-radius: 14px;
+    padding: 12px 15px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 20px -12px rgba(15, 55, 45, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .quiz-sticky-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .lv-chip {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border, #ccd9d4);
+    color: var(--muted-foreground, #4d635d);
+  }
+  .timer-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(15, 107, 88, 0.1);
+    color: #0f6b58;
+  }
+  .timer-pill.low {
+    background: rgba(180, 35, 44, 0.14);
+    color: #b4232c;
+  }
+
+  .player-box {
+    border: 1.5px solid #b5d5e8;
+    background: linear-gradient(180deg, rgba(20, 94, 138, 0.07) 0%, rgba(15, 107, 88, 0.04) 100%);
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 16px;
+  }
+  .player-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .player-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--foreground, #123b52);
+  }
+  .live-status {
+    font-size: 13px;
+    font-weight: 600;
+    color: #145e8a;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 13px;
+  }
+  .eq-bars i {
+    display: block;
+    width: 3px;
+    background: #145e8a;
+    border-radius: 2px;
+    animation: eqBounce 0.7s ease-in-out infinite alternate;
+  }
+  .eq-bars i:nth-child(2) { animation-delay: 0.18s; }
+  .eq-bars i:nth-child(3) { animation-delay: 0.34s; }
+  @keyframes eqBounce {
+    from { height: 3px; }
+    to { height: 13px; }
+  }
+  .player-progress {
+    height: 5px;
+    background: rgba(20, 94, 138, 0.16);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 10px 0 8px;
+  }
+  .player-progress span {
+    display: block;
+    height: 100%;
+    background: #145e8a;
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .transcript-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #d2e0dc);
+    font-size: 14.5px;
+  }
+  .transcript-line {
+    padding: 4px 6px;
+    border-radius: 6px;
+    margin: 3px 0;
+    transition: background 0.18s;
+  }
+  .transcript-line.active-line {
+    background: rgba(20, 94, 138, 0.12);
+    font-weight: 600;
+  }
+
+  .passage-box {
+    border: 1px solid var(--border, #d4e0dc);
+    border-left: 4px solid #0f6b58;
+    border-radius: 12px;
+    background: var(--background, #f7faf8);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .passage-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .passage-box h3 {
+    margin: 0;
+    font-size: 15.5px;
+    color: #0d5445;
+  }
+  .passage-body {
+    max-height: 44vh;
+    overflow-y: auto;
+    padding-right: 4px;
+    font-size: 15.5px;
+    line-height: 1.75;
+  }
+  .passage-body p { margin: 0 0 10px; }
+  .passage-body p:last-child { margin-bottom: 0; }
+
+  .stem-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .stem {
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.6;
+    white-space: pre-line;
+    margin: 0;
+  }
+  .stem u {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    color: #0d5445;
+    font-weight: 700;
+  }
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .choice-btn {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    text-align: left;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border, #d5e0dc);
+    background: var(--card, #ffffff);
+    color: var(--foreground, #162622);
+    min-height: 52px;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .choice-btn:hover:not(:disabled) {
+    border-color: #0f6b58;
+    background: rgba(15, 107, 88, 0.04);
+  }
+  .choice-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid #0f6b58;
+    color: #0f6b58;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13.5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .choice-btn[aria-pressed="true"] {
+    border-color: #0f6b58;
+    background: rgba(15, 107, 88, 0.09);
+  }
+  .choice-btn[aria-pressed="true"] .choice-letter {
+    background: #0f6b58;
+    color: #ffffff;
+  }
+  .choice-btn.is-correct {
+    border-color: #167a48;
+    background: rgba(22, 122, 72, 0.11);
+  }
+  .choice-btn.is-correct .choice-letter {
+    background: #167a48;
+    border-color: #167a48;
+    color: #ffffff;
+  }
+  .choice-btn.is-wrong {
+    border-color: #c23039;
+    background: rgba(194, 48, 57, 0.1);
+  }
+  .choice-btn.is-wrong .choice-letter {
+    background: #c23039;
+    border-color: #c23039;
+    color: #ffffff;
+  }
+
+  .explain-box {
+    margin-top: 15px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border, #d8e2de);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .explain-box.ok {
+    background: rgba(22, 122, 72, 0.09);
+    border-color: rgba(22, 122, 72, 0.4);
+  }
+  .explain-box.bad {
+    background: rgba(194, 48, 57, 0.08);
+    border-color: rgba(194, 48, 57, 0.35);
+  }
+  .verdict { font-weight: 800; font-size: 15.5px; }
+  .explain-box.ok .verdict { color: #146c40; }
+  .explain-box.bad .verdict { color: #b4232c; }
+
+  .nav-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border, #e5ece9);
+  }
+  .qdot {
+    width: 31px;
+    height: 31px;
+    border-radius: 8px;
+    border: 1px solid var(--border, #c8d6d1);
+    background: var(--card, #ffffff);
+    color: var(--muted-foreground, #4d635d);
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    padding: 0;
+  }
+  .qdot.answered {
+    background: #0f6b58;
+    border-color: #0f6b58;
+    color: #ffffff;
+  }
+  .qdot.checked-ok { background: #167a48; border-color: #167a48; color: #fff; }
+  .qdot.checked-bad { background: #c23039; border-color: #c23039; color: #fff; }
+  .qdot.current { outline: 2.5px solid #145e8a; outline-offset: 1px; }
+
+  .score-summary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border, #e5ece9);
+    margin-bottom: 16px;
+  }
+  .score-big {
+    font-size: clamp(2rem, 6vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.05;
+    color: #0f6b58;
+  }
+  .cefr-pill {
+    display: inline-block;
+    font-size: 1.15rem;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: rgba(20, 94, 138, 0.12);
+    color: #145e8a;
+  }
+  .breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .bd-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border, #d8e2de);
+    background: var(--background, #f8faf9);
+  }
+  .bd-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .review-item {
+    border-top: 1px solid var(--border, #e3ebe8);
+    padding: 12px 0;
+  }
+  .review-item:first-child { border-top: 0; }
+  .review-item summary {
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    list-style: none;
+  }
+  .review-item summary::-webkit-details-marker { display: none; }
+  .mark-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .mark-dot.ok { background: #167a48; }
+  .mark-dot.bad { background: #c23039; }
+  .review-body {
+    padding: 10px 0 4px 36px;
+    font-size: 14.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .confirm-banner {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(214, 157, 50, 0.16);
+    border: 1px solid rgba(214, 157, 50, 0.45);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  footer {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted-foreground, #5a706a);
+  }
+
+  [hidden] { display: none !important; }
+
+  @media (prefers-color-scheme: dark) {
+    body {
+      background: var(--background, #0f1614);
+      color: var(--foreground, #e5eeeb);
+    }
+    .card, .quiz-sticky, .part-tile, .choice-btn, .qdot, .transcript-box, .audio-diag-msg {
+      background: var(--card, #16211e);
+      border-color: var(--border, #283833);
+    }
+    select, .passage-box, .bd-card, details.audio-lab, .seg {
+      background: var(--background, #111a18);
+      border-color: var(--border, #283833);
+      color: var(--foreground, #e5eeeb);
+    }
+    .passage-box h3, .stem u { color: #67d6bc; }
+    .player-title { color: #c7e6f8; }
+    .live-status { color: #7ac4f0; }
+    .score-big { color: #5fd1b5; }
+    .cefr-pill { background: rgba(122, 196, 240, 0.15); color: #8ad0f8; }
+    .explain-box.ok .verdict { color: #67d89d; }
+    .explain-box.bad .verdict { color: #f4878e; }
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 22px 18px 18px; }
+    .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card { padding: 16px; }
+    .stem-wrap { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-top">
+      <span class="kicker">KKU-KEPT Smart Random &amp; Cross-Browser Audio Edition</span>
+      <span class="browser-status" id="browserBadge">กำลังตรวจจับระบบเสียง…</span>
+    </div>
+    <h1>แบบทดสอบ KEPT ชุดใหม่ 80 ข้อ (ไม่ซ้ำเดิม)</h1>
+    <p>สุ่มข้อสอบแบบไม่ซ้ำข้อที่เคยทำ พร้อมเฉลยและเหตุผลภาษาไทยทุกข้อ และเครื่องเล่นเสียงที่ออกแบบเฉพาะให้เปิดฟังได้เสถียรทั้งใน <b>Google Chrome</b> และ <b>Microsoft Edge</b></p>
+    <div class="hero-metrics">
+      <div class="metric"><b id="metricTotal">80</b><span>ข้อสอบแต่งใหม่ 100%</span></div>
+      <div class="metric"><b>5 พาร์ท</b><span>L · V · S · C · R</span></div>
+      <div class="metric"><b id="metricSeen">0/80</b><span>ทำไปแล้วในเครื่องนี้</span></div>
+      <div class="metric"><b id="metricVoices">—</b><span>เสียงอังกฤษที่พร้อมใช้</span></div>
+    </div>
+  </header>
+
+  <main id="homeView">
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">ตั้งค่าการสุ่มแบบทดสอบ (Random Quiz Builder)</h2>
+        <div class="seg" role="group" aria-label="โหมดทำข้อสอบ">
+          <button type="button" id="modePractice" aria-pressed="true">โหมดฝึก (เฉลยทันที)</button>
+          <button type="button" id="modeExam" aria-pressed="false">โหมดจำลองสอบ</button>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="partSelect">เลือกพาร์ทที่ต้องการสุ่ม</label>
+          <select id="partSelect">
+            <option value="ALL">สุ่มรวมทุกพาร์ท (คละสมดุล L / V / S / C / R)</option>
+            <option value="L">Part 1: Listening การฟัง (20 ข้อ • มีเสียงพูด)</option>
+            <option value="V">Part 2: Vocabulary คำศัพท์ (15 ข้อ)</option>
+            <option value="S">Part 3: Structure &amp; Error ID (20 ข้อ)</option>
+            <option value="C">Part 4: Conversation บทสนทนา (10 ข้อ)</option>
+            <option value="R">Part 5: Reading การอ่าน (15 ข้อ • 4 บทความ)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="countSelect">จำนวนข้อต่อรอบ</label>
+          <select id="countSelect">
+            <option value="10">10 ข้อ (ทบทวนสั้น ~10 นาที)</option>
+            <option value="20" selected>20 ข้อ (ชุดฝึกมาตรฐาน ~25 นาที)</option>
+            <option value="30">30 ข้อ (มินิจำลองสอบ ~40 นาที)</option>
+            <option value="40">40 ข้อ (ชุดเข้มข้น ~55 นาที)</option>
+            <option value="all">ทั้งหมดในพาร์ทที่เลือก</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="levelSelect">ระดับความยาก (CEFR)</label>
+          <select id="levelSelect">
+            <option value="ALL">ทุกระดับ (A2 – C1)</option>
+            <option value="A2-B1">พื้นฐาน – กลาง (A2 – B1)</option>
+            <option value="B2-C1">กลางสูง – สูง (B2 – C1)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <label><input type="checkbox" id="optUnseenFirst" checked> ดึงข้อที่ยังไม่เคยทำก่อน (ป้องกันข้อซ้ำ)</label>
+        <label><input type="checkbox" id="optShuffleChoices" checked> สุ่มลำดับตัวเลือก A–D</label>
+        <label><input type="checkbox" id="optKeepPartOrder" checked> เรียงลำดับพาร์ทตามห้องสอบ (L→V→S→C→R)</label>
+        <label><input type="checkbox" id="optChime" checked> เสียงสัญญาณก่อนเริ่มฟัง</label>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="startQuizBtn">สุ่มชุดข้อสอบและเริ่มทำ</button>
+        <button type="button" class="btn audio-btn" id="quickAudioTestBtn">🔊 ทดสอบเสียง (Chrome / Edge)</button>
+        <button type="button" class="btn" id="reviewWrongBtn">ทวนเฉพาะข้อที่เคยผิด (<span id="wrongCountBadge">0</span>)</button>
+        <button type="button" class="btn danger sm" id="resetProgressBtn">ล้างประวัติการทำ</button>
+      </div>
+
+      <div class="seen-bar-wrap">
+        <div style="display:flex;justify-content:space-between;font-size:13px;" class="muted">
+          <span id="seenSummaryText">ยังไม่เคยทำข้อสอบในคลังชุดนี้</span>
+          <span class="mono" id="seenPctText">0%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="seenBarFill" style="width:0%"></div></div>
+      </div>
+
+      <details class="audio-lab" id="audioLabDetails">
+        <summary>
+          <span>🎧 ตั้งค่าเสียงพูด (รองรับทั้ง Google Chrome และ Microsoft Edge)</span>
+          <span class="muted" style="font-size:12.5px;">คลิกเพื่อเลือกเสียง/ความเร็ว ▾</span>
+        </summary>
+        <div class="audio-lab-body">
+          <div class="controls-grid" style="margin-bottom:0;">
+            <div class="field">
+              <label for="accentSelect">สำเนียงหลัก (Accent)</label>
+              <select id="accentSelect">
+                <option value="en-US">American English (en-US)</option>
+                <option value="en-GB">British English (en-GB)</option>
+                <option value="auto">อัตโนมัติ (เลือกเสียงคุณภาพสูงสุดในเครื่อง)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="voiceSelect">เลือกเสียงอ่านโดยตรง (Voice)</label>
+              <select id="voiceSelect">
+                <option value="auto">อัตโนมัติ (แยกเสียงหญิง/ชายอัตโนมัติ)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rateSelect">ความเร็วเสียงพูด</label>
+              <select id="rateSelect">
+                <option value="0.78">0.78x — ช้า (ฝึกจับคำชัดเจน)</option>
+                <option value="0.90">0.90x — ค่อนข้างช้า</option>
+                <option value="0.98" selected>0.98x — ปกติ (ใกล้เคียงห้องสอบ)</option>
+                <option value="1.10">1.10x — เร็ว (ฝึกความคล่อง)</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn audio-btn sm" id="testDialogueBtn">▶ ทดสอบบทสนทนา 2 ผู้พูด (หญิง–ชาย)</button>
+            <button type="button" class="btn sm" id="stopTestBtn">⏹ หยุดเสียง</button>
+            <button type="button" class="btn sm" id="reloadVoicesBtn">↻ โหลดรายชื่อเสียงใหม่</button>
+          </div>
+          <div class="audio-diag-msg" id="audioDiagMsg">
+            ระบบเสียงใช้ Web Speech API แบบแบ่งประโยคอัตโนมัติ (Sentence Chunking) + หน่วงเวลาหลังหยุด (Cancel Guard) + สลับเป็นเสียงออฟไลน์อัตโนมัติหากเสียงออนไลน์ขัดข้อง จึงแก้ปัญหาเสียงค้างกลางคันใน Chrome และเสียงไม่ยอมเล่นใน Edge เรียบร้อยแล้ว
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">เลือกฝึกเฉพาะพาร์ท (Quick Start)</h2>
+        <span class="muted">คลิกเพื่อสุ่มทำพาร์ทนั้นทันที</span>
+      </div>
+      <div class="parts-grid" id="partCards"></div>
+    </section>
+  </main>
+
+  <section id="quizView" hidden>
+    <div class="quiz-sticky">
+      <div class="quiz-sticky-row">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="badge" id="qPartBadge">Listening</span>
+          <span class="lv-chip mono" id="qLevelChip">B1</span>
+          <span class="mono muted" id="qCodeText">KL01</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="mono" style="font-weight:700;" id="qCounter">ข้อ 1 / 20</span>
+          <span class="timer-pill" id="qTimer">00:00</span>
+          <button type="button" class="btn sm" id="quitQuizBtn">กลับหน้าหลัก</button>
+        </div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="qProgressFill" style="width:5%"></div></div>
+    </div>
+
+    <div class="card" id="questionStage"></div>
+  </section>
+
+  <section id="resultView" hidden></section>
+
+  <footer>
+    แบบทดสอบชุดนี้แต่งขึ้นใหม่ทั้งหมด 80 ข้อเพื่อการฝึกทบทวน ไม่ซ้ำข้อสอบเดิม และไม่ใช่ข้อสอบจริงของมหาวิทยาลัยขอนแก่น · ทำงานได้ 100% แบบไฟล์เดี่ยวทั้งใน Google Chrome และ Microsoft Edge
+  </footer>
+</div>
+
 <script>
-const bank=[];function add(s,t,q,o,a,e,p=''){bank.push({id:s+'-'+(bank.filter(x=>x.s===s).length+1),s,t,q,o,a,e,p})}
-// Sets 1–10 reconstructed from the retained topic summaries, not verbatim originals.
-add(1,'Structure','Each of the students _____ a registration number.',['have','has','having','are'],1,'Each เป็นประธานเอกพจน์ จึงใช้ has แม้ students เป็นพหูพจน์');
-add(1,'Structure','The office requires that every application _____ by Friday.',['is submitting','submitted','be submitted','submits'],2,'Require that ใช้กริยารูปฐาน และ application ถูกส่ง จึงเป็น be submitted');
-add(1,'Conversation','“Would you mind explaining this step?” Which response agrees to help?',['Not at all. Let me show you.','Yes, I would rather not.','You must not explain it.','I have no steps.'],0,'Not at all ตอบรับคำขอ Would you mind อย่างสุภาพ หมายถึงไม่รังเกียจที่จะช่วย');
-const p1='During examination week, the library stays open until midnight. After 8 p.m., only the ground floor is available. Students must show their university ID at the entrance.';
-add(1,'Reading','When does the library close during examination week?',['At 8 p.m.','At noon','At 10 p.m.','At midnight'],3,'ข้อความระบุ stays open until midnight = เปิดถึงเที่ยงคืน',p1);
-add(1,'Reading','Where can students study at 9 p.m.?',['On any floor','On the ground floor','Only outside','On the top floor'],1,'หลัง 20:00 น. ใช้ได้เฉพาะชั้นล่าง',p1);
-add(1,'Reading','What is required at the entrance?',['A university ID','A library fine','A reservation email','A printed timetable'],0,'ต้องแสดง university ID ไม่ได้ระบุเอกสารอื่น',p1);
-add(2,'Conversation','A: Is your report ready? B: Could I have one more day to finish it? What does B want?',['A new topic','Permission to cancel','Additional time','A shorter report'],2,'One more day คือขอเวลาเพิ่มหนึ่งวัน');
-add(2,'Conversation','A: Shall we take a taxi? B: The train costs much less. What is B suggesting?',['Taking the cheaper train','Buying a taxi','Avoiding all transport','Paying more for a taxi'],0,'เสนอรถไฟโดยชี้ข้อดีว่าราคาถูกกว่า');
-add(2,'Structure','_____ the course was demanding, she completed it successfully.',['Despite','Although','Because of','However'],1,'Although ตามด้วยประโยคเต็มและแสดงความขัดแย้ง');
-add(2,'Structure','The workshop was cancelled _____ too few people registered.',['because of','despite','unless','because'],3,'Because ตามด้วยประธานและกริยา: too few people registered');
-const p2='After optional training was advertised more widely, enrolment rose from 30 to 75 staff members. The organisation did not measure changes in job performance.';
-add(2,'Reading','What increased?',['Job performance scores','The number of staff enrolled','The length of training','The cost per person'],1,'Enrolment หมายถึงจำนวนผู้ลงทะเบียน เพิ่มจาก 30 เป็น 75',p2);
-add(2,'Reading','Which conclusion is justified?',['Training improved every employee’s work.','Advertising reduced enrolment.','More people enrolled, but performance improvement was not established.','All employees were required to attend.'],2,'จำนวนลงทะเบียนเพิ่มไม่เท่ากับมีหลักฐานว่าผลงานดีขึ้น และหลักสูตรเป็น optional',p2);
-add(3,'Structure','The new system processes requests more _____.',['efficient','efficiency','efficiently','efficiencies'],2,'ใช้ adverb efficiently ขยาย processes');
-add(3,'Structure','She has worked in this department _____ March.',['since','for','during','by'],0,'Since ใช้กับจุดเริ่มต้น ส่วน for ใช้กับระยะเวลา');
-add(3,'Structure','By the time the seminar began, the technician _____ all the microphones.',['checks','has checked','will check','had checked'],3,'เหตุการณ์ตรวจเสร็จก่อนอีกเหตุการณ์ในอดีต ใช้ past perfect');
-add(3,'Conversation','“Could you give me a hand with these boxes?” means:',['Count my fingers.','Help me move the boxes.','Buy some new boxes.','Leave the boxes alone.'],1,'Give someone a hand = ช่วยเหลือ ไม่ใช่ให้มือจริง ๆ');
-const p3='To confirm a workshop place, pay within 48 hours of receiving the payment instructions. Cancellations made at least seven days before the workshop qualify for a refund.';
-add(3,'Reading','When does the 48-hour payment period begin?',['When the workshop starts','When an advertisement appears','When payment instructions arrive','When a refund is issued'],2,'นับจาก receiving the payment instructions ไม่ใช่วันเริ่มอบรม',p3);
-add(3,'Reading','Who qualifies for a refund?',['Someone cancelling eight days before the workshop','Someone cancelling one day before it','Everyone who misses the workshop','Only someone who attends'],0,'At least seven days = อย่างน้อยเจ็ดวัน ดังนั้นแปดวันเข้าเงื่อนไข',p3);
-add(4,'Structure','The researcher _____ article won the award will speak today.',['who','whose','which','whom'],1,'Whose แสดงความเป็นเจ้าของ ขยาย article ของ researcher');
-add(4,'Structure','If the weather improves, we _____ the event outdoors.',['held','would have held','will hold','had held'],2,'เงื่อนไขที่เป็นไปได้: If + present simple, will + V1');
-add(4,'Structure','Confidential records should _____ in a secure cabinet.',['keep','keeping','have keeping','be kept'],3,'Modal + be + V3 เป็น passive: เอกสารควรถูกเก็บ');
-add(4,'Vocabulary','Before deciding, we should weigh the pros and cons. This means we should:',['Consider advantages and disadvantages','Measure the equipment','Accept immediately','Reject every option'],0,'Pros and cons = ข้อดีข้อเสีย; weigh = พิจารณาอย่างรอบคอบ');
-const p4='Users of a bicycle-sharing scheme asked for safer cycling routes. Although the scheme recorded many journeys, the evaluation did not identify how many of those journeys replaced car trips.';
-add(4,'Reading','What did users request?',['More car parks','Safer routes for cycling','Higher rental charges','Fewer bicycles'],1,'ผู้ใช้ขอ safer cycling routes',p4);
-add(4,'Reading','What remains unknown?',['Whether any journeys occurred','Whether users requested safer routes','How many bicycle journeys replaced car trips','Whether bicycles were available'],2,'ไม่มีข้อมูลว่าการใช้จักรยานแทนการใช้รถกี่เที่ยว จึงยังสรุปผลต่อรถไม่ได้',p4);
-add(5,'Structure','She is interested in _____ more about data analysis.',['learn','learned','to learn','learning'],3,'In เป็นบุพบท ตามด้วยคำนามหรือ V-ing');
-add(5,'Structure','_____ she works during the day, she studies in the evening.',['Because','Despite','Because of','Unless'],0,'Because ตามด้วยประโยค บอกเหตุผลของการเรียนตอนเย็น');
-add(5,'Structure','All _____ must sign the attendance sheet.',['participate','participation','participants','participating'],2,'ตำแหน่งประธานหลัง All ต้องการคำนามบุคคลพหูพจน์ participants');
-add(5,'Conversation','A: Would you like to join us for dinner? B: Thanks, but I have an early shift tomorrow. What does B do?',['Accepts enthusiastically','Politely declines','Changes tomorrow’s shift','Asks for a later dinner'],1,'ขอบคุณแล้วให้เหตุผล เป็นการปฏิเสธอย่างสุภาพ');
-const p5='Rather than repeatedly reading their notes, students can close the book and recall the key ideas from memory. This approach reveals gaps in understanding and helps students decide what to review next.';
-add(5,'Reading','What does “This approach” refer to?',['Buying a new book','Reading notes repeatedly','Avoiding review','Recalling key ideas with the book closed'],3,'คำอ้างอิงชี้กลับไปการปิดหนังสือแล้วนึกสาระจากความจำ',p5);
-add(5,'Reading','What is the main purpose of the passage?',['To describe a useful review method','To compare book prices','To discourage all note-taking','To announce an examination'],0,'บทอ่านแนะนำวิธีทบทวนด้วยการเรียกคืนจากความจำและอธิบายประโยชน์',p5);
-add(6,'Structure','The revised instructions are _____ than the previous version.',['clear','clearest','clearer','clearly'],2,'มี than ใช้ comparative: clearer');
-add(6,'Structure','The team will identify problems, analyse causes, and _____ solutions.',['develop','developing','development','developed'],0,'โครงสร้างขนานหลังกริยาช่วย will: identify, analyse, develop');
-add(6,'Structure','_____ a limited budget, the team completed the project.',['Although','Because','Since','Despite'],3,'Despite ตามด้วยกลุ่มคำนาม a limited budget และแสดงความขัดแย้ง');
-add(6,'Conversation','“You can use the room provided you finish by noon.” What is the condition?',['Start at noon','Finish no later than noon','Pay before noon','Use another room'],1,'Provided = ถ้า/โดยมีเงื่อนไขว่า; by noon = ไม่เกินเที่ยง');
-const p6='The seminar venue has changed to Room C204, but the starting time remains 9 a.m. Please download the materials in advance because Wi-Fi may be unreliable. Anyone needing printed copies should request them by Wednesday.';
-add(6,'Reading','What has changed?',['The starting time','The seminar date','The room','The topic'],2,'เปลี่ยนสถานที่เป็น C204 แต่เวลา 9:00 น. คงเดิม',p6);
-add(6,'Reading','What should someone needing paper materials do?',['Request printed copies by Wednesday','Wait for Wi-Fi on the day','Arrive after 9 a.m.','Change the venue'],0,'ขอสำเนาพิมพ์ภายในวันพุธ การดาวน์โหลดล่วงหน้าช่วยเลี่ยงปัญหา Wi-Fi',p6);
-add(7,'Structure','Could you tell me where the interview _____?',['does take place','takes place','take place does','is take place'],1,'คำถามซ้อนใช้ลำดับประโยคบอกเล่า: where + S + V');
-add(7,'Structure','The number of applications _____ increased this year.',['have','are','has','were'],2,'The number of เป็นประธานเอกพจน์ ใช้ has; ต่างจาก a number of');
-add(7,'Structure','Applicants are required _____ two references.',['providing','provide','provided','to provide'],3,'Be required to + V1 = ถูกกำหนดให้ทำ');
-add(7,'Conversation','A: Shall we publish the figures now? B: I’d rather verify them first. What does B prefer?',['Checking accuracy before publication','Publishing without checking','Deleting all figures','Asking readers to calculate them'],0,'Would rather + V1 บอกความต้องการตรวจสอบก่อน');
-const p7='Participants chose whether to attend extra practice sessions. The attending group averaged 82 points, compared with 68 in the other group. The researchers described the findings as preliminary because the groups were not randomly assigned.';
-add(7,'Reading','Which group had the higher average?',['The group with 68 points','Those attending extra sessions','Neither group','The randomly assigned group'],1,'กลุ่มเข้าเสริมเฉลี่ย 82 สูงกว่า 68',p7);
-add(7,'Reading','Why should the findings be interpreted cautiously?',['Both groups had identical scores','Nobody attended extra sessions','Self-selection may explain some differences','All participants were randomly assigned'],2,'ผู้เข้าร่วมเลือกเอง อาจต่างด้านแรงจูงใจหรือพื้นฐาน จึงยังพิสูจน์เหตุ–ผลไม่ได้',p7);
-add(8,'Structure','All documents must _____ before approval is granted.',['review','reviewing','have reviewing','be reviewed'],3,'Must + be + V3 เพราะเอกสารถูกตรวจ');
-add(8,'Structure','If we had more space, we _____ another workstation.',['could install','installed','had installed','will have installed'],0,'เงื่อนไขสมมติปัจจุบัน If + past simple, could/would + V1');
-add(8,'Structure','Neither the manager nor the assistants _____ available yesterday.',['was','is','were','has been'],2,'กริยาสอดคล้องกับ assistants ที่อยู่ใกล้ และ yesterday ใช้อดีต');
-add(8,'Vocabulary','The meeting has been put off until Friday. “Put off” means:',['completed','postponed','announced','shortened'],1,'Put off = เลื่อนออกไป');
-const p8='After a hospital introduced text reminders, the missed-appointment rate fell from 12% to 8%. However, some older patients did not use mobile phones. Staff welcomed the results but recommended retaining telephone reminders for those patients.';
-add(8,'Reading','By how many percentage points did the rate fall?',['2','8','12','4'],3,'12% − 8% = 4 จุดเปอร์เซ็นต์ ไม่ใช่ลดลง 4% ในเชิงสัมพัทธ์',p8);
-add(8,'Reading','Which action is recommended?',['Keep telephone reminders for patients without mobile access','Stop contacting older patients','Use texts exclusively for everyone','Cancel all appointments'],0,'คงการโทรสำหรับคนที่ใช้ข้อความมือถือไม่ได้ เป็นท่าทีเชิงบวกแต่ระวังข้อจำกัด',p8);
-add(9,'Structure','A video _____ the procedure is available online.',['demonstrates','demonstrating','demonstrated it','is demonstrate'],1,'Demonstrating เป็น participle ขยาย video = วิดีโอที่สาธิต');
-add(9,'Structure','Visitors are advised _____ the opening hours before travelling.',['checking','check','to check','checked'],2,'Be advised to + V1 = ได้รับคำแนะนำให้ทำ');
-add(9,'Structure','The study will determine _____ the intervention is effective.',['despite','because of','unless','whether'],3,'Whether = ว่า…หรือไม่ ใช้เปิดอนุประโยคกรรมของ determine');
-add(9,'Conversation','“You may send the report as long as the figures have been verified.” What is required?',['Verification of the figures','A longer report','A new recipient','Deletion of all figures'],0,'As long as ในบริบทนี้เป็นเงื่อนไข ไม่ได้บอกระยะเวลา');
-const p9='An organisation introduced monthly anonymous surveys and published summaries of the feedback. Employees said the process was more transparent. The authors warned that the same approach might work differently in workplaces where staff were reluctant to criticise management.';
-add(9,'Reading','What change did employees report?',['Less frequent feedback','Greater transparency','Higher salaries','Shorter working hours'],1,'ข้อความระบุว่ากระบวนการโปร่งใสมากขึ้น ไม่ได้กล่าวถึงรายได้',p9);
-add(9,'Reading','Why might results differ elsewhere?',['All workplaces have identical cultures','Anonymous surveys never work','Willingness to criticise management can vary','The surveys were held daily'],2,'บริบทวัฒนธรรมและความกล้าวิจารณ์อาจทำให้ผลต่างกัน',p9);
-add(10,'Structure','By next Friday, the team _____ the final report.',['submits','submitted','has submitting','will have submitted'],3,'Future perfect: will have + V3 เน้นเสร็จภายในจุดเวลาในอนาคต');
-add(10,'Structure','The delay may _____ by a technical fault.',['have been caused','have caused','causing','be causing it'],0,'May have been + V3 แสดงความเป็นไปได้ของเหตุการณ์อดีตแบบ passive');
-add(10,'Structure','Not until the review was complete _____ the results.',['they released','did they release','they did released','had release they'],1,'Not until ขึ้นต้นประโยคทำให้ประโยคหลัก inversion: did + S + V1');
-add(10,'Structure','If I had known about the urgent meeting, I _____ earlier.',['arrive','will arrive','would have arrived','would arrive'],2,'Third conditional สมมติสิ่งที่ไม่เกิดในอดีต: had known → would have arrived');
-const p10='A library plans to open additional quiet rooms, but staffing limits mean that they cannot remain open all night. A voluntary survey found strong demand for longer opening hours. The library noted that respondents might not represent all users.';
-add(10,'Reading','What prevents all-night opening?',['A lack of survey questions','Too many books','A ban on quiet rooms','Staffing limitations'],3,'บทอ่านระบุข้อจำกัดจำนวนบุคลากร',p10);
-add(10,'Reading','What is a limitation of the survey?',['Volunteers may not represent the entire user population','All library users were required to respond','No one wanted longer hours','It measured staffing levels exactly'],0,'ผู้ตอบสมัครใจอาจเป็นกลุ่มที่มีความสนใจมากเป็นพิเศษ ไม่แทนผู้ใช้ทั้งหมด',p10);
-const park="From 26 to 28 October, the east car park will be closed for resurfacing. Staff permit holders may use the north car park without registering again. Visitors should use the south entrance and obtain a temporary pass from the security desk. Vehicles left in the east car park after 8 p.m. on 25 October may be moved. The work is expected to finish on 28 October, although heavy rain could delay reopening.";
-const reminders="Researchers compared two methods of sending medication reminders. One group received a message at a fixed time each day, while another selected its preferred reminder time. The second group reported higher satisfaction and missed fewer reminders. However, participants knew which method they were receiving, and the study lasted only four weeks. The researchers therefore recommended a longer trial before concluding that personalised timing improves adherence.";
-add(11,'Structure','The revised policy will take effect next month, _____ all staff members have received appropriate training.',['provided that','despite','whereas','because of'],0,'Provided that = โดยมีเงื่อนไขว่า ตามด้วยประโยค; despite/because of ตามด้วยคำนาม');
-add(11,'Structure','Having _____ about the schedule change, the participants arrived at the correct venue.',['inform','informing','been informed','to inform'],2,'Having been + V3 คือได้รับแจ้งก่อนมาถึง เป็น perfect passive participle');
-add(11,'Structure','The supervisor had the faulty printer _____ before the afternoon meeting.',['repair','repaired','repairing','to repair'],1,'Have + สิ่งของ + V3 = จัดให้มีคนทำให้ ไม่ได้ระบุว่าซ่อมเอง');
-add(11,'Conversation','A: Do you think the presentation needs any changes? B: The introduction is clear, but the conclusion could be more concise. What does B mean?',['The entire presentation must be rewritten.','The conclusion should contain more detailed examples.','The presentation is ready and cannot be improved.','The conclusion could be expressed more briefly.'],3,'Concise = กระชับ ต้องการปรับบทสรุป ไม่ใช่เขียนทั้งหมดใหม่');
-add(11,'Reading','What must visitors do during the closure?',['Register as staff permit holders.','Obtain a temporary pass from security.','Park in the east car park before 8 p.m.','Wait until 28 October before entering the site.'],1,'ผู้มาติดต่อรับบัตรชั่วคราวจากจุดรักษาความปลอดภัย',park);
-add(11,'Reading','Which statement is most accurate?',['The east car park is guaranteed to reopen on 28 October.','Staff must apply for a new permit to use the north car park.','Bad weather may affect when the east car park reopens.','Every vehicle in the east car park will definitely be removed.'],2,'Heavy rain could delay reopening = ฝนอาจทำให้เปิดช้า ไม่รับประกันวัน',park);
-add(11,'Reading','What did the second group do differently?',['They selected when reminders would be sent.','They received no medication reminders.','They participated for more than four weeks.','They were unaware of the reminder method used.'],0,'กลุ่มที่สองเลือกเวลารับข้อความเอง',reminders);
-add(11,'Reading','Why did the researchers recommend a longer trial?',['The study found no difference between the groups.','The initial study was too brief to support a firm conclusion.','Personalised reminders had already been proven ineffective.','Participants refused to report their satisfaction.'],1,'ทดลองเพียงสี่สัปดาห์ ยังไม่รองรับข้อสรุปหนักแน่นเรื่อง adherence',reminders);
-const cert="Participants who completed the training may collect their certificates from the administration office from Monday onward. Please bring a staff identification card. Those who cannot collect their certificates in person may authorise a colleague by completing the attached form. Certificates will not be mailed automatically. Any spelling error in a participant’s name should be reported before collection, as corrections requested afterward may take up to ten working days.";
-const bus="A city introduced free weekend bus travel for six months. Passenger numbers increased, particularly on routes serving shopping areas. Traffic volume in the city centre, however, changed very little. Interviews suggested that many new passengers had previously walked or cycled rather than driven. Officials concluded that free fares made buses more attractive, but they cautioned that the scheme alone might not substantially reduce car use.";
-add(12,'Structure','The committee recommended that the revised procedure _____ before it was introduced throughout the organisation.',['be tested','is tested','was testing','tested'],0,'Recommend that + ประธาน + V1; passive ใช้ be tested');
-add(12,'Structure','_____ receiving several reminders, some participants did not submit the form by the deadline.',['Although','Because','In spite of','Therefore'],2,'In spite of + V-ing แสดงความขัดแย้ง; although ต้องมีประธานและกริยาในโครงสร้างนี้');
-add(12,'Vocabulary','The researchers plan to carry out a follow-up study next year. “Carry out” means:',['cancel','conduct','postpone','summarise'],1,'Carry out a study = conduct a study ดำเนินการศึกษา');
-add(12,'Conversation','A: Can you confirm that all the figures in this table are correct? B: I’ve checked most of them, but I wouldn’t sign off on it just yet.',['B has confirmed that every figure is correct.','B thinks the table should be deleted immediately.','B wants the table approved before checking it.','B is not ready to give final approval.'],3,'Sign off on = อนุมัติขั้นสุดท้าย; just yet บอกว่ายังไม่พร้อม');
-add(12,'Reading','A participant cannot collect the certificate personally. What should the participant do?',['Wait for the certificate to arrive by mail.','Ask a colleague to collect it without documentation.','Complete the form authorising a colleague to collect it.','Request a new training course.'],2,'รับแทนได้เมื่อกรอกแบบฟอร์มมอบอำนาจ ไม่ส่งไปรษณีย์อัตโนมัติ',cert);
-add(12,'Reading','Why should name errors be reported before collection?',['Corrections requested later may require additional time.','Certificates with errors are automatically mailed.','The office closes permanently after Monday.','Participants must repeat the training if an error is found.'],0,'แก้ชื่อหลังรับอาจใช้ถึงสิบวันทำการ',cert);
-add(12,'Reading','Why might traffic volume have changed very little?',['Weekend bus services were completely cancelled.','Many additional passengers had not previously travelled by car.','Shopping areas became inaccessible by public transport.','Officials increased the price of every bus journey.'],1,'หลายคนเดิมเดินหรือปั่นจักรยาน ไม่ใช่ขับรถ',bus);
-add(12,'Reading','Which conclusion is best supported?',['Free fares increased bus use but did not necessarily reduce car travel substantially.','Every new bus passenger had previously driven into the city.','Free weekend travel caused traffic volume to increase dramatically.','The scheme failed to make buses more attractive.'],0,'ผู้โดยสารเพิ่มจริง แต่ปริมาณรถเปลี่ยนน้อย อย่าสรุปว่ารถลดมาก',bus);
-const room="The computer room is available to registered students from 8 a.m. to 8 p.m. Users entering after 5 p.m. must scan their student cards at the main entrance. Technical support is available only until 4:30 p.m., so problems reported later may not be resolved until the following working day. Food is prohibited, but drinks in covered containers are permitted. Students who repeatedly leave their accounts logged in may have their access temporarily suspended.";
-const lecture="A university recorded several large lectures and allowed students to watch them later. Attendance at the live sessions declined, but the overall proportion of students who accessed the lectures increased. Students reported that recordings were useful when work or illness prevented attendance. Nevertheless, some watched only short sections, and the university did not assess how attentively they viewed the material. The evaluation therefore showed improved access, but it could not establish whether students learned more.";
-add(13,'Structure','Either the department head or the senior nurses _____ responsible for presenting the new protocol.',['is','are','has','be'],1,'Either…or… กริยาสอดคล้องกับ senior nurses ซึ่งอยู่ใกล้และเป็นพหูพจน์');
-add(13,'Structure','There is _____ evidence to support the claim, so further investigation is required.',['few','a few','little','many'],2,'Evidence นับไม่ได้ ใช้ little = มีน้อยจนยังไม่พอ');
-add(13,'Structure','The instructions were written clearly to prevent any _____ about how the device should be operated.',['confuse','confused','confusing','confusion'],3,'ต้องการคำนาม confusion เป็นกรรมของ prevent');
-add(13,'Conversation','A: Should we postpone the outdoor event because of the weather forecast? B: Let’s wait until the updated forecast is released before making the call.',['B has already decided to cancel the event.','B wants more current information before deciding.','B believes that weather cannot affect the event.','B wants to hold the event immediately.'],1,'Make the call ในที่นี้ = ตัดสินใจ ไม่ใช่โทรศัพท์');
-add(13,'Reading','A student encounters a technical problem at 6 p.m. What should the student expect?',['The problem will definitely be fixed that evening.','The problem may not be resolved until the next working day.','The computer room will close immediately.','The student’s access will automatically be suspended.'],1,'เจ้าหน้าที่ถึง 16:30 น. ปัญหาช่วงเย็นอาจแก้วันทำการถัดไป',room);
-add(13,'Reading','Which action is permitted?',['Bringing coffee in a container with a secure lid','Entering after 5 p.m. without scanning a student card','Leaving an account logged in repeatedly','Eating a meal beside the computer'],0,'อนุญาตเครื่องดื่มมีฝาปิด แต่ห้ามอาหาร',room);
-add(13,'Reading','What benefit of recording the lectures is supported?',['Every student watched each recording from beginning to end.','Recordings allowed more students to access the lecture content.','Live attendance increased after recordings became available.','Recorded lectures were proven to improve examination scores.'],1,'สัดส่วนผู้เข้าถึงเนื้อหาเพิ่ม ไม่ได้ยืนยันว่าดูครบหรือคะแนนดีขึ้น',lecture);
-add(13,'Reading','Why could the university not conclude that students learned more?',['No student accessed the recorded lectures.','The recordings were available only to lecturers.','Accessing content does not show how attentively students watched or what they learned.','All students attended every live session.'],2,'การเข้าถึงไม่เท่ากับการเรียนรู้ ยังไม่วัดความตั้งใจดูและผลการเรียน',lecture);
-const loan="Borrowed equipment must be returned to the service desk by 4 p.m. on the due date. Items may be renewed online unless another user has reserved them. Returning an item to the collection box after the desk closes will be recorded on the following working day. Users are responsible for checking that all accessories are included. A replacement fee may be charged for missing components, even if the main item is returned on time.";
-const home="An organisation offered employees the option of working from home two days per week. After three months, participating employees reported fewer interruptions and greater job satisfaction. Their supervisors also reported that deadlines were generally met. However, employees chose whether to participate, and the organisation did not compare productivity before and after the policy began. It therefore concluded that the arrangement was well received, but not that it had necessarily increased productivity.";
-add(14,'Structure','Had the announcement been made earlier, more employees _____ the seminar.',['attended','would attend','would have attended','have attended'],2,'Had + S + V3 = If + S + had + V3; ผลอดีตสมมติใช้ would have + V3');
-add(14,'Structure','The new database, _____ was introduced in September, allows staff to retrieve records more quickly.',['who','which','where','whose'],1,'Which ขยายสิ่งของใน non-defining relative clause');
-add(14,'Vocabulary','Several factors may account for the difference between the two groups. “Account for” means:',['explain','ignore','calculate','eliminate'],0,'Account for = อธิบายสาเหตุ ไม่ใช่คำนวณในบริบทนี้');
-add(14,'Conversation','A: Have you decided whether to apply for the position? B: Not yet. I’m still on the fence.',['B has submitted the application.','B has definitely decided not to apply.','B has not yet made a decision.','B cannot find information about the position.'],2,'On the fence = ยังลังเล ไม่ตัดสินใจ');
-add(14,'Reading','When can a borrowed item be renewed online?',['Whenever the service desk is closed','Only after a replacement fee has been paid','When no other user has reserved it','After it has been placed in the collection box'],2,'Unless another user has reserved it = เว้นแต่มีผู้อื่นจอง',loan);
-add(14,'Reading','A user returns the main item on time but one accessory is missing. What may happen?',['The loan will automatically be renewed.','The user may be charged a replacement fee.','The missing accessory will be ignored.','The item will be recorded as returned one week earlier.'],1,'อาจเก็บค่าทดแทนส่วนที่หาย แม้คืนชิ้นหลักตรงเวลา',loan);
-add(14,'Reading','Which conclusion is directly supported?',['The arrangement was viewed positively by participating employees.','Working from home caused productivity to double.','Every employee chose to participate in the arrangement.','Supervisors reported that deadlines were frequently missed.'],0,'ผู้เข้าร่วมรายงานความพึงพอใจเพิ่ม ไม่ใช่หลักฐานว่าผลิตภาพเพิ่มสองเท่า',home);
-add(14,'Reading','Why could the organisation not conclude that productivity increased?',['Employees were randomly assigned to work locations.','The organisation measured productivity continuously for several years.','No employee reported greater job satisfaction.','It lacked a before-and-after productivity comparison, and participation was self-selected.'],3,'ไม่มีข้อมูล productivity ก่อน–หลัง และผู้เข้าร่วมเลือกเอง จึงยืนยันเหตุ–ผลไม่ได้',home);
-const exam="Candidates should arrive at least 30 minutes before the scheduled start. Admission to the room requires both an identification document and the examination confirmation email, either printed or displayed on a phone. Bags must be placed in the designated area. Phones must be switched off before the examination begins. Candidates arriving after the instructions have been given may not receive additional time.";
-const checklist="A hospital tested a digital checklist intended to reduce omissions during patient transfers. During the pilot period, staff completed more required fields than before. However, the pilot involved only one ward, and staff received additional training immediately before it began. The hospital therefore regarded the results as encouraging but could not determine whether the checklist itself, the training, or both had produced the improvement.";
-add(15,'Structure','Each of the proposed solutions _____ carefully evaluated before the final decision was made.',['were','have been','was','evaluate'],2,'Each เป็นเอกพจน์ และอดีต passive ใช้ was evaluated');
-add(15,'Structure','Could you explain why the meeting _____ without prior notice?',['was cancelled','did cancel','was cancelling','cancelled it'],0,'คำถามซ้อน why + S + V และ meeting ถูกยกเลิก ใช้ passive');
-add(15,'Structure','The updated software has produced a noticeable _____ in processing time.',['reduce','reduced','reduction','reducing'],2,'A noticeable + คำนาม: reduction');
-add(15,'Conversation','A: Do you think the new system has solved the problem? B: It’s an improvement, but I’m not entirely convinced yet.',['B considers the system completely successful.','B sees some progress but still has doubts.','B believes the previous system was better in every way.','B has not seen the new system.'],1,'Not entirely convinced = ยังไม่มั่นใจเต็มที่ แม้เห็นว่าดีขึ้น');
-add(15,'Reading','What must candidates present to enter the examination room?',['Only an identification document','Only a printed confirmation email','Identification and examination confirmation','A phone showing that it has been switched off'],2,'ประกาศสมมติระบุทั้งเอกสารประจำตัวและยืนยันสอบ พิมพ์หรือแสดงอีเมลก็ได้',exam);
-add(15,'Reading','What is a possible consequence of arriving late?',['The candidate may have less time to complete the examination.','The candidate will automatically receive extra time.','The examination will be postponed for everyone.','The candidate may keep a bag beside the desk.'],0,'อาจไม่ได้เวลาเพิ่ม จึงอาจเหลือเวลาทำน้อยลง',exam);
-add(15,'Reading','What improvement was observed during the pilot?',['Staff completed more required fields than before.','Patient transfers were eliminated entirely.','The checklist was tested in every hospital ward.','Additional training was cancelled.'],0,'กรอกช่องที่จำเป็นได้มากขึ้น ไม่ได้วัดทุกหอผู้ป่วย',checklist);
-add(15,'Reading','Why was it difficult to identify the cause of the improvement?',['No changes were observed during the pilot.','The checklist and additional training were introduced close together.','Staff did not use the checklist at all.','The hospital had already tested the system for several years.'],1,'Checklist กับอบรมมาใกล้กัน จึงแยกอิทธิพลของแต่ละอย่างไม่ได้',checklist);
-let saved={};try{saved=JSON.parse(localStorage.getItem('kept-review-v1')||'{}')}catch{}let active=[],answers={},checked=false,seconds=0,timer=null;
-const $=id=>document.getElementById(id);function persist(){try{localStorage.setItem('kept-review-v1',JSON.stringify(saved))}catch{}}
-function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
-function stop(){clearInterval(timer);timer=null;$('start').textContent='เริ่มจับเวลา'}
-function render(){const box=$('questions');box.replaceChildren();active.forEach((q,i)=>{const card=el('article');card.append(el('small','ชุด '+q.s+' • '+(q.s+13)+' ต.ค. 2026 • '+q.t+(q.s<=10?' • เรียบเรียงใหม่จากสรุปเดิม':'')));if(q.p)card.append(el('blockquote',q.p));card.append(el('h3',(i+1)+'. '+q.q));q.o.forEach((o,j)=>{const label=el('label');const radio=document.createElement('input');radio.type='radio';radio.name=q.id;radio.value=j;radio.checked=answers[q.id]===j;radio.disabled=checked;radio.onchange=()=>{answers[q.id]=j;progress()};label.append(radio,document.createTextNode('ABCD'[j]+'. '+o));if(checked&&j===q.a)label.classList.add('good');if(checked&&answers[q.id]===j&&j!==q.a)label.classList.add('bad');card.append(label)});if(checked)card.append(el('p',(answers[q.id]===undefined?'ยังไม่ตอบ':answers[q.id]===q.a?'✓ ถูก':'✗ ผิด')+' • เฉลย '+ 'ABCD'[q.a]+' — '+q.e,'explain'));box.append(card)});progress()}
-function progress(){$('progress').textContent='ตอบแล้ว '+Object.keys(answers).filter(k=>active.some(q=>q.id===k)).length+'/'+active.length}
-function load(list){stop();seconds=0;$('clock').textContent='00:00';active=list;answers={};checked=false;$('result').textContent=list.length?'':'ยังไม่มีข้อผิดที่บันทึกไว้ ลองทำชุดที่เลือกก่อน';render()}
-function history(){const done=Object.values(saved);$('history').textContent=done.length?'ประวัติจริงในเครื่อง: ตรวจแล้ว '+done.length+' ข้อ • ล่าสุดถูก '+done.filter(v=>v.ok).length+' ข้อ':'ยังไม่มีประวัติการทำในเบราว์เซอร์นี้'}
-for(let s=1;s<=15;s++){$('set').append(new Option('ชุด '+s+' · '+(s+13)+' ต.ค. · '+bank.filter(q=>q.s===s).length+' ข้อ',s))}$('set').append(new Option('รวมทุกชุด · 100 ข้อ','all'));$('set').value=1;$('set').onchange=()=>load($('set').value==='all'?bank:bank.filter(q=>q.s===+$('set').value));$('all').onclick=()=>$('set').onchange();
-$('start').onclick=()=>{if(checked||!active.length)return;if(timer){stop();return}$('start').textContent='หยุดเวลา';timer=setInterval(()=>{seconds++;$('clock').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')},1000)};
-$('check').onclick=()=>{if(checked||!active.length)return;stop();checked=true;let score=0;active.forEach(q=>{let ok=answers[q.id]===q.a;if(ok)score++;saved[q.id]={ok,answer:answers[q.id]??null,date:new Date().toISOString()}});persist();history();$('result').textContent='คะแนน '+score+'/'+active.length+' • เวลา '+seconds+' วินาที'+(seconds===0?' (ไม่ได้จับเวลา)':'');render();$('result').scrollIntoView({behavior:'smooth',block:'center'})};
-$('wrong').onclick=()=>load(bank.filter(q=>saved[q.id]&&!saved[q.id].ok));$('copy').onclick=async()=>{if(!checked){$('result').textContent='ตรวจคำตอบก่อนคัดลอกผล';return}const text='KEPT ชุด '+[...new Set(active.map(q=>q.s))].join(',')+': '+active.map(q=>q.id+'='+(answers[q.id]===undefined?'-':'ABCD'[answers[q.id]])).join(' ')+' | '+$('result').textContent;try{await navigator.clipboard.writeText(text);alert('คัดลอกแล้ว ส่งกลับในแชตเพื่อปรับการฝึกได้')}catch{prompt('คัดลอกข้อความนี้',text)}};
-$('reset').onclick=()=>{if(confirm('ล้างประวัติคะแนนในเบราว์เซอร์นี้ทั้งหมด?')){saved={};persist();history();$('set').onchange()}};history();$('set').onchange();
-</script></html>
+"use strict";
+
+const PART_META = {
+  L: { code: "L", name: "Listening", th: "การฟัง (พร้อมเสียงพูด)", cls: "pc-L", minPerQ: 1.0,
+       instr: "กดปุ่มเล่นเสียง แล้วเลือกคำตอบที่ถูกต้องที่สุด (สามารถปรับความเร็วหรือเปลี่ยนเสียงได้ตลอด)" },
+  V: { code: "V", name: "Vocabulary", th: "คำศัพท์และสำนวนวิชาการ", cls: "pc-V", minPerQ: 1.2,
+       instr: "เลือกคำศัพท์หรือวลีที่เติมลงในช่องว่างได้ถูกต้อง หรือมีความหมายใกล้เคียงคำที่ขีดเส้นใต้มากที่สุด" },
+  S: { code: "S", name: "Structure & Error ID", th: "ไวยากรณ์และจับผิดโครงสร้าง", cls: "pc-S", minPerQ: 1.3,
+       instr: "เลือกตัวเลือกที่ทำให้ประโยคถูกต้องตามหลักไวยากรณ์ หรือระบุส่วนที่ผิดไวยากรณ์" },
+  C: { code: "C", name: "Conversation", th: "บทสนทนาในสถานการณ์จริง", cls: "pc-C", minPerQ: 1.2,
+       instr: "เลือกคำตอบหรือการตีความที่เหมาะสมกับบริบทการสื่อสารมากที่สุด" },
+  R: { code: "R", name: "Reading", th: "การอ่านจับใจความและวิเคราะห์", cls: "pc-R", minPerQ: 2.2,
+       instr: "อ่านบทความอย่างละเอียด แล้วตอบคำถามโดยอ้างอิงหลักฐานจากเนื้อเรื่อง" }
+};
+const PART_ORDER = ["L", "V", "S", "C", "R"];
+const LETTERS = ["A", "B", "C", "D"];
+
+const PASSAGES = {
+  RP1: {
+    title: "Passage 1 · Notice: Campus Bicycle Safety & Repair Clinic",
+    paras: [
+      "The Sustainability Office will host a free Bicycle Safety and Repair Clinic on Saturday, 16 May, from 9:00 a.m. to 2:00 p.m. in the Engineering Courtyard. Trained student mechanics will check tire pressure, lubricate chains, and adjust brakes at no charge for all students and staff.",
+      "Basic tune-ups are completely free; however, riders who need replacement parts such as inner tubes or brake cables will be charged only the wholesale cost of the parts. Anyone who brings a cycling helmet will also receive a complimentary set of high-visibility reflective stickers.",
+      "Service will be offered on a first-come, first-served basis, so no advance registration is required. In the event of heavy rain, the clinic will move under the covered walkway beside Building 2."
+    ]
+  },
+  RP2: {
+    title: "Passage 2 · Cognitive Flexibility in Bilingual Speakers",
+    paras: [
+      "(1) For much of the twentieth century, educators worried that raising children with two languages might confuse them or slow down their academic development. Contemporary neuroscience has largely overturned that view. Imaging studies indicate that when bilingual speakers use one language, the other language does not simply switch off; instead, both systems remain active in the brain.",
+      "(2) Constantly selecting the right vocabulary and suppressing interference from the second language appears to exercise the brain's executive control network. In laboratory experiments, lifelong bilinguals often outperform monolinguals on tasks requiring rapid switching between rules or filtering out distracting information.",
+      "(3) Researchers also report intriguing findings in older adults. Several large hospital studies found that patients who actively spoke two or more languages daily experienced the onset of dementia symptoms an average of four years later than comparable monolingual patients, even when their brains showed similar physical signs of aging.",
+      "(4) Nevertheless, scientists caution against overstating these advantages. Occasional classroom study of a foreign language does not seem to produce the same cognitive reserve as sustained, everyday bilingual use. Language background is only one factor alongside sleep, cardiovascular health, and social engagement."
+    ]
+  },
+  RP3: {
+    title: "Passage 3 · Vertical Farming in Dense Southeast Asian Cities",
+    paras: [
+      "(1) As urban populations across Southeast Asia expand, cities face growing pressure to secure fresh produce while coping with erratic rainfall and shrinking farmland. Vertical farming—growing crops indoors in vertically stacked trays under controlled LED lighting—has attracted significant investment as a potential part of the solution.",
+      "(2) Because water circulates continuously through closed hydroponic or aeroponic loops, vertical farms can use up to 90 percent less water than conventional open-field agriculture. They also eliminate pesticide runoff and allow vegetables to be harvested just kilometers from supermarkets, cutting transport emissions and spoilage.",
+      "(3) Despite these impressive ecological gains, commercial scalability remains a formidable hurdle. Running artificial lighting and climate-control systems around the clock consumes vast amounts of electricity, making operational expenses much higher than those of traditional farms. Consequently, most profitable vertical facilities currently concentrate on fast-growing, high-margin crops such as lettuce, basil, and microgreens.",
+      "(4) Agricultural economists therefore emphasize that vertical farms are unlikely to replace rural fields for calorie-dense staple crops like rice, maize, or wheat in the foreseeable future. Rather, they function best as a complementary supply of perishable greens for urban centers."
+    ]
+  },
+  RP4: {
+    title: "Passage 4 · Micro-Credentials in Continuing Healthcare Education",
+    paras: [
+      "(1) Rapid advances in diagnostic equipment and digital health records mean that skills learned during an undergraduate degree can become outdated within a few years. To bridge this gap without requiring clinicians to pause their careers for a two-year master's program, many universities and professional councils have introduced micro-credentials.",
+      "(2) A micro-credential is a short, focused certification verifying mastery of a specific competency—such as interpreting point-of-care ultrasound images or applying basic biostatistics to ward audits. Learners typically complete modular online lessons paired with a practical assessment over four to eight weeks, earning a verifiable digital badge.",
+      "(3) Supporters highlight two major strengths: agility and stackability. Institutions can update a six-week module far more rapidly than a full degree curriculum, and some universities allow learners to combine several related badges toward formal postgraduate credit. Still, employers point out an unresolved challenge: because naming standards and assessment rigor vary widely across providers, hiring managers sometimes struggle to determine which badges reflect genuine clinical proficiency."
+    ]
+  }
+};
+
+const AUDIO_GROUPS = {
+  AG_GARDEN: {
+    title: "Announcement 1 · Botanical Garden Night Walk",
+    script: [
+      { speaker: "Announcer", voice: "female", text: "Good evening, visitors. Welcome to the university botanical garden's seasonal night walk. Guided groups will depart from the North Pavilion at six thirty p.m." },
+      { speaker: "Announcer", voice: "female", text: "Please collect a red-filtered flashlight at the check-in table, because bright white phone lights can disturb nocturnal insects and frogs. Admission is free for students and staff carrying a university badge." },
+      { speaker: "Announcer", voice: "female", text: "Finally, if lightning is detected in the area, the outdoor walk will be moved indoors to Greenhouse Hall for a guided plant showcase instead." }
+    ]
+  },
+  AG_WATER: {
+    title: "Announcement 2 · Residence Hall Water Maintenance",
+    script: [
+      { speaker: "Facility Officer", voice: "male", text: "Attention residents of Dormitory Building Six. Tomorrow, Tuesday, the main water pipes will undergo pressure valve replacement from ten a.m. until three p.m." },
+      { speaker: "Facility Officer", voice: "male", text: "During these five hours, tap water will not be available on any floor. Temporary drinking water tanks have been placed near the ground-floor laundry room for your convenience." },
+      { speaker: "Facility Officer", voice: "male", text: "Once service resumes at three p.m., please run your faucets for about two minutes to flush out any harmless sediment before filling bottles or washing clothes." }
+    ]
+  },
+  AG_ACOUSTIC: {
+    title: "Mini-Lecture 1 · Hospital Ward Acoustics & Patient Recovery",
+    script: [
+      { speaker: "Lecturer", voice: "female", text: "In today's environmental health seminar, let's examine an often overlooked factor in hospital recovery: indoor noise. World Health Organization guidelines recommend keeping nighttime ward noise below thirty decibels, yet measurements in busy hospitals frequently exceed sixty." },
+      { speaker: "Lecturer", voice: "female", text: "Frequent monitor alarms, rolling supply carts, and echoing tile corridors fragment patients' deep sleep and elevate stress hormones such as cortisol. Even nursing staff experience higher fatigue and communication errors in noisy units." },
+      { speaker: "Lecturer", voice: "female", text: "Fortunately, practical interventions work. When a Scandinavian medical center installed sound-absorbing ceiling panels and routed non-urgent monitor alerts to nurses' silent vibrating pagers, peak nighttime noise fell by twelve decibels and patients reported significantly better sleep quality." }
+    ]
+  },
+  AG_NUDGE: {
+    title: "Mini-Lecture 2 · Behavioral Nudges for Campus Hydration",
+    script: [
+      { speaker: "Lecturer", voice: "male", text: "Public health campaigns often assume that giving people more facts will automatically change their habits. However, behavioral economics suggests that small changes to our surroundings—known as nudges—can be even more effective." },
+      { speaker: "Lecturer", voice: "male", text: "In a six-week campus study, researchers wanted to encourage students to drink plain water instead of sugary beverages. Rather than handing out flyers, they relocated chilled water refill stations next to classroom exits and painted bright blue footprints leading toward them." },
+      { speaker: "Lecturer", voice: "male", text: "Water refill volume nearly doubled during the study, while vending machine soda sales dropped by eighteen percent. Still, the authors noted that once the visual cues were removed, water use partially declined, showing that environmental design needs ongoing reinforcement." }
+    ]
+  }
+};
+
+const BANK = [
+  {
+    id: "KL01", p: "L", lv: "A2", sub: "Short Response",
+    audioTitle: "Prompt 1 · Finding the Science Park Shuttle",
+    script: [{ speaker: "Woman", voice: "female", text: "Excuse me, where can I catch the shuttle van to the Science Park?" }],
+    q: "What is the best response?",
+    o: ["Right across from the main auditorium entrance.", "It takes about fifteen minutes to get there.", "Yes, I caught the van last Tuesday.", "Because the science building is newly opened."],
+    a: 0,
+    e: "คำถามขึ้นต้นด้วย Where (ที่ไหน) ต้องตอบตำแหน่งสถานที่ → Right across from the main auditorium entrance · ตัวเลือกอื่นตอบเวลา (How long), Yes/No หรือเหตุผล (Why)"
+  },
+  {
+    id: "KL02", p: "L", lv: "B1", sub: "Short Response",
+    audioTitle: "Prompt 2 · Offering Workshop Agendas",
+    script: [{ speaker: "Man", voice: "male", text: "Would you like me to print an extra copy of the workshop agenda for you?" }],
+    q: "What is the best response?",
+    o: ["No thanks, I already downloaded the PDF on my tablet.", "Yes, the printer is on the second floor.", "I printed it last week for the workshop.", "It starts at nine o'clock sharp."],
+    a: 0,
+    e: "Would you like me to…? เป็นการเสนอความช่วยเหลือ การปฏิเสธอย่างสุภาพคือ No thanks พร้อมให้เหตุผลว่าโหลด PDF ไว้แล้ว"
+  },
+  {
+    id: "KL03", p: "L", lv: "B1", sub: "Short Response",
+    audioTitle: "Prompt 3 · Lab Safety Quiz Deadline",
+    script: [{ speaker: "Woman", voice: "female", text: "How soon do new students need to complete the online lab safety quiz?" }],
+    q: "What is the best response?",
+    o: ["Before their first practical session next Monday.", "Every semester for the past three years.", "On the university's learning portal.", "About twenty multiple-choice questions."],
+    a: 0,
+    e: "How soon = เร็วแค่ไหน/ต้องเสร็จภายในเมื่อไร → ตอบกำหนดเวลา Before their first practical session next Monday · ตัวเลือกอื่นตอบความถี่ สถานที่ หรือจำนวนข้อ"
+  },
+  {
+    id: "KL04", p: "L", lv: "B2", sub: "Short Response",
+    audioTitle: "Prompt 4 · Noisy Seminar Room",
+    script: [{ speaker: "Man", voice: "male", text: "Isn't the ventilation fan in this seminar room unusually loud today?" }],
+    q: "What is the best response?",
+    o: ["Yes, it is. Let's ask the technician to check it before the guest arrives.", "No, I haven't attended any seminars this week.", "It usually holds about eighty participants.", "I'm a big fan of the guest speaker too."],
+    a: 0,
+    e: "คำถามเชิงความเห็นแบบ Negative Question (Isn't … loud?) ใช้ชวนเห็นด้วยและแก้ปัญหา · กับดักคือคำพ้องเสียง fan (พัดลม vs แฟนคลับ)"
+  },
+  {
+    id: "KL05", p: "L", lv: "C1", sub: "Short Response",
+    audioTitle: "Prompt 5 · Verifying a Translated Survey",
+    script: [{ speaker: "Woman", voice: "female", text: "Shouldn't we hold off on launching the questionnaire until the Thai translation is verified?" }],
+    q: "What is the best response?",
+    o: ["Good catch. Releasing it prematurely could skew our data.", "Yes, we should launch it right away without checking.", "The questionnaire is held in the main lobby.", "No, I don't speak Thai during the launch."],
+    a: 0,
+    e: "hold off on = ชะลอไว้ก่อน; ผู้ตอบเห็นด้วยด้วยสำนวน Good catch (ดีมากที่ทักทัน) เพราะถ้าปล่อยเร็วไป (prematurely) อาจทำให้ข้อมูลคลาดเคลื่อน (skew our data)"
+  },
+  {
+    id: "KL06", p: "L", lv: "B1", sub: "Short Dialogue",
+    audioTitle: "Dialogue 1 · Rescheduling an Eye Checkup",
+    script: [
+      { speaker: "Man", voice: "male", text: "Hello, I have an eye examination scheduled for Thursday morning at ten, but my teaching schedule just changed." },
+      { speaker: "Woman", voice: "female", text: "Let me check our openings. We're full on Friday, but Dr. Pim has a slot on Wednesday afternoon at two thirty." },
+      { speaker: "Man", voice: "male", text: "Wednesday at two thirty works nicely. Could you move me there?" },
+      { speaker: "Woman", voice: "female", text: "All set. Just remember to bring your current glasses with you." }
+    ],
+    q: "When will the man have his eye examination now?",
+    o: ["Wednesday at 2:30 p.m.", "Thursday at 10:00 a.m.", "Friday afternoon", "Wednesday at 10:00 a.m."],
+    a: 0,
+    e: "นัดเดิมคือพฤหัสบดี 10 โมง แต่เลื่อนเป็นวันพุธบ่าย 2:30 น. (Wednesday at two thirty) ตามที่ตกลงตอนท้าย"
+  },
+  {
+    id: "KL07", p: "L", lv: "B1", sub: "Short Dialogue",
+    audioTitle: "Dialogue 2 · Interlibrary Loan Fine",
+    script: [
+      { speaker: "Woman", voice: "female", text: "Hi, I'm returning this interlibrary loan book. I think it's two days overdue." },
+      { speaker: "Man", voice: "male", text: "Let me scan it. Yes, there's a small fee of twenty baht. Just a heads-up, our counter went cashless last month, so we only accept mobile QR payment." },
+      { speaker: "Woman", voice: "female", text: "No problem at all. Let me open my banking app." }
+    ],
+    q: "How will the woman pay the overdue fee?",
+    o: ["By scanning a mobile QR code", "In cash at the counter", "By deducting it from her student grant", "She does not have to pay any fee"],
+    a: 0,
+    e: "เคาน์เตอร์งดรับเงินสด (went cashless) และรับเฉพาะ mobile QR payment ผู้หญิงจึงเปิดแอปธนาคารเพื่อสแกนจ่าย"
+  },
+  {
+    id: "KL08", p: "L", lv: "B2", sub: "Short Dialogue",
+    audioTitle: "Dialogue 3 · Conference Poster Formatting",
+    script: [
+      { speaker: "Man", voice: "male", text: "I'm about to send our research poster to the print shop. Did the symposium specify portrait or landscape layout?" },
+      { speaker: "Woman", voice: "female", text: "Wait—let me check the guidelines email. Last year was landscape, but this year's boards are narrower, so they require A0 portrait." },
+      { speaker: "Man", voice: "male", text: "Phew! Good thing I asked. I'll adjust the layout before uploading it." }
+    ],
+    q: "What will the man do next?",
+    o: ["Change the poster layout to A0 portrait", "Print the poster in landscape format immediately", "Email the symposium to ask for wider boards", "Reuse last year's printed poster"],
+    a: 0,
+    e: "ปีนี้บอร์ดแคบลงจึงกำหนดให้ใช้แนวตั้ง A0 portrait ผู้ชายจึงจะปรับ layout ก่อนส่งร้านพิมพ์"
+  },
+  {
+    id: "KL09", p: "L", lv: "B2", sub: "Short Dialogue",
+    audioTitle: "Dialogue 4 · HDMI Adapter Troubleshooting",
+    script: [
+      { speaker: "Woman", voice: "female", text: "Our visiting professor from Singapore is plugging in her laptop, but the projector says 'no signal'." },
+      { speaker: "Man", voice: "male", text: "That happens with newer laptops that only have USB-C ports. The cable on the podium is standard HDMI." },
+      { speaker: "Woman", voice: "female", text: "Do we have an adapter in the audiovisual cabinet?" },
+      { speaker: "Man", voice: "male", text: "Yes, I'll grab one right now. It'll only take a minute." }
+    ],
+    q: "What is causing the projector problem?",
+    o: ["The laptop's port does not match the podium's HDMI cable.", "The projector bulb burned out before the lecture.", "The guest speaker forgot to bring her laptop.", "The audiovisual cabinet is locked permanently."],
+    a: 0,
+    e: "โน้ตบุ๊กรุ่นใหม่มีแต่พอร์ต USB-C ขณะที่สายบนโพเดียมเป็น HDMI มาตรฐาน จึงต้องไปหยิบตัวแปลง (adapter)"
+  },
+  {
+    id: "KL10", p: "L", lv: "B2", sub: "Short Dialogue",
+    audioTitle: "Dialogue 5 · Staff Canteen Menu Update",
+    script: [
+      { speaker: "Man", voice: "male", text: "Have you tried the new lunch counter at the staff canteen yet?" },
+      { speaker: "Woman", voice: "female", text: "Yes! They finally added low-sodium meals and a plant-based set. The portions are decent, though the line gets pretty long after twelve fifteen." },
+      { speaker: "Man", voice: "male", text: "Thanks for the tip. I'll head down around eleven forty-five then." }
+    ],
+    q: "Why does the man plan to go to the canteen at 11:45?",
+    o: ["To avoid the long lunchtime queue", "Because the canteen closes at 12:15", "To meet the nutritionist for a consultation", "Because low-sodium meals are free before noon"],
+    a: 0,
+    e: "ผู้หญิงเตือนว่าหลัง 12:15 น. แถวจะยาวมาก (the line gets pretty long) ผู้ชายจึงตั้งใจไป 11:45 น. เพื่อเลี่ยงคิวยาว"
+  },
+  {
+    id: "KL11", p: "L", lv: "C1", sub: "Short Dialogue",
+    audioTitle: "Dialogue 6 · Online Survey Glitches",
+    script: [
+      { speaker: "Woman", voice: "female", text: "Bad news—the branching logic in our online survey skipped Section Three for everyone who chose 'part-time'." },
+      { speaker: "Man", voice: "male", text: "Oh no. Does that mean we're back to square one?" },
+      { speaker: "Woman", voice: "female", text: "Not entirely. The full-time responses are intact, so we only need to re-contact the twelve part-time respondents." }
+    ],
+    q: "What does the man mean when he asks if they are 'back to square one'?",
+    o: ["Whether they have to start the whole process over from the beginning", "Whether they need to move back to Section One of the building", "Whether only one respondent completed the survey", "Whether the survey software was upgraded automatically"],
+    a: 0,
+    e: "สำนวน back to square one = ต้องกลับไปเริ่มต้นใหม่ทั้งหมดตั้งแต่ต้น แต่ผู้หญิงบอกว่าไม่ต้องทั้งหมด แค่ติดต่อกลุ่ม part-time 12 คนใหม่"
+  },
+  {
+    id: "KL12", p: "L", lv: "C1", sub: "Short Dialogue",
+    audioTitle: "Dialogue 7 · Evaluating an Attendance App",
+    script: [
+      { speaker: "Man", voice: "male", text: "What's the verdict on the new mobile check-in app for clinical rotations?" },
+      { speaker: "Woman", voice: "female", text: "When it works, it saves supervisors hours of paperwork. The catch is that it crashes constantly on older phones, leaving students anxious that they'll be marked absent." }
+    ],
+    q: "What is the woman's attitude toward the new app?",
+    o: ["She sees its time-saving value but is concerned about its reliability on older devices.", "She believes it should completely replace all supervisors.", "She thinks the app is useless even when it works properly.", "She recommends forcing students to buy brand-new phones immediately."],
+    a: 0,
+    e: "ผู้หญิงยอมรับข้อดี (saves supervisors hours of paperwork) แต่ชี้ข้อจำกัดสำคัญ (The catch is…) ว่าแอปมักค้างบนมือถือรุ่นเก่า"
+  },
+  {
+    id: "KL13", p: "L", lv: "B1", sub: "Announcement", groupId: "AG_GARDEN",
+    audioTitle: AUDIO_GROUPS.AG_GARDEN.title,
+    script: AUDIO_GROUPS.AG_GARDEN.script,
+    q: "Why are visitors asked to use red-filtered flashlights instead of bright white phone lights?",
+    o: ["Bright white light can disturb night-active insects and frogs.", "Mobile phones are not allowed anywhere on campus.", "Red flashlights last longer in heavy rain.", "The North Pavilion has no electricity."],
+    a: 0,
+    e: "ประกาศอธิบายเหตุผลชัดว่า bright white phone lights can disturb nocturnal insects and frogs (แสงสีขาวจ้าอาจรบกวนแมลงและกบที่หากินกลางคืน)"
+  },
+  {
+    id: "KL14", p: "L", lv: "B2", sub: "Announcement", groupId: "AG_GARDEN",
+    audioTitle: AUDIO_GROUPS.AG_GARDEN.title,
+    script: AUDIO_GROUPS.AG_GARDEN.script,
+    q: "What will happen if lightning is detected?",
+    o: ["The event will move indoors to Greenhouse Hall.", "Visitors will receive a refund for their tickets.", "The walk will be delayed until 8:00 p.m.", "The event will be cancelled with no alternative."],
+    a: 0,
+    e: "if lightning is detected … moved indoors to Greenhouse Hall for a guided plant showcase instead (ย้ายเข้าด้านในอาคารเรือนกระจก)"
+  },
+  {
+    id: "KL15", p: "L", lv: "B1", sub: "Announcement", groupId: "AG_WATER",
+    audioTitle: AUDIO_GROUPS.AG_WATER.title,
+    script: AUDIO_GROUPS.AG_WATER.script,
+    q: "Where can residents get drinking water between 10:00 a.m. and 3:00 p.m. on Tuesday?",
+    o: ["From temporary tanks near the ground-floor laundry room", "From taps on the top floor only", "At Dormitory Building Five's cafeteria", "From the maintenance office after 3:00 p.m."],
+    a: 0,
+    e: "Temporary drinking water tanks have been placed near the ground-floor laundry room (ถังน้ำดื่มชั่วคราวใกล้ห้องซักผ้าชั้นล่าง)"
+  },
+  {
+    id: "KL16", p: "L", lv: "B2", sub: "Announcement", groupId: "AG_WATER",
+    audioTitle: AUDIO_GROUPS.AG_WATER.title,
+    script: AUDIO_GROUPS.AG_WATER.script,
+    q: "What should residents do immediately after water service returns at 3:00 p.m.?",
+    o: ["Let the taps run for roughly two minutes to clear sediment", "Boil all tap water for at least thirty minutes", "Report any cloudy water to the laundry room", "Wait until Wednesday morning before opening any faucet"],
+    a: 0,
+    e: "please run your faucets for about two minutes to flush out any harmless sediment (เปิดน้ำทิ้งไว้ประมาณ 2 นาทีเพื่อไล่ตะกอน)"
+  },
+  {
+    id: "KL17", p: "L", lv: "B2", sub: "Mini-Lecture", groupId: "AG_ACOUSTIC",
+    audioTitle: AUDIO_GROUPS.AG_ACOUSTIC.title,
+    script: AUDIO_GROUPS.AG_ACOUSTIC.script,
+    q: "According to the lecturer, how does excessive ward noise affect patients?",
+    o: ["It disrupts deep sleep and raises stress hormone levels.", "It lowers cortisol levels too rapidly.", "It prevents ceiling panels from working properly.", "It improves communication among nursing staff."],
+    a: 0,
+    e: "เสียงดังรบกวนการนอนหลับลึก (fragment patients' deep sleep) และเพิ่มฮอร์โมนความเครียดอย่าง cortisol"
+  },
+  {
+    id: "KL18", p: "L", lv: "C1", sub: "Mini-Lecture", groupId: "AG_ACOUSTIC",
+    audioTitle: AUDIO_GROUPS.AG_ACOUSTIC.title,
+    script: AUDIO_GROUPS.AG_ACOUSTIC.script,
+    q: "Which intervention was used at the Scandinavian medical center?",
+    o: ["Installing sound-absorbing ceiling panels and silent vibrating pagers", "Banning all visitors from entering hospital corridors", "Turning off every medical monitor during nighttime hours", "Moving all patients to soundproof basement rooms"],
+    a: 0,
+    e: "ติดตั้งแผ่นฝ้าดูดซับเสียง (sound-absorbing ceiling panels) และส่งสัญญาณเตือนที่ไม่เร่งด่วนไปยังเพจเจอร์แบบสั่นเงียบของพยาบาล"
+  },
+  {
+    id: "KL19", p: "L", lv: "B2", sub: "Mini-Lecture", groupId: "AG_NUDGE",
+    audioTitle: AUDIO_GROUPS.AG_NUDGE.title,
+    script: AUDIO_GROUPS.AG_NUDGE.script,
+    q: "What happened during the six-week campus hydration study?",
+    o: ["Water refills nearly doubled and vending soda sales decreased.", "Students drank more sugary beverages after reading flyers.", "Vending machines were removed completely from campus.", "Water consumption stayed unchanged throughout the six weeks."],
+    a: 0,
+    e: "ปริมาณการเติมน้ำเกือบเพิ่มขึ้นสองเท่า (nearly doubled) ขณะที่ยอดขายน้ำอัดลมจากตู้ลดลง 18%"
+  },
+  {
+    id: "KL20", p: "L", lv: "C1", sub: "Mini-Lecture", groupId: "AG_NUDGE",
+    audioTitle: AUDIO_GROUPS.AG_NUDGE.title,
+    script: AUDIO_GROUPS.AG_NUDGE.script,
+    q: "What limitation did the authors observe after the visual cues were removed?",
+    o: ["Water usage partially dropped, suggesting cues need ongoing reinforcement.", "Students forgot where the classroom exits were located.", "Chilled water stations stopped functioning properly.", "Soda sales fell to zero permanently."],
+    a: 0,
+    e: "เมื่อนำรอยเท้าสีฟ้า/สัญลักษณ์ชี้นำออก การใช้น้ำลดลงบางส่วน แสดงว่าการออกแบบสภาพแวดล้อมต้องมีการคงไว้หรือเสริมแรงอย่างต่อเนื่อง"
+  },
+
+  {
+    id: "KV01", p: "V", lv: "A2", sub: "Context Completion",
+    q: "Attendance at the fire-safety orientation is ______ for all first-year residents; nobody may skip it.",
+    o: ["mandatory", "optional", "casual", "temporary"],
+    a: 0,
+    e: "mandatory = บังคับ/จำเป็นต้องทำ สอดคล้องกับ nobody may skip it · optional = เลือกได้ (ตรงข้าม)"
+  },
+  {
+    id: "KV02", p: "V", lv: "B1", sub: "Academic Collocation",
+    q: "The provincial health office plans to ______ additional funds to rural clinics experiencing staff shortages.",
+    o: ["allocate", "hesitate", "illustrate", "decorate"],
+    a: 0,
+    e: "allocate funds to… = จัดสรรเงินทุนให้… เป็น collocation ทางการที่พบบ่อยในข้อสอบ KEPT"
+  },
+  {
+    id: "KV03", p: "V", lv: "B1", sub: "Synonym in Context",
+    q: "After starting physical therapy, her knee stiffness subsided <u>gradually</u> over six weeks.\nThe underlined word is closest in meaning to ______.",
+    o: ["slowly over time", "all at once", "without warning", "with great noise"],
+    a: 0,
+    e: "gradually = ทีละน้อยอย่างค่อยเป็นค่อยไป = slowly over time · all at once = ทันทีทันใด (ตรงข้าม)"
+  },
+  {
+    id: "KV04", p: "V", lv: "B1", sub: "Phrasal Verb",
+    q: "Although the salary was attractive, he decided to ______ the job offer because he wanted to finish his postgraduate degree first.",
+    o: ["turn down", "bring up", "break into", "fill out"],
+    a: 0,
+    e: "turn down = ปฏิเสธ (ข้อเสนอ/คำเชิญ) · bring up = ยกประเด็นมาพูด · fill out = กรอกแบบฟอร์ม"
+  },
+  {
+    id: "KV05", p: "V", lv: "B2", sub: "Academic Vocabulary",
+    q: "Because blood glucose levels can ______ throughout the day, patients are advised to record measurements both before and after meals.",
+    o: ["fluctuate", "stabilize", "evaporate", "coincide"],
+    a: 0,
+    e: "fluctuate = ขึ้น ๆ ลง ๆ/แกว่งตัวไม่คงที่ จึงต้องวัดทั้งก่อนและหลังอาหาร · stabilize = ทำให้คงที่ (ขัดกับเหตุผล)"
+  },
+  {
+    id: "KV06", p: "V", lv: "B2", sub: "Academic Vocabulary",
+    q: "Packaging engineers are searching for a commercially ______ alternative to single-use foam containers.",
+    o: ["viable", "fragile", "hostile", "trivial"],
+    a: 0,
+    e: "commercially viable = เป็นไปได้จริงในเชิงพาณิชย์/ใช้งานและทำกำไรได้จริง · trivial = เล็กน้อยไม่สำคัญ"
+  },
+  {
+    id: "KV07", p: "V", lv: "B2", sub: "Context Completion",
+    q: "If temperature-sensitive vaccines are stored outside the recommended range, their effectiveness can rapidly ______.",
+    o: ["deteriorate", "flourish", "accumulate", "participate"],
+    a: 0,
+    e: "deteriorate = เสื่อมลง/แย่ลง ใช้กับคุณภาพหรืออาการ · flourish = เจริญเติบโตดี (ตรงข้าม)"
+  },
+  {
+    id: "KV08", p: "V", lv: "B2", sub: "Phrasal Verb",
+    q: "The public awareness campaign helped <u>bring about</u> a noticeable decline in plastic bag usage.\nThe underlined phrase is closest in meaning to ______.",
+    o: ["cause to happen", "delay indefinitely", "complain about", "search carefully for"],
+    a: 0,
+    e: "bring about = ก่อให้เกิด/นำมาซึ่ง (cause to happen) นิยมใช้กับการเปลี่ยนแปลงทางสังคมหรือนโยบาย"
+  },
+  {
+    id: "KV09", p: "V", lv: "B2", sub: "Synonym in Context",
+    q: "The research group stressed that these figures are still <u>preliminary</u> and may be revised once the full dataset is audited.\nThe underlined word is closest in meaning to ______.",
+    o: ["initial and not final", "completely inaccurate", "legally binding", "permanently archived"],
+    a: 0,
+    e: "preliminary = เบื้องต้น/ขั้นต้น สอดคล้องกับเบาะแส may be revised once the full dataset is audited"
+  },
+  {
+    id: "KV10", p: "V", lv: "B2", sub: "Academic Vocabulary",
+    q: "The selection committee reached a ______ decision, with all seven members voting in favor of the same candidate.",
+    o: ["unanimous", "reluctant", "partial", "skeptical"],
+    a: 0,
+    e: "unanimous = เป็นเอกฉันท์ ตรงกับเบาะแส all seven members voting in favor · skeptical = กังขาไม่แน่ใจ"
+  },
+  {
+    id: "KV11", p: "V", lv: "C1", sub: "Academic Vocabulary",
+    q: "Prolonged drought and rising energy prices have combined to ______ food insecurity in several regions.",
+    o: ["exacerbate", "alleviate", "validate", "reconcile"],
+    a: 0,
+    e: "exacerbate = ทำให้ปัญหาแย่ลง/รุนแรงขึ้น · alleviate = บรรเทาให้เบาลง (ความหมายตรงข้าม)"
+  },
+  {
+    id: "KV12", p: "V", lv: "C1", sub: "Academic Vocabulary",
+    q: "Preparing sterile intravenous solutions demands ______ attention to measurement and hygiene protocols.",
+    o: ["meticulous", "spontaneous", "lenient", "superficial"],
+    a: 0,
+    e: "meticulous = พิถีพิถัน ละเอียดรอบคอบอย่างยิ่ง · superficial = ผิวเผิน · lenient = ผ่อนปรน"
+  },
+  {
+    id: "KV13", p: "V", lv: "C1", sub: "Academic Vocabulary",
+    q: "The internal auditor noticed a slight ______ between the pharmacy's digital stock log and the physical count on the shelves.",
+    o: ["discrepancy", "consensus", "incentive", "proximity"],
+    a: 0,
+    e: "discrepancy = ความไม่ตรงกัน/ความคลาดเคลื่อนระหว่างข้อมูลสองแหล่ง · consensus = ฉันทามติ · proximity = ความใกล้เคียง"
+  },
+  {
+    id: "KV14", p: "V", lv: "C1", sub: "Synonym in Context",
+    q: "Rather than waiting for an ideal nationwide overhaul, the director proposed a <u>pragmatic</u> step that clinics could adopt this quarter.\nThe underlined word is closest in meaning to ______.",
+    o: ["practical and realistic", "purely theoretical", "extremely costly", "strictly prohibited"],
+    a: 0,
+    e: "pragmatic = เน้นปฏิบัติได้จริงตามความเป็นจริง ตรงข้ามกับ ideal overhaul ที่อาจทำได้ช้า"
+  },
+  {
+    id: "KV15", p: "V", lv: "C1", sub: "Academic Vocabulary",
+    q: "Once cloud-based imaging systems became standard, film-developing darkrooms in hospitals quickly became ______.",
+    o: ["obsolete", "indispensable", "resilient", "lucrative"],
+    a: 0,
+    e: "obsolete = ล้าสมัย เลิกใช้งานแล้ว · indispensable = ขาดไม่ได้ (ตรงข้าม) · lucrative = ทำกำไรงาม"
+  },
+
+  {
+    id: "KS01", p: "S", lv: "A2", sub: "Sentence Completion",
+    q: "Dr. Anan ______ the patient's chart when the hospital backup generator suddenly kicked in.",
+    o: ["was reviewing", "reviews", "has reviewed", "is reviewing"],
+    a: 0,
+    e: "เหตุการณ์กำลังดำเนินอยู่ในอดีต (Past Continuous: was reviewing) แล้วมีอีกเหตุการณ์สั้นเข้ามาแทรก (when … kicked in)"
+  },
+  {
+    id: "KS02", p: "S", lv: "B1", sub: "Sentence Completion",
+    q: "The university's scholarship portal ______ recently to make uploading transcripts much simpler.",
+    o: ["has been redesigned", "has redesigned", "was redesigning", "redesigned"],
+    a: 0,
+    e: "portal ถูกออกแบบใหม่ (Passive) + recently (เชื่อมถึงปัจจุบัน) → Present Perfect Passive: has been redesigned"
+  },
+  {
+    id: "KS03", p: "S", lv: "B1", sub: "Sentence Completion",
+    q: "Sleep specialists advise adults to avoid ______ caffeinated drinks within six hours of bedtime.",
+    o: ["consuming", "to consume", "consume", "consumed"],
+    a: 0,
+    e: "กริยา avoid ต้องตามด้วย Gerund (V-ing) เสมอ → avoid consuming"
+  },
+  {
+    id: "KS04", p: "S", lv: "B1", sub: "Sentence Completion",
+    q: "The rubric clearly explains the criteria ______ every research poster will be judged.",
+    o: ["by which", "which", "who", "what"],
+    a: 0,
+    e: "มาจาก judged by the criteria เมื่อย้ายบุพบทมาหน้า relative pronoun ของสิ่งของจึงใช้ by which"
+  },
+  {
+    id: "KS05", p: "S", lv: "B1", sub: "Sentence Completion",
+    q: "The earlier you register for the language test, ______ you will be able to select your preferred seat.",
+    o: ["the sooner", "sooner", "the soonest", "more soon"],
+    a: 0,
+    e: "โครงสร้างเปรียบเทียบคู่ขนาน (Double Comparative): The + ขั้นกว่า …, the + ขั้นกว่า … → The earlier …, the sooner …"
+  },
+  {
+    id: "KS06", p: "S", lv: "B2", sub: "Sentence Completion",
+    q: "______ the humidity sensor is recalibrated weekly, the incubator readings may drift.",
+    o: ["Unless", "Without", "Despite", "Provided"],
+    a: 0,
+    e: "Unless = ถ้าไม่ (ตามด้วยประโยค S+V) เข้ากับความหมายว่าถ้าไม่ปรับเทียบทุกสัปดาห์ ค่าจะคลาดเคลื่อน · Without/Despite ตามด้วยคำนาม"
+  },
+  {
+    id: "KS07", p: "S", lv: "B2", sub: "Sentence Completion",
+    q: "______ specifically for tropical humidity, the new solar roof panels resist corrosion far longer than older models.",
+    o: ["Designed", "Designing", "To design", "Having design"],
+    a: 0,
+    e: "ประธานของประโยคหลักคือ the new solar roof panels ซึ่งเป็นผู้ ‘ถูกออกแบบ’ จึงใช้ Past Participle (Passive): Designed"
+  },
+  {
+    id: "KS08", p: "S", lv: "B2", sub: "Sentence Completion",
+    q: "So convincing ______ that the funding board approved the pilot project on the spot.",
+    o: ["was her presentation", "her presentation was", "did her presentation", "her presentation had"],
+    a: 0,
+    e: "So + adjective ขึ้นต้นประโยค ต้องทำ Inversion: So convincing + V.to be (was) + S (her presentation) + that…"
+  },
+  {
+    id: "KS09", p: "S", lv: "B2", sub: "Sentence Completion",
+    q: "The chief pharmacist, as well as two clinical interns, ______ attending the regional toxicology summit.",
+    o: ["is", "are", "were", "have been"],
+    a: 0,
+    e: "วลี as well as … เป็นส่วนขยาย ไม่เปลี่ยนพจน์ของประธานหลัก (The chief pharmacist = เอกพจน์) จึงใช้ is"
+  },
+  {
+    id: "KS10", p: "S", lv: "B2", sub: "Sentence Completion",
+    q: "I would rather you ______ me before swapping the weekend duty roster.",
+    o: ["consulted", "consult", "will consult", "have consulting"],
+    a: 0,
+    e: "would rather + ประธานอีกคน (you) + V.2 (Past Subjunctive) ใช้บอกความปรารถนาเกี่ยวกับการกระทำของอีกฝ่าย → consulted"
+  },
+  {
+    id: "KS11", p: "S", lv: "C1", sub: "Sentence Completion",
+    q: "______ the regional grant to be suspended, several mobile dental clinics would have to scale back operations.",
+    o: ["Were", "Had", "Should have", "Did"],
+    a: 0,
+    e: "Inversion ของ If-Clause Type 2 (อนาคตที่สมมติ/ไม่น่าเกิด): Were + S + to + V.1 (= If the regional grant were to be suspended)"
+  },
+  {
+    id: "KS12", p: "S", lv: "C1", sub: "Sentence Completion",
+    q: "Only after comparing both laboratory reports ______ the underlying cause of the contamination.",
+    o: ["did the specialist identify", "the specialist identified", "the specialist did identify", "identified the specialist"],
+    a: 0,
+    e: "Only after + วลี/ประโยค ขึ้นต้นประโยค ต้องทำ Inversion ในประโยคหลัก → did + S + V.1 (did the specialist identify)"
+  },
+  {
+    id: "KS13", p: "S", lv: "C1", sub: "Sentence Completion",
+    q: "______ complex the statistical model appears at first glance, its core assumptions are straightforward.",
+    o: ["No matter how", "No matter what", "Even though how", "Despite how"],
+    a: 0,
+    e: "No matter how + adjective + S + V = ไม่ว่าจะ…มากแค่ไหนก็ตาม · complex เป็น adjective จึงใช้ how ไม่ใช่ what"
+  },
+  {
+    id: "KS14", p: "S", lv: "B1", sub: "Error Identification", fixed: true,
+    q: "Which underlined part is INCORRECT?\nBecause there were too [A] <u>much</u> [B] <u>complaints</u> about parking, the campus [C] <u>opened</u> an extra [D] <u>shuttle route</u>.",
+    o: ["[A] much", "[B] complaints", "[C] opened", "[D] shuttle route"],
+    a: 0,
+    e: "complaints เป็นคำนามนับได้พหูพจน์ ต้องใช้ too many complaints ไม่ใช่ too much (much ใช้กับนามนับไม่ได้)"
+  },
+  {
+    id: "KS15", p: "S", lv: "B1", sub: "Error Identification", fixed: true,
+    q: "Which underlined part is INCORRECT?\nThe keynote speaker [A] <u>explained</u> the complex chart [B] <u>very</u> [C] <u>clear</u> so that first-year students [D] <u>could follow</u>.",
+    o: ["[A] explained", "[B] very", "[C] clear", "[D] could follow"],
+    a: 2,
+    e: "ต้องใช้ Adverb (clearly) เพื่อขยายกริยา explained ไม่ใช่ Adjective (clear)"
+  },
+  {
+    id: "KS16", p: "S", lv: "B2", sub: "Error Identification", fixed: true,
+    q: "Which underlined part is INCORRECT?\n[A] <u>Despite of</u> the [B] <u>unexpected</u> power outage, the surgical [C] <u>team</u> completed the procedure [D] <u>safely</u>.",
+    o: ["[A] Despite of", "[B] unexpected", "[C] team", "[D] safely"],
+    a: 0,
+    e: "Despite ห้ามมี of ตามหลัง (ใช้ Despite เฉย ๆ หรือเปลี่ยนเป็น In spite of)"
+  },
+  {
+    id: "KS17", p: "S", lv: "B2", sub: "Error Identification", fixed: true,
+    q: "Which underlined part is INCORRECT?\nAll newly appointed advisors must [A] <u>attend</u> a [B] <u>three-hours</u> workshop [C] <u>on</u> academic [D] <u>integrity</u>.",
+    o: ["[A] attend", "[B] three-hours", "[C] on", "[D] integrity"],
+    a: 1,
+    e: "Compound adjective ที่มีขีดกลางวางหน้าคำนาม (workshop) ห้ามเติม -s ต้องแก้เป็น a three-hour workshop"
+  },
+  {
+    id: "KS18", p: "S", lv: "B2", sub: "Error Identification", fixed: true,
+    q: "Which underlined part is INCORRECT?\nThe [A] <u>accuracy</u> of the automated blood pressure [B] <u>monitors</u> [C] <u>are</u> verified [D] <u>every quarter</u>.",
+    o: ["[A] accuracy", "[B] monitors", "[C] are", "[D] every quarter"],
+    a: 2,
+    e: "ประธานหลักคือ The accuracy (เอกพจน์) ไม่ใช่ monitors ที่อยู่ใน prepositional phrase จึงต้องแก้ are เป็น is"
+  },
+  {
+    id: "KS19", p: "S", lv: "C1", sub: "Error Identification", fixed: true,
+    q: "Which underlined part is INCORRECT?\nTwo-factor authentication was [A] <u>introduced</u> to [B] <u>prevent</u> unauthorized users [C] <u>to access</u> confidential [D] <u>records</u>.",
+    o: ["[A] introduced", "[B] prevent", "[C] to access", "[D] records"],
+    a: 2,
+    e: "โครงสร้างที่ถูกต้องคือ prevent someone from + V-ing ต้องแก้ to access เป็น from accessing"
+  },
+  {
+    id: "KS20", p: "S", lv: "C1", sub: "Error Identification", fixed: true,
+    q: "Which underlined part is INCORRECT?\n[A] <u>Although</u> the revised timetable [B] <u>reduced</u> waiting times, [C] <u>but</u> some commuters still [D] <u>missed</u> connecting buses.",
+    o: ["[A] Although", "[B] reduced", "[C] but", "[D] missed"],
+    a: 2,
+    e: "ในภาษาอังกฤษห้ามใช้ Although คู่กับ but ในประโยคเดียวกัน ต้องตัด but ออก (เหลือแค่เครื่องหมายจุลภาค)"
+  },
+
+  {
+    id: "KC01", p: "C", lv: "A2", sub: "Clarification",
+    q: "A: Sorry, I didn't quite catch your email address. Could you spell the first part for me?\nB: ______",
+    o: ["Sure, it's N-A-R-I-S, all lowercase.", "Yes, I caught the email this morning.", "I sent the address to the post office.", "No, I don't have a spelling test today."],
+    a: 0,
+    e: "didn't quite catch = ฟังไม่ทัน/ไม่ชัด และขอให้สะกด (spell) คำตอบที่ตรงที่สุดคือสะกดตัวอักษรให้ฟัง"
+  },
+  {
+    id: "KC02", p: "C", lv: "B1", sub: "Workplace Apology",
+    q: "A: Oh dear, I just realized I attached last year's budget file instead of the updated version.\nB: ______",
+    o: ["No worries at all. Just send over the right one whenever you're ready.", "Congratulations on updating last year's budget!", "Yes, you realized it very nicely.", "I prefer attaching budgets to emails."],
+    a: 0,
+    e: "อีกฝ่ายขอโทษที่แนบไฟล์ผิด การตอบรับอย่างมืออาชีพและสุภาพคือ No worries at all และบอกให้ส่งไฟล์ใหม่มาได้เลย"
+  },
+  {
+    id: "KC03", p: "C", lv: "B1", sub: "Asking Permission",
+    q: "A: My laptop battery is down to five percent. Is there any chance I could borrow your charger for twenty minutes?\nB: ______",
+    o: ["Go right ahead—it's in the side pocket of my backpack.", "No, my laptop is five percent cheaper.", "You should charge twenty minutes to the office.", "Yes, there is no chance at all."],
+    a: 0,
+    e: "Is there any chance I could…? = ขออนุญาตอย่างสุภาพ การอนุญาตที่เป็นธรรมชาติคือ Go right ahead พร้อมบอกตำแหน่งของสายชาร์จ"
+  },
+  {
+    id: "KC04", p: "C", lv: "B1", sub: "Handling Delays",
+    q: "A: The courier says our laboratory reagent shipment is stuck at customs until Thursday.\nB: ______",
+    o: ["That's frustrating. Do we have enough stock to get through Wednesday?", "Wonderful! Customs always delivers faster on Thursdays.", "Let's celebrate by cancelling the courier.", "I didn't know reagents could travel by bus."],
+    a: 0,
+    e: "เมื่อทราบว่าพัสดุสำคัญล่าช้า คำตอบที่เหมาะสมคือแสดงความเห็นใจ (That's frustrating) แล้วถามเชิงแก้ปัญหาว่ามีสต็อกพอใช้ถึงวันพุธหรือไม่"
+  },
+  {
+    id: "KC05", p: "C", lv: "B2", sub: "Polite Disagreement",
+    q: "A: Moving all weekly briefings to 7:30 a.m. would free up the rest of our morning.\nB: ______, many staff with young children might struggle to commute that early.",
+    o: ["I see where you're coming from, yet", "You are totally mistaken, therefore", "That explains everything, so", "I couldn't agree more, because"],
+    a: 0,
+    e: "I see where you're coming from, yet… = เข้าใจมุมมองของคุณ แต่… ใช้โต้แย้งอย่างสุภาพก่อนชี้ข้อจำกัดเรื่องการเดินทางของคนที่มีลูกเล็ก"
+  },
+  {
+    id: "KC06", p: "C", lv: "B2", sub: "Clinical Communication",
+    q: "Pharmacist: Just to make sure everything is clear, could you tell me how you'll use these eye drops at home?\nPatient: ______",
+    o: ["One drop in the left eye twice a day, and I'll wait five minutes before using the other bottle.", "Yes, everything is very clear because my glasses are clean.", "I bought them at the pharmacy downstairs yesterday.", "Could you tell me why the hospital uses eye drops?"],
+    a: 0,
+    e: "เภสัชกรใช้เทคนิค teach-back ให้ผู้ป่วยทวนวิธีใช้ยาเพื่อยืนยันความเข้าใจ คำตอบจึงต้องอธิบายขนาดและขั้นตอนการหยอดตา"
+  },
+  {
+    id: "KC07", p: "C", lv: "B2", sub: "Idiom in Conversation",
+    q: "A: We've been cleaning this dataset since eight this morning, and my eyes are starting to blur.\nB: Let's 'call it a day' and finish the final table tomorrow morning.\nWhat does B suggest?",
+    o: ["Stopping work for today and continuing tomorrow", "Telephoning the supervisor before lunchtime", "Renaming the dataset after today's date", "Working overnight to finish the final table"],
+    a: 0,
+    e: "สำนวน call it a day = พอแค่นี้สำหรับวันนี้ เลิกงาน/พักก่อนแล้วค่อยทำต่อวันพรุ่งนี้"
+  },
+  {
+    id: "KC08", p: "C", lv: "B2", sub: "Idiom in Conversation",
+    q: "A: If we skip the second calibration step, we can submit the audit report two hours early.\nB: I wouldn't 'cut corners' on safety checks—it's not worth the risk.\nWhat does B mean?",
+    o: ["They should not take shortcuts that lower quality or safety.", "They need scissors to trim the edges of the report.", "They should finish the report two hours ahead of schedule.", "The calibration machine is placed in the wrong corner."],
+    a: 0,
+    e: "cut corners = ลัดขั้นตอนเพื่อประหยัดเวลา/งบแต่ลดคุณภาพหรือความปลอดภัย; B ไม่เห็นด้วยเพราะเสี่ยงเกินไป"
+  },
+  {
+    id: "KC09", p: "C", lv: "C1", sub: "Idiom in Conversation",
+    q: "A: Any updates on the exchange agreement with the partner university in Japan?\nB: We sent our signed revision last Friday, so 'the ball is in their court' now.\nWhat does B mean?",
+    o: ["It is now the partner university's turn to take the next action.", "Both universities are organizing a sports tournament.", "The agreement has been rejected by a legal court.", "B's team still needs to rewrite the revision."],
+    a: 0,
+    e: "the ball is in someone's court = ตอนนี้ถึงตาอีกฝ่ายที่จะต้องตัดสินใจหรือดำเนินการขั้นถัดไป"
+  },
+  {
+    id: "KC10", p: "C", lv: "C1", sub: "Diplomatic Refusal",
+    q: "A: We'd love for you to chair the fundraising subcommittee next month. What do you say?\nB: ______",
+    o: ["I'm flattered you thought of me, but I'm stretched pretty thin with accreditation prep right now.", "No, I refuse to sit on any chair during fundraising.", "I say next month is thirty days long.", "Why didn't you ask someone else before bothering me?"],
+    a: 0,
+    e: "การปฏิเสธตำแหน่งงานเสริมอย่างมีมารยาทในองค์กร: แสดงความขอบคุณที่นึกถึง (I'm flattered…) + ให้เหตุผลว่าภาระงานเต็มมือ (stretched thin)"
+  },
+
+  {
+    id: "KR01", p: "R", lv: "A2", sub: "Notice Reading", groupId: "RP1", passageId: "RP1",
+    q: "Which service at the clinic requires participants to pay a fee?",
+    o: ["Replacement parts such as inner tubes or brake cables", "Checking tire pressure and adjusting brakes", "Lubricating bicycle chains", "High-visibility reflective stickers for helmet owners"],
+    a: 0,
+    e: "ย่อหน้า 2 ระบุชัดว่าการตรวจเช็กพื้นฐานฟรี แต่หากต้องเปลี่ยนอะไหล่ (replacement parts เช่น ยางในหรือสายเบรก) จะคิดเฉพาะราคาทุน"
+  },
+  {
+    id: "KR02", p: "R", lv: "B1", sub: "Notice Reading", groupId: "RP1", passageId: "RP1",
+    q: "How can a student receive free reflective stickers?",
+    o: ["By bringing a cycling helmet to the clinic", "By registering online before 16 May", "By purchasing a new inner tube", "By volunteering as a student mechanic"],
+    a: 0,
+    e: "Anyone who brings a cycling helmet will also receive a complimentary (= free) set of high-visibility reflective stickers"
+  },
+  {
+    id: "KR03", p: "R", lv: "B1", sub: "Notice Reading", groupId: "RP1", passageId: "RP1",
+    q: "What is TRUE about attending the clinic?",
+    o: ["Participants do not need to book a time slot in advance.", "The clinic will be cancelled completely if it rains heavily.", "Only Engineering students are eligible to use the service.", "The clinic runs all day until 6:00 p.m."],
+    a: 0,
+    e: "ย่อหน้า 3 ระบุว่า first-come, first-served basis, so no advance registration is required · ถ้าฝนตกหนักจะย้ายไปทางเดินมีหลังคา ไม่ได้ยกเลิก"
+  },
+  {
+    id: "KR04", p: "R", lv: "B1", sub: "Main Idea", groupId: "RP2", passageId: "RP2",
+    q: "What is the passage mainly about?",
+    o: ["How active bilingualism affects brain control and aging, along with its limits", "Why children should avoid learning two languages before age ten", "A step-by-step guide to memorizing foreign vocabulary quickly", "Why hospital studies cannot measure dementia symptoms"],
+    a: 0,
+    e: "บทความกล่าวถึงมุมมองใหม่ทางประสาทวิทยาเกี่ยวกับการใช้สองภาษา ผลต่อ executive control และสมองผู้สูงอายุ รวมถึงข้อจำกัดในย่อหน้าสุดท้าย"
+  },
+  {
+    id: "KR05", p: "R", lv: "B2", sub: "Detail", groupId: "RP2", passageId: "RP2",
+    q: "According to paragraph 1, what happens when a bilingual person speaks one language?",
+    o: ["Both language systems remain active in the brain at the same time.", "The second language shuts down completely until needed.", "Academic development slows down temporarily.", "The speaker forgets vocabulary from the unused language."],
+    a: 0,
+    e: "ย่อหน้า 1 ระบุว่า the other language does not simply switch off; instead, both systems remain active in the brain"
+  },
+  {
+    id: "KR06", p: "R", lv: "B2", sub: "Detail & Inference", groupId: "RP2", passageId: "RP2",
+    q: "What did the hospital studies in paragraph 3 suggest about daily bilingual older adults?",
+    o: ["They developed dementia symptoms later on average than comparable monolinguals.", "Their brains showed zero physical signs of aging.", "They never needed medical care for cardiovascular health.", "Taking one semester of a foreign language prevented dementia."],
+    a: 0,
+    e: "ย่อหน้า 3 ระบุว่าอาการสมองเสื่อมเกิดช้ากว่าเฉลี่ย 4 ปี แม้สมองมีร่องรอยความเสื่อมทางกายภาพคล้ายกัน (ไม่ได้แปลว่าไม่มีร่องรอยความเสื่อมเลย)"
+  },
+  {
+    id: "KR07", p: "R", lv: "C1", sub: "Vocabulary in Context", groupId: "RP2", passageId: "RP2",
+    q: "The word 'overstating' in paragraph 4 is closest in meaning to ______.",
+    o: ["exaggerating", "ignoring", "translating", "funding"],
+    a: 0,
+    e: "caution against overstating these advantages = เตือนไม่ให้กล่าวเกินจริง (= exaggerating) เพราะการใช้ภาษาเป็นเพียงหนึ่งในหลายปัจจัย"
+  },
+  {
+    id: "KR08", p: "R", lv: "B2", sub: "Detail", groupId: "RP3", passageId: "RP3",
+    q: "Which environmental advantage of vertical farming is mentioned in paragraph 2?",
+    o: ["It drastically reduces water consumption and eliminates pesticide runoff.", "It requires no electricity because crops grow in natural sunlight.", "It produces higher rice yields per hectare than rural farms.", "It completely stops urban population growth."],
+    a: 0,
+    e: "ย่อหน้า 2 ระบุว่าใช้น้ำน้อยกว่าเดิมถึง 90% (closed loops) และไม่มีการชะล้างยาฆ่าแมลง (eliminate pesticide runoff)"
+  },
+  {
+    id: "KR09", p: "R", lv: "B2", sub: "Cause & Effect", groupId: "RP3", passageId: "RP3",
+    q: "Why do most profitable vertical farms focus on lettuce, basil, and microgreens?",
+    o: ["High electricity costs make fast-growing, high-margin crops more financially viable.", "Regulations forbid indoor farms from growing any grain crops.", "Supermarkets in Southeast Asia no longer sell rice or wheat.", "LED lights cannot penetrate leaves thicker than basil."],
+    a: 0,
+    e: "ย่อหน้า 3 อธิบายว่าค่าไฟสำหรับไฟ LED และระบบควบคุมอากาศตลอด 24 ชม. สูงมาก จึงต้องปลูกพืชที่โตไวและทำกำไรต่อพื้นที่สูง"
+  },
+  {
+    id: "KR10", p: "R", lv: "B2", sub: "Vocabulary in Context", groupId: "RP3", passageId: "RP3",
+    q: "The word 'formidable' in paragraph 3 is closest in meaning to ______.",
+    o: ["very difficult to overcome", "easily solved", "barely noticeable", "widely celebrated"],
+    a: 0,
+    e: "a formidable hurdle = อุปสรรคที่ใหญ่มาก/ท้าทายและยากจะก้าวข้าม (very difficult to overcome)"
+  },
+  {
+    id: "KR11", p: "R", lv: "C1", sub: "Author's Conclusion", groupId: "RP3", passageId: "RP3",
+    q: "What do agricultural economists conclude about the role of vertical farming?",
+    o: ["It works best as a supplement to rural agriculture rather than a full replacement.", "It will replace all rice and maize farms within five years.", "It uses too much water to be practical in Southeast Asia.", "It should be abandoned because leafy greens spoil quickly."],
+    a: 0,
+    e: "ย่อหน้า 4 สรุปว่า vertical farms ไม่น่าจะมาแทนที่ไร่นาสำหรับพืชหลักอย่างข้าว แต่เหมาะเป็นแหล่งเสริม (complementary supply) สำหรับผักสดในเมือง"
+  },
+  {
+    id: "KR12", p: "R", lv: "B1", sub: "Purpose", groupId: "RP4", passageId: "RP4",
+    q: "Why have universities introduced micro-credentials for healthcare professionals?",
+    o: ["To help clinicians update targeted skills without leaving work for a multi-year degree", "To eliminate undergraduate healthcare degrees completely", "To replace hospital digital health records with paper charts", "To extend master's programs from two years to four years"],
+    a: 0,
+    e: "ย่อหน้า 1 ระบุว่าเพื่อให้บุคลากรเติมทักษะที่เปลี่ยนแปลงเร็วได้โดยไม่ต้องพักงานไปเรียนปริญญาโทนาน 2 ปี"
+  },
+  {
+    id: "KR13", p: "R", lv: "B2", sub: "Detail", groupId: "RP4", passageId: "RP4",
+    q: "What does 'stackability' in paragraph 3 refer to?",
+    o: ["The ability to combine several related badges toward formal postgraduate credit", "Storing printed paper certificates in hospital archives", "Completing two ultrasound scans at the same time", "Hiring managers collecting resumes from multiple clinics"],
+    a: 0,
+    e: "ย่อหน้า 3 อธิบายว่า some universities allow learners to combine several related badges toward formal postgraduate credit (สะสมหน่วยกิตย่อยรวมเป็นเครดิตระดับบัณฑิตศึกษาได้)"
+  },
+  {
+    id: "KR14", p: "R", lv: "B2", sub: "Detail", groupId: "RP4", passageId: "RP4",
+    q: "What concern do employers currently have about micro-credentials?",
+    o: ["Inconsistent naming and assessment standards make it hard to judge actual proficiency.", "Digital badges take more than two years to complete.", "Online lessons cannot include any practical assessment.", "Universities refuse to update six-week modules."],
+    a: 0,
+    e: "ย่อหน้า 3 ระบุว่า naming standards and assessment rigor vary widely across providers ทำให้ผู้จ้างงานประเมินความสามารถจริงได้ยาก"
+  },
+  {
+    id: "KR15", p: "R", lv: "C1", sub: "Inference", groupId: "RP4", passageId: "RP4",
+    q: "Which statement would the author of Passage 4 most likely agree with?",
+    o: ["Clearer shared standards across institutions would increase employer trust in digital badges.", "Skills learned during an undergraduate degree remain sufficient for an entire career.", "Biostatistics cannot be taught through modular courses.", "Micro-credentials are only useful for non-medical industries."],
+    a: 0,
+    e: "ปัญหาที่ค้างอยู่คือมาตรฐานการตั้งชื่อและการประเมินที่ต่างกันในแต่ละสถาบัน ดังนั้นการมีมาตรฐานร่วมกันที่ชัดเจนย่อมเพิ่มความเชื่อมั่นของนายจ้าง"
+  }
+];
+
+const AudioEngine = (() => {
+  const supported = typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+  const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
+  const isEdge = /Edg\//i.test(ua);
+  const isChrome = /Chrome\//i.test(ua) && !isEdge && !/OPR\//i.test(ua);
+  const browserName = isEdge ? "Microsoft Edge" : isChrome ? "Google Chrome" : (/Safari/i.test(ua) && !/Chrome/i.test(ua) ? "Safari" : "Browser");
+
+  let allVoices = [];
+  let enVoices = [];
+  let sessionToken = 0;
+  let speaking = false;
+  let paused = false;
+  let activeUtterPool = [];
+  let startWatchdog = null;
+  let heartbeatTimer = null;
+  let pendingTimer = null;
+  let audioCtx = null;
+
+  function playChime(enabled) {
+    if (!enabled) return Promise.resolve();
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return Promise.resolve();
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(660, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.11);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.08, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.23);
+      return new Promise(res => setTimeout(res, 240));
+    } catch {
+      return Promise.resolve();
+    }
+  }
+
+  function rankVoice(v, accentPref) {
+    let score = 0;
+    const n = (v.name || "").toLowerCase();
+    const l = (v.lang || "").toLowerCase();
+    if (accentPref !== "auto" && l.startsWith(accentPref.toLowerCase())) score += 40;
+    else if (l.startsWith("en-us") || l.startsWith("en-gb")) score += 20;
+    if (n.includes("natural")) score += 35;
+    if (n.includes("google")) score += 28;
+    if (n.includes("aria") || n.includes("jenny") || n.includes("guy") || n.includes("sonia") || n.includes("ryan") || n.includes("libby")) score += 18;
+    if (n.includes("samantha") || n.includes("daniel") || n.includes("zira") || n.includes("david") || n.includes("mark")) score += 10;
+    if (v.localService) score += 4;
+    return score;
+  }
+
+  function refreshVoices(onChange) {
+    if (!supported) return [];
+    try {
+      allVoices = window.speechSynthesis.getVoices() || [];
+      enVoices = allVoices.filter(v => /^en([_-]|$)/i.test(v.lang || ""));
+      enVoices.sort((a, b) => rankVoice(b, "auto") - rankVoice(a, "auto"));
+      if (onChange) onChange(enVoices);
+    } catch {}
+    return enVoices;
+  }
+
+  function pickBestVoice(role, accentPref, manualVoiceURI, localOnly) {
+    if (!enVoices.length) refreshVoices();
+    if (manualVoiceURI && manualVoiceURI !== "auto" && !localOnly) {
+      const exactManual = enVoices.find(v => v.voiceURI === manualVoiceURI || v.name === manualVoiceURI);
+      if (exactManual) return exactManual;
+    }
+    let pool = localOnly ? enVoices.filter(v => v.localService) : enVoices.slice();
+    if (!pool.length) pool = enVoices.slice();
+    if (!pool.length) return null;
+
+    if (accentPref && accentPref !== "auto") {
+      const byAccent = pool.filter(v => (v.lang || "").toLowerCase().startsWith(accentPref.toLowerCase()));
+      if (byAccent.length) pool = byAccent;
+    }
+    pool.sort((a, b) => rankVoice(b, accentPref) - rankVoice(a, accentPref));
+
+    const femRe = /female|aria|jenny|libby|sonia|samantha|zira|hazel|susan|karen|moira|serena|victoria|ava|emma|google us english|google uk english female/i;
+    const malRe = /\bmale\b|guy|ryan|andrew|brian|christopher|david|daniel|mark|george|alex|thomas|arthur|google uk english male/i;
+
+    if (role === "female") {
+      const f = pool.find(v => femRe.test(v.name) && !/\bmale\b/i.test(v.name));
+      if (f) return f;
+    }
+    if (role === "male") {
+      const m = pool.find(v => malRe.test(v.name) && !/female/i.test(v.name));
+      if (m) return m;
+      if (pool.length > 1) return pool[1];
+    }
+    return pool[0];
+  }
+
+  function chunkScript(scriptArr) {
+    const chunks = [];
+    scriptArr.forEach((line, lineIdx) => {
+      const rawText = String(line.text || "").replace(/\s+/g, " ").trim();
+      if (!rawText) return;
+      const sentences = rawText.match(/[^.!?]+[.!?]?/g) || [rawText];
+      sentences.forEach(s => {
+        const clean = s.trim();
+        if (!clean) return;
+        if (clean.length <= 140) {
+          chunks.push({ lineIdx, speaker: line.speaker, voice: line.voice || "female", text: clean });
+        } else {
+          const parts = clean.split(/(?<=[,;—–])\s+/);
+          let buf = "";
+          parts.forEach(p => {
+            if ((buf + " " + p).trim().length <= 135) {
+              buf = (buf + " " + p).trim();
+            } else {
+              if (buf) chunks.push({ lineIdx, speaker: line.speaker, voice: line.voice || "female", text: buf });
+              buf = p;
+            }
+          });
+          if (buf) chunks.push({ lineIdx, speaker: line.speaker, voice: line.voice || "female", text: buf });
+        }
+      });
+    });
+    return chunks;
+  }
+
+  function clearTimers() {
+    clearTimeout(startWatchdog);
+    clearTimeout(pendingTimer);
+    clearInterval(heartbeatTimer);
+    startWatchdog = null;
+    pendingTimer = null;
+    heartbeatTimer = null;
+  }
+
+  function stop() {
+    sessionToken++;
+    speaking = false;
+    paused = false;
+    clearTimers();
+    activeUtterPool = [];
+    if (supported) {
+      try { window.speechSynthesis.cancel(); } catch {}
+    }
+  }
+
+  function togglePause(onState) {
+    if (!supported || !speaking) return;
+    try {
+      if (paused || window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        paused = false;
+        if (onState) onState("playing");
+      } else {
+        window.speechSynthesis.pause();
+        paused = true;
+        if (onState) onState("paused");
+      }
+    } catch {}
+  }
+
+  async function speak(scriptArr, opts = {}) {
+    if (!supported) {
+      if (opts.onError) opts.onError("เบราว์เซอร์นี้ไม่รองรับ Web Speech API กรุณาใช้ Google Chrome หรือ Microsoft Edge");
+      return;
+    }
+    const wasActive = Boolean(speaking || window.speechSynthesis.speaking || window.speechSynthesis.pending);
+    if (wasActive) {
+      stop();
+    } else {
+      sessionToken++;
+      clearTimers();
+      try { if (window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch {}
+    }
+    const token = ++sessionToken;
+    const chunks = chunkScript(scriptArr);
+    if (!chunks.length) return;
+
+    if (opts.chime) {
+      await playChime(true);
+      if (token !== sessionToken) return;
+    }
+
+    if (wasActive) {
+      await new Promise(res => { pendingTimer = setTimeout(res, 75); });
+      if (token !== sessionToken) return;
+    }
+
+    speaking = true;
+    paused = false;
+
+    if (isChrome) {
+      heartbeatTimer = setInterval(() => {
+        if (!speaking || paused) return;
+        try {
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        } catch {}
+      }, 3500);
+    }
+
+    let idx = 0;
+    let forceLocalFallback = false;
+
+    function speakChunk() {
+      if (token !== sessionToken) return;
+      if (idx >= chunks.length) {
+        speaking = false;
+        paused = false;
+        clearTimers();
+        activeUtterPool = [];
+        if (opts.onEnd) opts.onEnd();
+        return;
+      }
+
+      const item = chunks[idx];
+      const utter = new SpeechSynthesisUtterance(item.text);
+      activeUtterPool.push(utter);
+      if (activeUtterPool.length > 6) activeUtterPool.shift();
+
+      const chosen = pickBestVoice(item.voice, opts.accent || "en-US", opts.manualVoice || "auto", forceLocalFallback);
+      if (chosen) {
+        utter.voice = chosen;
+        utter.lang = chosen.lang;
+      } else {
+        utter.lang = (opts.accent && opts.accent !== "auto") ? opts.accent : "en-US";
+      }
+
+      utter.rate = Math.min(1.5, Math.max(0.6, Number(opts.rate) || 0.98));
+      utter.pitch = item.voice === "male" ? 0.92 : (item.voice === "female" ? 1.05 : 1.0);
+      utter.volume = 1.0;
+
+      let started = false;
+      clearTimeout(startWatchdog);
+      startWatchdog = setTimeout(() => {
+        if (token !== sessionToken || started || paused) return;
+        if (!forceLocalFallback) {
+          forceLocalFallback = true;
+          try { window.speechSynthesis.cancel(); } catch {}
+          pendingTimer = setTimeout(speakChunk, 90);
+        } else {
+          idx++;
+          speakChunk();
+        }
+      }, 3800);
+
+      utter.onstart = () => {
+        if (token !== sessionToken) return;
+        started = true;
+        clearTimeout(startWatchdog);
+        if (opts.onProgress) {
+          opts.onProgress({
+            chunkIdx: idx,
+            chunkTotal: chunks.length,
+            lineIdx: item.lineIdx,
+            speaker: item.speaker,
+            voiceName: chosen ? chosen.name : utter.lang
+          });
+        }
+      };
+
+      utter.onend = () => {
+        if (token !== sessionToken) return;
+        clearTimeout(startWatchdog);
+        idx++;
+        const nextPause = (idx < chunks.length && chunks[idx].lineIdx !== item.lineIdx) ? 340 : 120;
+        pendingTimer = setTimeout(speakChunk, nextPause);
+      };
+
+      utter.onerror = (ev) => {
+        if (token !== sessionToken) return;
+        clearTimeout(startWatchdog);
+        const errCode = ev && ev.error ? ev.error : "";
+        if (errCode === "canceled" || errCode === "interrupted") return;
+        if (!forceLocalFallback) {
+          forceLocalFallback = true;
+          try { window.speechSynthesis.cancel(); } catch {}
+          pendingTimer = setTimeout(speakChunk, 100);
+          return;
+        }
+        speaking = false;
+        paused = false;
+        clearTimers();
+        if (opts.onError) opts.onError("เกิดข้อขัดข้องในการเล่นเสียง (" + (errCode || "unknown") + ") กรุณาลองเปลี่ยนเสียงในเมนูตั้งค่าเสียง");
+      };
+
+      try {
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (opts.onError) opts.onError("ไม่สามารถเริ่มเสียงได้: " + e.message);
+      }
+    }
+
+    speakChunk();
+  }
+
+  return {
+    supported,
+    browserName,
+    isEdge,
+    isChrome,
+    refreshVoices,
+    speak,
+    stop,
+    togglePause,
+    isSpeaking: () => speaking,
+    isPaused: () => paused,
+    getEnVoices: () => enVoices
+  };
+})();
+
+const STORAGE_KEY = "kept_audio_random_v3_history";
+const PREFS_KEY = "kept_audio_random_v3_prefs";
+
+const store = {
+  get(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      return v ? JSON.parse(v) : fallback;
+    } catch { return fallback; }
+  },
+  set(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+  }
+};
+
+let historyMap = store.get(STORAGE_KEY, {});
+let prefs = Object.assign({
+  mode: "practice",
+  accent: "en-US",
+  manualVoice: "auto",
+  rate: "0.98",
+  chime: true
+}, store.get(PREFS_KEY, {}));
+
+let session = null;
+const $ = id => document.getElementById(id);
+
+function escapeHTML(str) {
+  return String(str).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+}
+function formatStem(str) {
+  return escapeHTML(str).replace(/&lt;u&gt;/g, "<u>").replace(/&lt;\/u&gt;/g, "</u>");
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function formatClock(totalSec) {
+  const s = Math.max(0, Math.floor(totalSec));
+  return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+}
+function approxCEFR(pct) {
+  if (pct <= 12) return { band: "Novice", desc: "เริ่มต้น — เน้นปูศัพท์และโครงสร้างพื้นฐาน" };
+  if (pct <= 49) return { band: "A1", desc: "พื้นฐาน — เข้าใจคำและประโยคสั้น ๆ" };
+  if (pct <= 67) return { band: "A2", desc: "ระดับต้น — สื่อสารและจับใจความเรื่องใกล้ตัวได้" };
+  if (pct <= 79) return { band: "B1", desc: "ระดับกลาง — เข้าใจประเด็นหลักในบริบททั่วไปและการทำงาน" };
+  if (pct <= 92) return { band: "B2", desc: "ระดับกลางสูง — วิเคราะห์บทความวิชาการและบทสนทนาซับซ้อนได้ดี" };
+  return { band: "C1", desc: "ระดับสูง — เข้าใจความหมายแฝงและสำนวนวิชาการอย่างแม่นยำ" };
+}
+function savePrefs() { store.set(PREFS_KEY, prefs); }
+
+function populateVoiceDropdown() {
+  const voices = AudioEngine.refreshVoices();
+  const sel = $("voiceSelect");
+  const prev = prefs.manualVoice || "auto";
+
+  const opts = ['<option value="auto">อัตโนมัติ (แยกเสียงหญิง/ชาย + รองรับออฟไลน์)</option>'];
+  voices.forEach(v => {
+    const tag = v.localService ? "ออฟไลน์" : "ออนไลน์";
+    opts.push(`<option value="${escapeHTML(v.voiceURI)}">${escapeHTML(v.name)} (${escapeHTML(v.lang)} · ${tag})</option>`);
+  });
+  sel.innerHTML = opts.join("");
+  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+  else sel.value = "auto";
+
+  $("metricVoices").textContent = AudioEngine.supported ? String(voices.length) : "0";
+  const badge = $("browserBadge");
+  if (!AudioEngine.supported) {
+    badge.textContent = "ไม่รองรับ Web Speech API";
+  } else if (voices.length > 0) {
+    const hasNatural = voices.some(v => /natural|google/i.test(v.name));
+    badge.textContent = `${AudioEngine.browserName} • เสียงอังกฤษพร้อม (${voices.length}${hasNatural ? " · HD" : ""})`;
+  } else {
+    badge.textContent = `${AudioEngine.browserName} • ใช้เสียงระบบเริ่มต้น`;
+  }
+}
+
+if (AudioEngine.supported) {
+  populateVoiceDropdown();
+  if ("onvoiceschanged" in window.speechSynthesis) {
+    window.speechSynthesis.onvoiceschanged = populateVoiceDropdown;
+  }
+  let polls = 0;
+  const voicePoller = setInterval(() => {
+    polls++;
+    const v = AudioEngine.refreshVoices();
+    if (v.length > 0 || polls >= 12) {
+      populateVoiceDropdown();
+      clearInterval(voicePoller);
+    }
+  }, 250);
+} else {
+  populateVoiceDropdown();
+}
+
+function getAudioOpts(extra = {}) {
+  return Object.assign({
+    accent: prefs.accent,
+    manualVoice: prefs.manualVoice,
+    rate: parseFloat(prefs.rate) || 0.98,
+    chime: Boolean(prefs.chime)
+  }, extra);
+}
+
+function setMode(m) {
+  prefs.mode = m;
+  savePrefs();
+  $("modePractice").setAttribute("aria-pressed", String(m === "practice"));
+  $("modeExam").setAttribute("aria-pressed", String(m === "exam"));
+}
+
+function renderHome() {
+  const seenCount = BANK.filter(q => historyMap[q.id]).length;
+  const wrongCount = BANK.filter(q => historyMap[q.id] && !historyMap[q.id].ok).length;
+  const remaining = BANK.length - seenCount;
+  const pct = Math.round((seenCount / BANK.length) * 100);
+
+  $("metricTotal").textContent = String(BANK.length);
+  $("metricSeen").textContent = `${seenCount}/${BANK.length}`;
+  $("wrongCountBadge").textContent = String(wrongCount);
+  $("seenPctText").textContent = `${pct}%`;
+  $("seenBarFill").style.width = `${pct}%`;
+  $("seenSummaryText").textContent = seenCount === 0
+    ? `คลังข้อสอบใหม่ ${BANK.length} ข้อ — ยังไม่เคยทำข้อใดเลย (พร้อมสุ่มแบบไม่ซ้ำ 100%)`
+    : remaining > 0
+      ? `ทำไปแล้ว ${seenCount}/${BANK.length} ข้อ · เหลือข้อใหม่ที่ยังไม่เคยทำอีก ${remaining} ข้อ`
+      : `ทำครบทั้ง ${BANK.length} ข้อแล้ว! ระบบจะสุ่มวนใหม่หรือกด "ทวนเฉพาะข้อที่เคยผิด" ได้`;
+
+  $("accentSelect").value = prefs.accent;
+  $("rateSelect").value = prefs.rate;
+  $("optChime").checked = Boolean(prefs.chime);
+  setMode(prefs.mode);
+
+  const box = $("partCards");
+  box.innerHTML = PART_ORDER.map(pk => {
+    const pm = PART_META[pk];
+    const items = BANK.filter(q => q.p === pk);
+    const done = items.filter(q => historyMap[q.id]).length;
+    const ok = items.filter(q => historyMap[q.id] && historyMap[q.id].ok).length;
+    return `
+      <div class="part-tile">
+        <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+          <div class="part-code ${pm.cls}">${pm.code}</div>
+          <div style="min-width:0;">
+            <div style="font-weight:700;font-size:15px;">${pm.name}</div>
+            <div class="muted" style="font-size:12.5px;">${items.length} ข้อ · ทำแล้ว ${done}${done ? ` (ถูก ${ok})` : ""}</div>
+          </div>
+        </div>
+        <button type="button" class="btn sm" data-quick-part="${pk}">สุ่มฝึก</button>
+      </div>`;
+  }).join("");
+}
+
+function filterByLevel(list, lvFilter) {
+  if (lvFilter === "A2-B1") return list.filter(q => q.lv === "A2" || q.lv === "B1");
+  if (lvFilter === "B2-C1") return list.filter(q => q.lv === "B2" || q.lv === "C1");
+  return list;
+}
+
+function toBlocks(items) {
+  const map = new Map();
+  const blocks = [];
+  items.forEach(q => {
+    const key = q.groupId || q.id;
+    if (!map.has(key)) {
+      const b = { key, p: q.p, items: [] };
+      map.set(key, b);
+      blocks.push(b);
+    }
+    map.get(key).items.push(q);
+  });
+  return blocks;
+}
+
+function sortBlocksUnseenFirst(blocks, unseenFirst) {
+  const randomized = shuffle(blocks);
+  if (!unseenFirst) return randomized;
+  return randomized.sort((a, b) => {
+    const aRatio = a.items.filter(q => historyMap[q.id]).length / a.items.length;
+    const bRatio = b.items.filter(q => historyMap[q.id]).length / b.items.length;
+    return aRatio - bRatio;
+  });
+}
+
+function sampleQuestions({ part, count, level, unseenFirst, keepOrder, customItems }) {
+  let pool = customItems ? customItems.slice() : BANK.slice();
+  if (!customItems) {
+    if (part !== "ALL") pool = pool.filter(q => q.p === part);
+    pool = filterByLevel(pool, level);
+  }
+  if (!pool.length) return [];
+
+  let chosen = [];
+  const target = (count === "all" || customItems) ? pool.length : Math.min(parseInt(count, 10), pool.length);
+
+  if (!customItems && part === "ALL" && count !== "all") {
+    const weights = { L: 0.25, V: 0.19, S: 0.25, C: 0.12, R: 0.19 };
+    const usedKeys = new Set();
+
+    const pickFromBlocks = (sourcePool, strictUnseen) => {
+      PART_ORDER.forEach(pk => {
+        if (chosen.length >= target) return;
+        const pItems = sourcePool.filter(q => q.p === pk);
+        let pBlocks = sortBlocksUnseenFirst(toBlocks(pItems), unseenFirst).filter(b => !usedKeys.has(b.key));
+        if (strictUnseen) pBlocks = pBlocks.filter(b => b.items.every(q => !historyMap[q.id]));
+        const pTarget = Math.max(1, Math.round(target * weights[pk]));
+        let added = chosen.filter(q => q.p === pk).length;
+        for (const b of pBlocks) {
+          if (added >= pTarget || chosen.length >= target) break;
+          if (b.items.length > 1 && chosen.length + b.items.length > target && chosen.length > 0) continue;
+          chosen.push(...b.items);
+          usedKeys.add(b.key);
+          added += b.items.length;
+        }
+      });
+    };
+
+    if (unseenFirst) {
+      pickFromBlocks(pool, true);
+      if (chosen.length < target) {
+        const unseenRest = shuffle(toBlocks(pool).filter(b => !usedKeys.has(b.key) && b.items.every(q => !historyMap[q.id])));
+        unseenRest.sort((a, b) => a.items.length - b.items.length);
+        for (const b of unseenRest) {
+          if (chosen.length >= target) break;
+          if (chosen.length + b.items.length <= target) {
+            chosen.push(...b.items);
+            usedKeys.add(b.key);
+          }
+        }
+        if (chosen.length < target) {
+          for (const b of unseenRest) {
+            if (chosen.length >= target) break;
+            if (usedKeys.has(b.key)) continue;
+            for (const q of b.items) {
+              if (chosen.length >= target) break;
+              chosen.push(q);
+            }
+            usedKeys.add(b.key);
+          }
+        }
+      }
+    }
+
+    if (chosen.length < target) pickFromBlocks(pool, false);
+    if (chosen.length < target) {
+      const rest = sortBlocksUnseenFirst(toBlocks(pool).filter(b => !usedKeys.has(b.key)), unseenFirst);
+      for (const b of rest) {
+        if (chosen.length >= target) break;
+        for (const q of b.items) {
+          if (chosen.length >= target) break;
+          chosen.push(q);
+        }
+        usedKeys.add(b.key);
+      }
+    }
+  } else {
+    const blocks = sortBlocksUnseenFirst(toBlocks(pool), unseenFirst);
+    for (const b of blocks) {
+      if (chosen.length >= target) break;
+      if (count !== "all" && b.items.length > 1 && chosen.length + b.items.length > target + 2 && chosen.length > 0) continue;
+      chosen.push(...b.items);
+    }
+    if (chosen.length === 0 && blocks.length) chosen.push(...blocks[0].items);
+    if (count !== "all" && chosen.length > target + 2) chosen = chosen.slice(0, target);
+  }
+
+  const finalBlocks = toBlocks(chosen);
+  if (keepOrder) {
+    finalBlocks.sort((a, b) => PART_ORDER.indexOf(a.p) - PART_ORDER.indexOf(b.p));
+  }
+  return finalBlocks.flatMap(b => b.items);
+}
+
+function startQuiz(config) {
+  AudioEngine.stop();
+  const shuffleChoices = $("optShuffleChoices").checked;
+  const items = sampleQuestions(config);
+
+  if (!items.length) {
+    alert("ไม่พบข้อสอบที่ตรงกับเงื่อนไขที่เลือกครับ ลองปรับพาร์ทหรือระดับความยากใหม่");
+    return;
+  }
+
+  const isExam = prefs.mode === "exam";
+  const totalMins = items.reduce((acc, q) => acc + (PART_META[q.p]?.minPerQ || 1.2), 0);
+
+  session = {
+    mode: prefs.mode,
+    config,
+    index: 0,
+    startedAt: Date.now(),
+    elapsedSec: 0,
+    deadline: isExam ? Date.now() + Math.ceil(totalMins) * 60000 : null,
+    timerId: null,
+    showSubmitConfirm: false,
+    list: items.map(q => ({
+      q,
+      order: (shuffleChoices && !q.fixed) ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3],
+      selected: null,
+      checked: false,
+      plays: 0,
+      showTranscript: false
+    }))
+  };
+
+  session.timerId = setInterval(updateTimerUI, 1000);
+  $("homeView").hidden = true;
+  $("resultView").hidden = true;
+  $("quizView").hidden = false;
+  updateTimerUI();
+  renderCurrentQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function updateTimerUI() {
+  if (!session) return;
+  const el = $("qTimer");
+  if (!el) return;
+  if (session.mode === "exam") {
+    const left = Math.max(0, (session.deadline - Date.now()) / 1000);
+    el.textContent = "⏱ " + formatClock(left);
+    el.classList.toggle("low", left < 120);
+    if (left <= 0) finishQuiz();
+  } else {
+    session.elapsedSec = Math.floor((Date.now() - session.startedAt) / 1000);
+    el.textContent = "⏱ " + formatClock(session.elapsedSec);
+    el.classList.remove("low");
+  }
+}
+
+function renderCurrentQuestion() {
+  if (!session) return;
+  const entry = session.list[session.index];
+  const q = entry.q;
+  const pm = PART_META[q.p];
+  const total = session.list.length;
+  const isExam = session.mode === "exam";
+  const showFeedback = !isExam && entry.checked;
+
+  const pb = $("qPartBadge");
+  pb.textContent = `${pm.name} · ${q.sub}`;
+  pb.className = `badge ${pm.cls}`;
+  $("qLevelChip").textContent = q.lv;
+  $("qCodeText").textContent = q.id;
+  $("qCounter").textContent = `ข้อ ${session.index + 1} / ${total}`;
+  $("qProgressFill").style.width = `${((session.index + 1) / total) * 100}%`;
+
+  let html = `<p class="muted" style="margin:0 0 12px;font-size:13.5px;">${escapeHTML(pm.instr)}</p>`;
+
+  if (q.script) {
+    const maxPlays = isExam ? 2 : Infinity;
+    const playsLeft = maxPlays - entry.plays;
+    html += `
+      <div class="player-box">
+        <div class="player-head">
+          <div class="player-title">🎧 ${escapeHTML(q.audioTitle || "Listening Track")}</div>
+          <div class="live-status" id="audioLiveStatus">พร้อมเล่นเสียง (${escapeHTML(AudioEngine.browserName)})</div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn audio-btn sm" data-act="play-listening" ${playsLeft <= 0 ? "disabled" : ""}>▶ เล่นเสียงพูด</button>
+          <button type="button" class="btn sm" data-act="pause-audio" id="pauseAudioBtn" disabled>⏸ พัก/เล่นต่อ</button>
+          <button type="button" class="btn sm" data-act="stop-audio">⏹ หยุด</button>
+          <label class="muted" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;">
+            ความเร็ว
+            <select id="inlineRate" style="width:auto;padding:4px 8px;font-size:13px;">
+              <option value="0.78">0.78x</option>
+              <option value="0.90">0.90x</option>
+              <option value="0.98">0.98x</option>
+              <option value="1.10">1.10x</option>
+            </select>
+          </label>
+          ${!isExam ? `<button type="button" class="btn sm" data-act="toggle-transcript">${entry.showTranscript ? "ซ่อนสคริปต์" : "ดูสคริปต์เสียง"}</button>` : ""}
+        </div>
+        <div class="player-progress"><span id="audioProgressFill"></span></div>
+        <div class="muted" style="font-size:12.5px;">
+          ${isExam ? `โหมดจำลองสอบ: ฟังได้อีก ${Math.max(0, playsLeft)} ครั้ง (จาก 2 ครั้ง)` : "โหมดฝึก: ฟังซ้ำได้ไม่จำกัด · แสดงไฮไลต์ทีละประโยคเมื่อเปิดสคริปต์"}
+        </div>
+        ${(entry.showTranscript || showFeedback) ? renderTranscriptHTML(q.script) : ""}
+      </div>`;
+  }
+
+  if (q.passageId && PASSAGES[q.passageId]) {
+    const ps = PASSAGES[q.passageId];
+    html += `
+      <div class="passage-box">
+        <div class="passage-head">
+          <h3>📄 ${escapeHTML(ps.title)}</h3>
+          <div class="btn-row" style="gap:6px;">
+            <button type="button" class="btn sm" data-act="read-passage">🔊 ฟังเสียงบทอ่าน</button>
+            <button type="button" class="btn sm" data-act="stop-audio">⏹</button>
+          </div>
+        </div>
+        <div class="passage-body">
+          ${ps.paras.map(p => `<p>${escapeHTML(p)}</p>`).join("")}
+        </div>
+      </div>`;
+  }
+
+  html += `
+    <div class="stem-wrap">
+      <div class="stem">${session.index + 1}. ${formatStem(q.q)}</div>
+      ${!q.script ? `<button type="button" class="btn sm" data-act="read-stem" title="ฟังเสียงอ่านโจทย์ภาษาอังกฤษ" style="flex:0 0 auto;">🔊 ฟังโจทย์</button>` : ""}
+    </div>`;
+
+  html += `<div class="choices" role="group" aria-label="ตัวเลือกคำตอบ">`;
+  entry.order.forEach((origIdx, displayPos) => {
+    let cls = "";
+    if (showFeedback) {
+      if (origIdx === q.a) cls = "is-correct";
+      else if (entry.selected === origIdx) cls = "is-wrong";
+    }
+    html += `
+      <button type="button" class="choice-btn ${cls}" data-choice="${origIdx}" aria-pressed="${entry.selected === origIdx}" ${showFeedback ? "disabled" : ""}>
+        <span class="choice-letter">${LETTERS[displayPos]}</span>
+        <span>${escapeHTML(q.o[origIdx])}</span>
+      </button>`;
+  });
+  html += `</div>`;
+
+  if (showFeedback) {
+    const isOk = entry.selected === q.a;
+    const correctDisplayPos = entry.order.indexOf(q.a);
+    html += `
+      <div class="explain-box ${isOk ? "ok" : "bad"}" role="status">
+        <div class="verdict">${isOk ? "✓ ถูกต้อง!" : "✕ ยังไม่ถูกต้อง"} · เฉลย ${LETTERS[correctDisplayPos]} (${escapeHTML(q.o[q.a])})</div>
+        <div>${escapeHTML(q.e)}</div>
+      </div>`;
+  }
+
+  html += `<div class="btn-row" style="justify-content:space-between;margin-top:16px;">`;
+  html += `<button type="button" class="btn" data-act="prev" ${session.index === 0 ? "disabled" : ""}>← ข้อก่อนหน้า</button>`;
+  html += `<div class="btn-row">`;
+  if (!isExam) {
+    if (!entry.checked) {
+      html += `<button type="button" class="btn primary" data-act="check" ${entry.selected === null ? "disabled" : ""}>ตรวจคำตอบ</button>`;
+    } else if (session.index < total - 1) {
+      html += `<button type="button" class="btn primary" data-act="next">ข้อถัดไป →</button>`;
+    } else {
+      html += `<button type="button" class="btn primary" data-act="finish">สรุปผลคะแนน →</button>`;
+    }
+  } else {
+    if (session.index < total - 1) {
+      html += `<button type="button" class="btn primary" data-act="next">ข้อถัดไป →</button>`;
+    }
+    html += `<button type="button" class="btn ${session.index === total - 1 ? "primary" : ""}" data-act="submit-exam">ส่งกระดาษคำตอบ</button>`;
+  }
+  html += `</div></div>`;
+
+  if (isExam && session.showSubmitConfirm) {
+    const unanswered = session.list.filter(x => x.selected === null).length;
+    html += `
+      <div class="confirm-banner">
+        <span>คุณยังมีข้อที่ไม่ได้ตอบ <b>${unanswered} ข้อ</b> ยืนยันส่งคำตอบเลยหรือไม่?</span>
+        <div class="btn-row">
+          <button type="button" class="btn primary sm" data-act="finish">ยืนยันส่งคำตอบ</button>
+          <button type="button" class="btn sm" data-act="cancel-submit">กลับไปทำต่อ</button>
+        </div>
+      </div>`;
+  }
+
+  html += `<div class="nav-dots" aria-label="แผนผังข้อสอบ">`;
+  session.list.forEach((x, idx) => {
+    let cls = "";
+    if (!isExam && x.checked) cls = x.selected === x.q.a ? "checked-ok" : "checked-bad";
+    else if (x.selected !== null) cls = "answered";
+    if (idx === session.index) cls += " current";
+    html += `<button type="button" class="qdot ${cls}" data-jump="${idx}" aria-label="ไปข้อ ${idx + 1}">${idx + 1}</button>`;
+  });
+  html += `</div>`;
+
+  $("questionStage").innerHTML = html;
+
+  const inlineRate = $("inlineRate");
+  if (inlineRate) {
+    inlineRate.value = prefs.rate;
+    inlineRate.onchange = () => {
+      prefs.rate = inlineRate.value;
+      $("rateSelect").value = prefs.rate;
+      savePrefs();
+    };
+  }
+}
+
+function renderTranscriptHTML(script) {
+  return `<div class="transcript-box" id="transcriptBox">
+    ${script.map((l, i) => `<div class="transcript-line" data-line="${i}"><b>${escapeHTML(l.speaker)}:</b> ${escapeHTML(l.text)}</div>`).join("")}
+  </div>`;
+}
+
+function playTrackWithUI(script, { allowChime = true } = {}) {
+  const statusEl = $("audioLiveStatus");
+  const progEl = $("audioProgressFill");
+  const pauseBtn = $("pauseAudioBtn");
+  if (pauseBtn) {
+    pauseBtn.disabled = false;
+    pauseBtn.textContent = "⏸ พักชั่วคราว";
+  }
+  if (statusEl) {
+    statusEl.innerHTML = `<span class="eq-bars"><i></i><i></i><i></i></span> กำลังเตรียมเสียงพูด…`;
+  }
+  AudioEngine.speak(script, getAudioOpts({
+    chime: allowChime && prefs.chime,
+    onProgress: info => {
+      if (statusEl) {
+        statusEl.innerHTML = `<span class="eq-bars"><i></i><i></i><i></i></span> กำลังพูด: ${escapeHTML(info.speaker)} (${info.chunkIdx + 1}/${info.chunkTotal})`;
+      }
+      if (progEl) {
+        progEl.style.width = `${Math.round(((info.chunkIdx + 1) / info.chunkTotal) * 100)}%`;
+      }
+      document.querySelectorAll(".transcript-line").forEach(el => {
+        el.classList.toggle("active-line", Number(el.dataset.line) === info.lineIdx);
+      });
+    },
+    onEnd: () => {
+      if (statusEl) statusEl.textContent = "✓ เล่นจบแล้ว (กดฟังซ้ำได้)";
+      if (progEl) progEl.style.width = "100%";
+      if (pauseBtn) {
+        pauseBtn.disabled = true;
+        pauseBtn.textContent = "⏸ พัก/เล่นต่อ";
+      }
+      document.querySelectorAll(".transcript-line").forEach(el => el.classList.remove("active-line"));
+    },
+    onError: msg => {
+      if (statusEl) statusEl.textContent = "⚠ " + msg;
+      if (pauseBtn) pauseBtn.disabled = true;
+    }
+  }));
+}
+
+function recordResult(id, ok) {
+  const prev = historyMap[id] || { ok: false, attempts: 0 };
+  historyMap[id] = { ok, attempts: prev.attempts + 1, lastAt: new Date().toISOString() };
+  store.set(STORAGE_KEY, historyMap);
+}
+
+function finishQuiz() {
+  if (!session) return;
+  AudioEngine.stop();
+  clearInterval(session.timerId);
+
+  const list = session.list;
+  const total = list.length;
+  const correct = list.filter(x => x.selected === x.q.a).length;
+  const pct = Math.round((correct / total) * 100);
+  const cefrInfo = approxCEFR(pct);
+  const elapsed = Math.floor((Date.now() - session.startedAt) / 1000);
+
+  list.forEach(x => { recordResult(x.q.id, x.selected === x.q.a); });
+
+  const partStats = PART_ORDER.map(pk => {
+    const sub = list.filter(x => x.q.p === pk);
+    return { pk, name: PART_META[pk].name, total: sub.length, ok: sub.filter(x => x.selected === x.q.a).length };
+  }).filter(x => x.total > 0);
+
+  const levelStats = ["A2", "B1", "B2", "C1"].map(lv => {
+    const sub = list.filter(x => x.q.lv === lv);
+    return { lv, total: sub.length, ok: sub.filter(x => x.selected === x.q.a).length };
+  }).filter(x => x.total > 0);
+
+  const weakest = partStats.slice().sort((a, b) => (a.ok / a.total) - (b.ok / b.total))[0];
+  const advice = correct === total
+    ? "ยอดเยี่ยมมาก! ทำได้เต็ม 100% ลองสุ่มชุดใหม่เพื่อเก็บข้อที่เหลือในคลัง"
+    : `จุดที่ควรเสริมก่อน: ${weakest.name} (${weakest.ok}/${weakest.total}) — ลองเปิดอ่านเหตุผลในข้อที่ผิดด้านล่างและกดฟังเสียงทบทวน`;
+
+  const lastConfig = session.config;
+  session = null;
+
+  const html = `
+    <div class="card">
+      <div class="score-summary">
+        <div>
+          <div class="muted" style="font-weight:700;">ผลคะแนนรอบนี้ · ใช้เวลา ${formatClock(elapsed)}</div>
+          <div class="score-big mono">${correct} / ${total} (${pct}%)</div>
+          <div class="muted" style="margin-top:4px;">${escapeHTML(advice)}</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="muted" style="font-size:12.5px;margin-bottom:4px;">ระดับโดยประมาณ (CEFR)</div>
+          <span class="cefr-pill">${cefrInfo.band}</span>
+          <div class="muted" style="font-size:12.5px;margin-top:5px;max-width:240px;">${cefrInfo.desc}</div>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 10px;font-size:15px;">คะแนนแยกตามพาร์ท</h3>
+      <div class="breakdown-grid">
+        ${partStats.map(st => {
+          const p = Math.round((st.ok / st.total) * 100);
+          return `<div class="bd-card">
+            <div class="bd-row"><span>${st.name}</span><span class="mono">${st.ok}/${st.total} (${p}%)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${p}%"></div></div>
+          </div>`;
+        }).join("")}
+      </div>
+
+      <h3 style="margin:0 0 10px;font-size:15px;">คะแนนแยกตามระดับความยาก</h3>
+      <div class="breakdown-grid">
+        ${levelStats.map(st => {
+          const p = Math.round((st.ok / st.total) * 100);
+          return `<div class="bd-card">
+            <div class="bd-row"><span class="mono">ระดับ ${st.lv}</span><span class="mono">${st.ok}/${st.total} (${p}%)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${p}%"></div></div>
+          </div>`;
+        }).join("")}
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="nextRandomRoundBtn">สุ่มชุดใหม่ที่ไม่ซ้ำทันที</button>
+        <button type="button" class="btn" id="copyScoreBtn">คัดลอกผลคะแนน</button>
+        <button type="button" class="btn" id="backHomeBtn">กลับหน้าตั้งค่า</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">เฉลยและทบทวนรายข้อ (ข้อผิดเปิดอัตโนมัติ)</h2>
+        <span class="muted">คลิกเพื่อย่อ/ขยายแต่ละข้อ</span>
+      </div>
+      <div>
+        ${list.map((x, i) => {
+          const ok = x.selected === x.q.a;
+          const yourPos = x.selected === null ? null : x.order.indexOf(x.selected);
+          const ansPos = x.order.indexOf(x.q.a);
+          return `
+            <details class="review-item" ${ok ? "" : "open"}>
+              <summary>
+                <span class="mark-dot ${ok ? "ok" : "bad"}">${ok ? "✓" : "✕"}</span>
+                <div>
+                  <div class="muted mono" style="font-size:12px;">ข้อ ${i + 1} · ${PART_META[x.q.p].name} · ${x.q.lv} · ${x.q.id}</div>
+                  <div style="font-weight:600;">${formatStem(x.q.q.split("\n")[0])}</div>
+                </div>
+              </summary>
+              <div class="review-body">
+                <div>คำตอบของคุณ: <b>${yourPos === null ? "ไม่ได้ตอบ" : `${LETTERS[yourPos]}. ${escapeHTML(x.q.o[x.selected])}`}</b></div>
+                <div>เฉลยที่ถูกต้อง: <b style="color:#146c40;">${LETTERS[ansPos]}. ${escapeHTML(x.q.o[x.q.a])}</b></div>
+                <div style="background:rgba(15,107,88,0.06);padding:10px 12px;border-radius:8px;">${escapeHTML(x.q.e)}</div>
+                ${x.q.script ? `
+                  <div>
+                    <button type="button" class="btn audio-btn sm" data-review-play="${x.q.id}">🔊 ฟังเสียงทบทวน</button>
+                    <button type="button" class="btn sm" data-review-stop="1">⏹ หยุด</button>
+                  </div>
+                  ${renderTranscriptHTML(x.q.script)}
+                ` : ""}
+              </div>
+            </details>`;
+        }).join("")}
+      </div>
+    </div>
+  `;
+
+  $("quizView").hidden = true;
+  $("resultView").hidden = false;
+  $("resultView").innerHTML = html;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  $("nextRandomRoundBtn").onclick = () => startQuiz(lastConfig);
+  $("backHomeBtn").onclick = () => {
+    AudioEngine.stop();
+    $("resultView").hidden = true;
+    $("homeView").hidden = false;
+    renderHome();
+  };
+  $("copyScoreBtn").onclick = async () => {
+    const txt = `KEPT Audio & Random Practice | คะแนน ${correct}/${total} (${pct}%) | ประมาณระดับ ${cefrInfo.band} | เวลา ${formatClock(elapsed)}`;
+    try {
+      await navigator.clipboard.writeText(txt);
+      $("copyScoreBtn").textContent = "✓ คัดลอกแล้ว";
+      setTimeout(() => { if ($("copyScoreBtn")) $("copyScoreBtn").textContent = "คัดลอกผลคะแนน"; }, 1800);
+    } catch {
+      prompt("คัดลอกข้อความด้านล่าง:", txt);
+    }
+  };
+}
+
+$("modePractice").onclick = () => setMode("practice");
+$("modeExam").onclick = () => setMode("exam");
+
+$("accentSelect").onchange = () => { prefs.accent = $("accentSelect").value; savePrefs(); };
+$("voiceSelect").onchange = () => { prefs.manualVoice = $("voiceSelect").value; savePrefs(); };
+$("rateSelect").onchange = () => { prefs.rate = $("rateSelect").value; savePrefs(); };
+$("optChime").onchange = () => { prefs.chime = $("optChime").checked; savePrefs(); };
+
+$("reloadVoicesBtn").onclick = () => {
+  populateVoiceDropdown();
+  $("audioDiagMsg").textContent = `โหลดรายชื่อเสียงใหม่เรียบร้อย: พบเสียงภาษาอังกฤษ ${AudioEngine.getEnVoices().length} เสียงบน ${AudioEngine.browserName}`;
+};
+
+function runAudioDiagnostic(dialogueMode) {
+  const diag = $("audioDiagMsg");
+  const script = dialogueMode
+    ? [
+        { speaker: "Woman", voice: "female", text: "Good morning! Can you hear the female speaker clearly on your browser?" },
+        { speaker: "Man", voice: "male", text: "Loud and clear. Both Google Chrome and Microsoft Edge are ready for the listening section." }
+      ]
+    : [
+        { speaker: "System", voice: "female", text: "Audio check complete. Welcome to the Khon Kaen University English Proficiency Test practice lab." }
+      ];
+  diag.textContent = "กำลังทดสอบเสียงพูด…";
+  AudioEngine.speak(script, getAudioOpts({
+    chime: prefs.chime,
+    onProgress: info => {
+      diag.textContent = `🔊 กำลังเล่นเสียง (${info.speaker}): ใช้เสียง "${info.voiceName}" บน ${AudioEngine.browserName}`;
+    },
+    onEnd: () => {
+      diag.textContent = `✓ ทดสอบเสียงสำเร็จบน ${AudioEngine.browserName}! หากยังไม่ได้ยิน กรุณาตรวจระดับเสียงของเครื่องหรือแท็บเบราว์เซอร์ว่าไม่ได้ปิดเสียงไว้`;
+    },
+    onError: err => {
+      diag.textContent = "⚠ " + err;
+    }
+  }));
+}
+
+$("quickAudioTestBtn").onclick = () => {
+  $("audioLabDetails").open = true;
+  runAudioDiagnostic(false);
+};
+$("testDialogueBtn").onclick = () => runAudioDiagnostic(true);
+$("stopTestBtn").onclick = () => {
+  AudioEngine.stop();
+  $("audioDiagMsg").textContent = "หยุดเสียงทดสอบแล้ว";
+};
+
+$("startQuizBtn").onclick = () => {
+  startQuiz({
+    part: $("partSelect").value,
+    count: $("countSelect").value,
+    level: $("levelSelect").value,
+    unseenFirst: $("optUnseenFirst").checked,
+    keepOrder: $("optKeepPartOrder").checked
+  });
+};
+
+$("partCards").addEventListener("click", e => {
+  const btn = e.target.closest("[data-quick-part]");
+  if (!btn) return;
+  startQuiz({
+    part: btn.dataset.quickPart,
+    count: "all",
+    level: $("levelSelect").value,
+    unseenFirst: $("optUnseenFirst").checked,
+    keepOrder: true
+  });
+});
+
+$("reviewWrongBtn").onclick = () => {
+  const wrongItems = BANK.filter(q => historyMap[q.id] && !historyMap[q.id].ok);
+  if (!wrongItems.length) {
+    alert("ยังไม่มีข้อที่ตอบผิดบันทึกไว้ครับ ลองทำแบบทดสอบก่อนอย่างน้อย 1 รอบ");
+    return;
+  }
+  startQuiz({
+    part: "ALL",
+    count: "all",
+    level: "ALL",
+    unseenFirst: false,
+    keepOrder: true,
+    customItems: wrongItems
+  });
+};
+
+$("resetProgressBtn").onclick = () => {
+  if (confirm("ต้องการล้างประวัติข้อที่เคยทำและคะแนนทั้งหมดในเบราว์เซอร์นี้หรือไม่?")) {
+    historyMap = {};
+    store.set(STORAGE_KEY, historyMap);
+    renderHome();
+  }
+};
+
+$("quitQuizBtn").onclick = () => {
+  AudioEngine.stop();
+  if (session) clearInterval(session.timerId);
+  session = null;
+  $("quizView").hidden = true;
+  $("homeView").hidden = false;
+  renderHome();
+};
+
+$("questionStage").addEventListener("click", e => {
+  if (!session) return;
+  const entry = session.list[session.index];
+
+  const chBtn = e.target.closest("[data-choice]");
+  if (chBtn && !chBtn.disabled) {
+    entry.selected = parseInt(chBtn.dataset.choice, 10);
+    session.showSubmitConfirm = false;
+    renderCurrentQuestion();
+    return;
+  }
+
+  const jumpBtn = e.target.closest("[data-jump]");
+  if (jumpBtn) {
+    AudioEngine.stop();
+    session.index = parseInt(jumpBtn.dataset.jump, 10);
+    session.showSubmitConfirm = false;
+    renderCurrentQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  const actBtn = e.target.closest("[data-act]");
+  if (!actBtn) return;
+  const act = actBtn.dataset.act;
+
+  if (act === "play-listening") {
+    entry.plays++;
+    if (session.mode === "exam") renderCurrentQuestion();
+    playTrackWithUI(entry.q.script, { allowChime: true });
+    return;
+  }
+  if (act === "pause-audio") {
+    AudioEngine.togglePause(state => {
+      const btn = $("pauseAudioBtn");
+      const st = $("audioLiveStatus");
+      if (btn) btn.textContent = state === "paused" ? "▶ เล่นต่อ" : "⏸ พักชั่วคราว";
+      if (st) st.textContent = state === "paused" ? "⏸ พักเสียงชั่วคราว" : "🔊 กำลังเล่นเสียงต่อ…";
+    });
+    return;
+  }
+  if (act === "stop-audio") {
+    AudioEngine.stop();
+    const st = $("audioLiveStatus");
+    if (st) st.textContent = "⏹ หยุดเล่นเสียงแล้ว";
+    const pb = $("pauseAudioBtn");
+    if (pb) { pb.disabled = true; pb.textContent = "⏸ พัก/เล่นต่อ"; }
+    return;
+  }
+  if (act === "toggle-transcript") {
+    entry.showTranscript = !entry.showTranscript;
+    renderCurrentQuestion();
+    return;
+  }
+  if (act === "read-passage") {
+    const ps = PASSAGES[entry.q.passageId];
+    if (ps) {
+      const lines = ps.paras.map(p => ({ speaker: "Reader", voice: "female", text: p.replace(/^\(\d+\)\s*/, "") }));
+      AudioEngine.speak(lines, getAudioOpts({ chime: false }));
+    }
+    return;
+  }
+  if (act === "read-stem") {
+    const cleanQ = entry.q.q.replace(/<\/?u>/g, "").replace(/\[[A-D]\]/g, "").replace(/_{2,}/g, " blank ");
+    AudioEngine.speak([{ speaker: "Reader", voice: "female", text: cleanQ }], getAudioOpts({ chime: false }));
+    return;
+  }
+  if (act === "check") {
+    if (entry.selected === null) return;
+    entry.checked = true;
+    recordResult(entry.q.id, entry.selected === entry.q.a);
+    renderCurrentQuestion();
+    return;
+  }
+  if (act === "prev" && session.index > 0) {
+    AudioEngine.stop();
+    session.index--;
+    session.showSubmitConfirm = false;
+    renderCurrentQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  if (act === "next" && session.index < session.list.length - 1) {
+    AudioEngine.stop();
+    session.index++;
+    session.showSubmitConfirm = false;
+    renderCurrentQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  if (act === "submit-exam") {
+    const hasUnanswered = session.list.some(x => x.selected === null);
+    if (hasUnanswered) {
+      session.showSubmitConfirm = true;
+      renderCurrentQuestion();
+    } else {
+      finishQuiz();
+    }
+    return;
+  }
+  if (act === "cancel-submit") {
+    session.showSubmitConfirm = false;
+    renderCurrentQuestion();
+    return;
+  }
+  if (act === "finish") {
+    finishQuiz();
+  }
+});
+
+$("resultView").addEventListener("click", e => {
+  const playBtn = e.target.closest("[data-review-play]");
+  if (playBtn) {
+    const q = BANK.find(item => item.id === playBtn.dataset.reviewPlay);
+    if (q && q.script) AudioEngine.speak(q.script, getAudioOpts({ chime: false }));
+    return;
+  }
+  if (e.target.closest("[data-review-stop]")) {
+    AudioEngine.stop();
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (!session || $("quizView").hidden) return;
+  if (["SELECT", "INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+  const entry = session.list[session.index];
+  const k = e.key.toLowerCase();
+  const idx = "1234".includes(k) ? "1234".indexOf(k) : ("abcd".includes(k) && k.length === 1 ? "abcd".indexOf(k) : -1);
+  if (idx >= 0 && !(session.mode === "practice" && entry.checked)) {
+    entry.selected = entry.order[idx];
+    renderCurrentQuestion();
+    return;
+  }
+  if (e.key === "Enter" && e.target.tagName !== "BUTTON") {
+    const targetBtn = $("questionStage").querySelector('[data-act="check"]:not([disabled]), [data-act="next"], [data-act="finish"]');
+    if (targetBtn) targetBtn.click();
+  }
+});
+
+window.addEventListener("beforeunload", () => AudioEngine.stop());
+
+renderHome();
+</script>
+</body>
+</html>
